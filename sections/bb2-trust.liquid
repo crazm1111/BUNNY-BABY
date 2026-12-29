@@ -1,0 +1,131 @@
+{%- comment -%}
+  Trust strip: facts get icons. Only promise what we do.
+  Empty text = translated default for the chosen icon.
+{%- endcomment -%}
+<div class="bb2-trust">
+  <ul class="bb2-container bb2-trust__list" role="list" style="--bb2-trust-cols: {{ section.blocks.size | at_least: 1 }}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign icon = block.settings.icon
+        assign text = block.settings.text
+        if text == blank
+          assign key = 'bb2.trust.' | append: icon
+          assign text = key | t
+        endif
+      -%}
+      <li class="bb2-trust__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+        {% render 'bb2-icon', icon: icon, size: 30 %}
+        <span>{{ text }}</span>
+        {%- if block.settings.link != blank -%}</a>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .bb2-trust {
+    background: var(--bb2-olive-20);
+    color: var(--bb2-cocoa);
+  }
+
+  .bb2-trust__list {
+    display: grid;
+    grid-template-columns: repeat(var(--bb2-trust-cols, 4), minmax(0, 1fr));
+    margin: 0 auto;
+    padding-block: 26px;
+    list-style: none;
+  }
+
+  .bb2-trust__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .bb2-trust__item + .bb2-trust__item {
+    border-inline-start: 1px solid var(--bb2-olive-40);
+  }
+
+  .bb2-trust__item,
+  .bb2-trust__item a {
+    gap: 14px;
+    font-size: 17px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .bb2-trust__item a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--bb2-tap);
+  }
+
+  .bb2-trust__item .bb2-icon {
+    flex: 0 0 auto;
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-trust__list {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 12px;
+      padding-block: 18px;
+    }
+
+    .bb2-trust__item {
+      justify-content: flex-start;
+    }
+
+    .bb2-trust__item + .bb2-trust__item {
+      border: 0;
+    }
+
+    .bb2-trust__item,
+    .bb2-trust__item a {
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .bb2-trust__item .bb2-icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BB trust strip",
+  "tag": "section",
+  "class": "section-wrapper",
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Promise",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "original", "label": "100% original" },
+          { "value": "cash", "label": "Cash on delivery" },
+          { "value": "delivery", "label": "Fast delivery" },
+          { "value": "returns", "label": "Easy returns" },
+          { "value": "chat", "label": "Chat / Mommy Corner" },
+          { "value": "gift", "label": "Gift" }
+        ], "default": "original" },
+        { "type": "text", "id": "text", "label": "Text", "info": "Empty = translated default for the icon." },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "BB trust strip",
+    "blocks": [
+      { "type": "item", "settings": { "icon": "original" } },
+      { "type": "item", "settings": { "icon": "cash" } },
+      { "type": "item", "settings": { "icon": "delivery" } },
+      { "type": "item", "settings": { "icon": "returns" } }
+    ]
+  }]
+}
+{% endschema %}

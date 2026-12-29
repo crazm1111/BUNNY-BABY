@@ -1,0 +1,98 @@
+{%- doc -%}
+  Bunny Baby product card (homepage rows): tag, photo, brand, title, size or colours, price block, button.
+  The button adds to cart in place when there is one variant, otherwise it links to the product.
+
+  @param {object} product - The product.
+{%- enddoc -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign img = product.featured_media.preview_image
+  assign img_sizes = '(min-width: 1200px) 240px, (min-width: 750px) 30vw, 46vw'
+
+  assign meta_line = product.metafields.custom.capacity.value | default: product.metafields.custom.pack_size.value
+
+  assign color_option = null
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname contains 'colo' or oname contains 'لون'
+      assign color_option = option
+      break
+    endif
+  endfor
+
+  assign single_variant = false
+  if product.has_only_default_variant or product.variants.size == 1
+    assign single_variant = true
+  endif
+
+  assign saved = 0
+  if v.compare_at_price > v.price
+    assign saved = v.compare_at_price | minus: v.price
+  endif
+-%}
+<article class="bb2-card">
+  <a class="bb2-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if img != blank -%}
+      {{ img | image_url: width: 600 | image_tag: widths: '240, 360, 480, 600', sizes: img_sizes, loading: 'lazy', alt: '', class: 'bb2-card__img' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'bb2-card__img bb2-card__img--placeholder' }}
+    {%- endif -%}
+  </a>
+  {% render 'bb2-tag', product: product, class: 'bb2-card__tag' %}
+
+  <div class="bb2-card__body">
+    {%- if product.vendor != blank -%}
+      <p class="bb2-card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+    <h3 class="bb2-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="bb2-card__meta">
+      {%- if meta_line != blank -%}<span>{{ meta_line }}</span>{%- endif -%}
+      {%- if color_option and color_option.values.size > 1 -%}
+        <span class="bb2-card__dots" role="img" aria-label="{{ 'bb2.products.colors' | t: count: color_option.values.size }}">
+          {%- for value in color_option.values limit: 4 -%}
+            {%- if value.swatch.color -%}
+              <span class="bb2-card__dot" style="--dot: {{ value.swatch.color }}"></span>
+            {%- elsif value.swatch.image -%}
+              <span class="bb2-card__dot" style="--dot: url({{ value.swatch.image | image_url: width: 40 }}) center / cover"></span>
+            {%- else -%}
+              <span class="bb2-card__dot bb2-card__dot--empty"></span>
+            {%- endif -%}
+          {%- endfor -%}
+        </span>
+      {%- endif -%}
+    </div>
+
+    <div class="bb2-card__price">
+      <span class="bb2-card__now">{{ v.price | money }}</span>
+      {%- if saved > 0 -%}
+        <s class="bb2-card__was"><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{{ v.compare_at_price | money }}</s>
+      {%- endif -%}
+    </div>
+    <p class="bb2-card__save">
+      {%- if saved > 0 -%}
+        {%- assign saved_money = saved | money -%}
+        {{ 'bb2.products.save' | t: amount: saved_money }}
+      {%- endif -%}
+    </p>
+
+    <div class="bb2-card__action">
+      {%- if product.available == false -%}
+        <span class="bb2-btn bb2-btn--block" aria-disabled="true">{{ 'bb2.products.sold_out' | t }}</span>
+      {%- elsif single_variant -%}
+        <form method="post" action="{{ routes.cart_add_url }}" class="bb2-card__form" data-bb2-atc data-product-id="{{ product.id }}">
+          <input type="hidden" name="id" value="{{ v.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="bb2-btn bb2-btn--block" data-label="{{ 'bb2.products.add_to_cart' | t | escape }}" data-adding="{{ 'bb2.products.adding' | t | escape }}" data-added="{{ 'bb2.products.added' | t | escape }}" data-error="{{ 'bb2.products.error' | t | escape }}">
+            {% render 'bb2-icon', icon: 'bag', size: 20 %}
+            <span data-bb2-atc-label>{{ 'bb2.products.add_to_cart' | t }}</span>
+          </button>
+        </form>
+      {%- else -%}
+        <a class="bb2-btn bb2-btn--block" href="{{ product.url }}">
+          {% render 'bb2-icon', icon: 'bag', size: 20 %}
+          <span>{% if color_option %}{{ 'bb2.products.choose_color' | t }}{% else %}{{ 'bb2.products.choose_options' | t }}{% endif %}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

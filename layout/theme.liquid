@@ -7,6 +7,10 @@
   dir="{{ request.locale.direction | default: 'ltr' }}"
 >
   <head>
+    {%- if settings.favicon == blank -%}
+      <link rel="icon" type="image/png" href="{{ 'bb2-favicon.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'bb2-apple-touch-icon.png' | asset_url }}">
+    {%- endif -%}
     {%- if settings.favicon != blank -%}
       <link
         rel="icon"
@@ -22,6 +26,9 @@
     {{ 'bb-home.css' | asset_url | stylesheet_tag }}
     {{ 'bb-campaign.css' | asset_url | stylesheet_tag }}
     {%- if template.name == 'collection' -%}{{ 'bb-plp.css' | asset_url | stylesheet_tag }}{%- endif -%}
+    {{ 'bb2-brand.css' | asset_url | stylesheet_tag }}
+    {{ 'bb-arimo-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'bb-grandstander-600.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}

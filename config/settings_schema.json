@@ -2193,5 +2193,21 @@
         "info": "International format, digits only, e.g. 201001234567. Leave empty to hide the WhatsApp links."
       }
     ]
+  },
+  {
+    "name": "Bunny Baby brand",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Brand playbook V2: Olive leads, neutrals anchor. Fonts are Grandstander / Baloo Bhaijaan 2 for headlines and Arimo / Alexandria for text, served from the theme."
+      },
+      {
+        "type": "checkbox",
+        "id": "bb2_svg_logo",
+        "label": "Use the vector brand logo in the header and menu",
+        "info": "Turn off to use the logo image from Logo and favicon.",
+        "default": true
+      }
+    ]
   }
 ]

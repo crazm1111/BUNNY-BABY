@@ -11,79 +11,6 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
-    "header_announcements_9jGBFp": {
-      "type": "header-announcements",
-      "blocks": {
-        "announcement_sixty": {
-          "type": "_announcement",
-          "settings": {
-            "badge_style": "sixty",
-            "badge_text": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/wee-baby",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": ""
-          },
-          "blocks": {}
-        },
-        "announcement_fifteen": {
-          "type": "_announcement",
-          "settings": {
-            "badge_style": "fifteen",
-            "badge_text": "",
-            "text": "",
-            "link_label": "",
-            "link": "/collections/all",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": ""
-          },
-          "blocks": {}
-        },
-        "announcement_outlet": {
-          "type": "_announcement",
-          "settings": {
-            "badge_style": "outlet",
-            "badge_text": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/outlet",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": ""
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "announcement_sixty",
-        "announcement_fifteen",
-        "announcement_outlet"
-      ],
-      "name": "t:names.announcement_bar",
-      "settings": {
-        "speed": 6,
-        "section_width": "full-width",
-        "background_color": "#2a1430",
-        "divider_width": 0,
-        "divider_color": "{{ settings.color_palette.color3 }}",
-        "padding-block-start": 0,
-        "padding-block-end": 0,
-        "campaign_end": "2026-11-30",
-        "show_trust": true
-      }
-    },
     "header_section": {
       "type": "header",
       "blocks": {
@@ -120,9 +47,11 @@
             "drawer_dividers": false,
             "drawer_divider_color": "",
             "bb_nav": true,
-            "bb_deals_url": "/collections/all",
-            "bb_outlet_url": "shopify://collections/outlet",
-            "bb_promo_wee_link": "shopify://collections/wee-baby"
+            "bb_deals_url": "",
+            "bb_outlet_url": "",
+            "bb_promo_wee_link": "shopify://collections/wee-baby",
+            "bb2_links_menu": "header-links",
+            "bb_hidden_handles": "offers-collections,offers-and-collections"
           },
           "blocks": {}
         }
@@ -130,14 +59,14 @@
       "settings": {
         "logo_position": "left",
         "menu_position": "left",
-        "menu_row": "bottom",
+        "menu_row": "top",
         "customer_account_menu": "customer-account-main-menu",
         "show_search": true,
         "search_position": "right",
         "search_row": "top",
-        "show_country": true,
+        "show_country": false,
         "country_selector_style": false,
-        "show_language": true,
+        "show_language": false,
         "localization_font": "heading",
         "localization_font_size": "0.875rem",
         "localization_position": "right",
@@ -148,8 +77,8 @@
         "divider_width": 0,
         "divider_size": "page-width",
         "divider_color": "",
-        "border_width": 0,
-        "bottom_border_color": "",
+        "border_width": 1,
+        "bottom_border_color": "#E6D8C6",
         "actions_display_style": "icon",
         "actions_font_size": "0.875rem",
         "actions_font": "body",
@@ -171,10 +100,18 @@
         "collection_inverse_logo": false,
         "text_color_transparent_collection": ""
       }
+    },
+    "bb2_announcement": {
+      "type": "bb2-announcement",
+      "settings": {
+        "text": "",
+        "link": "",
+        "show_language": true
+      }
     }
   },
   "order": [
-    "header_announcements_9jGBFp",
+    "bb2_announcement",
     "header_section"
   ]
 }

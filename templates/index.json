@@ -9,1928 +9,271 @@
  */
 {
   "sections": {
-    "slideshow": {
-      "type": "bb-slideshow",
+    "hero": {
+      "type": "bb2-hero",
+      "settings": {
+        "heading": "",
+        "primary_label": "",
+        "primary_link": "/collections/all",
+        "secondary_label": "",
+        "secondary_link": "shopify://collections/breastfeeding-and-mum",
+        "chip_product": "la-frutta-baby-feeding-bottle-with-handles-125ml-silicone-teat-training-bottle-for-self-fe-g22037"
+      }
+    },
+    "trust": {
+      "type": "bb2-trust",
       "blocks": {
-        "slide_1": {
-          "type": "slide",
+        "trust_original": {
+          "type": "item",
           "settings": {
-            "image": "shopify://shop_images/bb-slide-1-desktop.webp",
-            "image_mobile": "shopify://shop_images/bb-slide-1-mobile.webp",
-            "link": "shopify://collections/wee-baby",
-            "alt": "bunny_baby.home.slide_wee_baby"
+            "icon": "original",
+            "text": "",
+            "link": ""
           }
         },
-        "slide_2": {
-          "type": "slide",
+        "trust_cash": {
+          "type": "item",
           "settings": {
-            "image": "shopify://shop_images/bb-slide-2-desktop.webp",
-            "image_mobile": "shopify://shop_images/bb-slide-2-mobile.webp",
-            "link": "shopify://collections/all",
-            "alt": "bunny_baby.home.slide_essentials"
+            "icon": "cash",
+            "text": "",
+            "link": ""
+          }
+        },
+        "trust_delivery": {
+          "type": "item",
+          "settings": {
+            "icon": "delivery",
+            "text": "",
+            "link": ""
+          }
+        },
+        "trust_returns": {
+          "type": "item",
+          "settings": {
+            "icon": "returns",
+            "text": "",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "slide_1",
-        "slide_2"
+        "trust_original",
+        "trust_cash",
+        "trust_delivery",
+        "trust_returns"
       ],
-      "settings": {
-        "section_width": "page-width",
-        "autoplay": true,
-        "speed": 5,
-        "padding_top": 16,
-        "padding_bottom": 8
-      }
-    },
-    "products_offers": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "disabled": true,
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "bunny_baby.home.view_all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 12,
-            "padding-inline-start": 8,
-            "padding-inline-end": 8
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.featured_collection",
-      "settings": {
-        "collection": "wee-baby",
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "max_products": 12,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
-        "columns_gap": 12,
-        "rows_gap": 16,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 0,
-        "background_color": "",
-        "padding-block-start": 8,
-        "padding-block-end": 24
-      }
+      "settings": {}
     },
     "stages": {
-      "type": "bb-stages",
+      "type": "bb2-stages",
       "blocks": {
-        "stage_1": {
+        "stage_0_6": {
           "type": "stage",
           "settings": {
-            "asset": "bb-stage-0-6.webp",
-            "label": "bunny_baby.home.stage_0_6",
-            "link": "/collections/all/age-0-6-months"
+            "stage": "s0_6",
+            "tint": "lavender",
+            "label": "",
+            "link": "/collections/baby-essentials-0-6-months"
           }
         },
-        "stage_2": {
+        "stage_6_12": {
           "type": "stage",
           "settings": {
-            "asset": "bb-stage-6-12.webp",
-            "label": "bunny_baby.home.stage_6_12",
-            "link": "/collections/all/age-6-12-months"
+            "stage": "s6_12",
+            "tint": "sand",
+            "label": "",
+            "link": "/collections/baby-essentials-6-12-months"
           }
         },
-        "stage_3": {
+        "stage_1_3": {
           "type": "stage",
           "settings": {
-            "asset": "bb-stage-1-3.webp",
-            "label": "bunny_baby.home.stage_1_3",
-            "link": "/collections/all/age-12-24-months"
+            "stage": "s1_3",
+            "tint": "olive",
+            "label": "",
+            "link": "/collections/toddler-essentials-12-24-months"
           }
         },
-        "stage_4": {
+        "stage_mum": {
           "type": "stage",
           "settings": {
-            "asset": "bb-stage-mum.webp",
-            "label": "bunny_baby.home.stage_mum",
+            "stage": "mum",
+            "tint": "blush",
+            "label": "",
             "link": "shopify://collections/breastfeeding-and-mum"
           }
-        },
-        "trust_1": {
-          "type": "trust",
-          "settings": {
-            "icon": "shopify://shop_images/bb-trust-returns.webp",
-            "label": "bunny_baby.home.trust_returns"
-          }
-        },
-        "trust_2": {
-          "type": "trust",
-          "settings": {
-            "icon": "shopify://shop_images/bb-trust-delivery.webp",
-            "label": "bunny_baby.home.trust_delivery"
-          }
-        },
-        "trust_3": {
-          "type": "trust",
-          "settings": {
-            "icon": "shopify://shop_images/bb-trust-cod.webp",
-            "label": "bunny_baby.home.trust_cod"
-          }
-        },
-        "trust_4": {
-          "type": "trust",
-          "settings": {
-            "icon": "shopify://shop_images/bb-trust-original.webp",
-            "label": "bunny_baby.home.trust_original"
-          }
         }
       },
       "block_order": [
-        "stage_1",
-        "stage_2",
-        "stage_3",
-        "stage_4",
-        "trust_1",
-        "trust_2",
-        "trust_3",
-        "trust_4"
+        "stage_0_6",
+        "stage_6_12",
+        "stage_1_3",
+        "stage_mum"
       ],
       "settings": {
-        "heading": "bunny_baby.home.shop_by_stage",
-        "padding_top": 16,
-        "padding_bottom": 8
+        "heading": "",
+        "padding_top": 72,
+        "padding_bottom": 24
       }
     },
-    "needs": {
-      "type": "bb-needs",
+    "categories": {
+      "type": "bb2-categories",
       "blocks": {
-        "need_1": {
-          "type": "need",
+        "cat_feeding": {
+          "type": "category",
           "settings": {
             "collection": "feeding",
-            "image": "shopify://shop_images/bb-need-feeding.webp",
-            "label": "bunny_baby.home.need_feeding"
+            "preset": "feeding",
+            "label": "",
+            "art": "feeding"
           }
         },
-        "need_2": {
-          "type": "need",
+        "cat_breastfeeding": {
+          "type": "category",
           "settings": {
-            "collection": "soothers-and-teething",
-            "image": "shopify://shop_images/bb-need-pacifiers.webp",
-            "label": "bunny_baby.home.need_pacifiers"
+            "collection": "breastfeeding-and-mum",
+            "preset": "breastfeeding",
+            "label": "",
+            "art": "breastfeeding"
           }
         },
-        "need_3": {
-          "type": "need",
+        "cat_mealtime": {
+          "type": "category",
+          "settings": {
+            "collection": "weaning-and-mealtime",
+            "preset": "mealtime",
+            "label": "",
+            "art": "mealtime"
+          }
+        },
+        "cat_bath": {
+          "type": "category",
           "settings": {
             "collection": "bath-and-skincare",
-            "image": "shopify://shop_images/bb-need-shower.webp",
-            "label": "bunny_baby.home.need_shower"
+            "preset": "bath",
+            "label": "",
+            "art": "bath"
           }
         },
-        "need_4": {
-          "type": "need",
+        "cat_soothing": {
+          "type": "category",
           "settings": {
-            "collection": "diapers-and-wipes",
-            "image": "shopify://shop_images/bb-need-diapers.webp",
-            "label": "bunny_baby.home.need_diapers"
+            "collection": "soothers-and-teething",
+            "preset": "soothing",
+            "label": "",
+            "art": "soothing"
           }
         },
-        "need_5": {
-          "type": "need",
+        "cat_diapering": {
+          "type": "category",
           "settings": {
-            "collection": "breast-pumps",
-            "image": "shopify://shop_images/bb-need-breastfeeding.webp",
-            "label": "bunny_baby.home.need_breastfeeding"
+            "collection": "diapering-and-potty",
+            "preset": "diapering",
+            "label": "",
+            "art": "diapering"
           }
         },
-        "need_6": {
-          "type": "need",
+        "cat_gear": {
+          "type": "category",
           "settings": {
-            "collection": "strollers-and-travel-systems",
-            "image": "shopify://shop_images/bb-need-strollers.webp",
-            "label": "bunny_baby.home.need_strollers"
+            "collection": "gear-and-nursery",
+            "preset": "gear",
+            "label": "",
+            "art": "gear"
           }
         },
-        "need_7": {
-          "type": "need",
+        "cat_play": {
+          "type": "category",
           "settings": {
-            "collection": "car-seats",
-            "image": "shopify://shop_images/bb-need-car-seats.webp",
-            "label": "bunny_baby.home.need_car_seats"
-          }
-        },
-        "need_8": {
-          "type": "need",
-          "settings": {
-            "collection": "cribs-and-baby-beds",
-            "image": "shopify://shop_images/bb-need-sleeping.webp",
-            "label": "bunny_baby.home.need_sleeping"
+            "collection": "play-and-outdoor",
+            "preset": "play",
+            "label": "",
+            "art": "play"
           }
         }
       },
       "block_order": [
-        "need_1",
-        "need_2",
-        "need_3",
-        "need_4",
-        "need_5",
-        "need_6",
-        "need_7",
-        "need_8"
+        "cat_feeding",
+        "cat_breastfeeding",
+        "cat_mealtime",
+        "cat_bath",
+        "cat_soothing",
+        "cat_diapering",
+        "cat_gear",
+        "cat_play"
       ],
       "settings": {
-        "heading": "bunny_baby.home.shop_by_need",
-        "padding_top": 16,
-        "padding_bottom": 8
+        "heading": "",
+        "show_doodle": true,
+        "padding_top": 40,
+        "padding_bottom": 56
       }
     },
-    "banner_la_frutta_plus": {
-      "type": "bb-banner",
+    "loved": {
+      "type": "bb2-products",
       "settings": {
-        "image": "shopify://shop_images/Bunny_Friday_baby_essentials_banner_desktop.jpg",
-        "image_mobile": "shopify://shop_images/bb-banner-la-frutta-plus.webp",
-        "link": "shopify://collections/la-frutta-plus",
-        "alt": "bunny_baby.home.banner_la_frutta_plus",
-        "section_width": "page-width",
-        "padding_top": 16,
-        "padding_bottom": 8
+        "heading": "",
+        "show_heart": true,
+        "collection": "la-frutta",
+        "limit": 10,
+        "view_all_label": "",
+        "padding_top": 64,
+        "padding_bottom": 48
       }
     },
-    "products_bottles": {
-      "type": "product-list",
+    "offers": {
+      "type": "bb2-offers",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "disabled": true,
-          "static": true,
+        "offer_weekly": {
+          "type": "offer",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "bunny_baby.home.view_all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 12,
-            "padding-inline-start": 8,
-            "padding-inline-end": 8
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.featured_collection",
-      "settings": {
-        "collection": "la-frutta-plus",
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "max_products": 12,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
-        "columns_gap": 12,
-        "rows_gap": 16,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 0,
-        "background_color": "",
-        "padding-block-start": 8,
-        "padding-block-end": 24
-      }
-    },
-    "banner_baby_gear": {
-      "type": "bb-banner",
-      "settings": {
-        "image": "shopify://shop_images/bb-banner-baby-gear-desktop.webp",
-        "image_mobile": "shopify://shop_images/bb-banner-baby-gear-mobile.webp",
-        "link": "shopify://collections/gear-and-nursery",
-        "alt": "bunny_baby.home.banner_baby_gear",
-        "section_width": "page-width",
-        "padding_top": 16,
-        "padding_bottom": 8
-      }
-    },
-    "products_baby_gear": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "disabled": true,
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "bunny_baby.home.view_all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 12,
-            "padding-inline-start": 8,
-            "padding-inline-end": 8
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.featured_collection",
-      "settings": {
-        "collection": "gear-and-nursery",
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "max_products": 16,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
-        "columns_gap": 12,
-        "rows_gap": 16,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 0,
-        "background_color": "",
-        "padding-block-start": 8,
-        "padding-block-end": 24
-      }
-    },
-    "banner_la_frutta_mum": {
-      "type": "bb-banner",
-      "settings": {
-        "image": "shopify://shop_images/bb-banner-la-frutta-mum-desktop.webp",
-        "image_mobile": "shopify://shop_images/bb-banner-la-frutta-mum-mobile.webp",
-        "link": "shopify://collections/la-frutta-mum",
-        "alt": "bunny_baby.home.banner_la_frutta_mum",
-        "section_width": "page-width",
-        "padding_top": 16,
-        "padding_bottom": 8
-      }
-    },
-    "products_mum_care": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "disabled": true,
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "bunny_baby.home.view_all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 12,
-            "padding-inline-start": 8,
-            "padding-inline-end": 8
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.featured_collection",
-      "settings": {
-        "collection": "la-frutta-mum",
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "max_products": 12,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
-        "columns_gap": 12,
-        "rows_gap": 16,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 0,
-        "background_color": "",
-        "padding-block-start": 8,
-        "padding-block-end": 24
-      }
-    },
-    "banner_shower": {
-      "type": "bb-banner",
-      "settings": {
-        "image": "shopify://shop_images/bb-banner-shower-desktop.webp",
-        "image_mobile": "shopify://shop_images/bb-banner-shower-mobile.webp",
-        "link": "shopify://collections/bath-and-skincare",
-        "alt": "bunny_baby.home.banner_shower",
-        "section_width": "page-width",
-        "padding_top": 16,
-        "padding_bottom": 8
-      }
-    },
-    "products_shower": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "disabled": true,
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "bunny_baby.home.view_all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 12,
-            "padding-inline-start": 8,
-            "padding-inline-end": 8
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.featured_collection",
-      "settings": {
-        "collection": "bath-and-skincare",
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "max_products": 12,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
-        "columns_gap": 12,
-        "rows_gap": 16,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 0,
-        "background_color": "",
-        "padding-block-start": 8,
-        "padding-block-end": 24
-      }
-    },
-    "brands": {
-      "type": "bb-brands",
-      "blocks": {
-        "brand_fluoro": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-fluoro.png",
-            "collection": "fluoro"
+            "preset": "weekly",
+            "title": "",
+            "link": "shopify://collections/offers-and-collections",
+            "tint": "blush",
+            "art": "weekly"
           }
         },
-        "brand_super_kids": {
-          "type": "brand",
+        "offer_together": {
+          "type": "offer",
           "settings": {
-            "logo": "shopify://shop_images/bb-logo-super-kids.png",
-            "collection": "super-kids"
+            "preset": "together",
+            "title": "",
+            "link": "shopify://collections/gift-sets-and-bundles",
+            "tint": "lavender",
+            "art": "together"
           }
         },
-        "brand_sudocrem": {
-          "type": "brand",
+        "offer_stockup": {
+          "type": "offer",
           "settings": {
-            "logo": "shopify://shop_images/bb-logo-sudocrem.png",
-            "collection": "sudocrem"
-          }
-        },
-        "brand_true": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-true.png",
-            "collection": "true"
-          }
-        },
-        "brand_blankie": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-blankie.png",
-            "collection": "blankie"
-          }
-        },
-        "brand_canpol_babies": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-canpol-babies.png",
-            "collection": "canpol-babies"
-          }
-        },
-        "brand_sofico_kids": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-sofico-kids.png",
-            "collection": "sofico-kids"
-          }
-        },
-        "brand_nuk": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-nuk.png",
-            "collection": "nuk"
-          }
-        },
-        "brand_johnsons": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-johnsons.png",
-            "collection": "johnsons"
-          }
-        },
-        "brand_pampers": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-pampers.png",
-            "collection": "pampers"
-          }
-        },
-        "brand_philips_avent": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-philips-avent.png",
-            "collection": "philips-avent"
-          }
-        },
-        "brand_bebem": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-bebem.png",
-            "collection": "bebem"
-          }
-        },
-        "brand_nitolic": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-nitolic.png",
-            "collection": "nitolic"
-          }
-        },
-        "brand_passion_baby": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-passion-baby.png",
-            "collection": "passion-baby"
-          }
-        },
-        "brand_sanosan": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-sanosan.png",
-            "collection": "sanosan"
-          }
-        },
-        "brand_farlin": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-farlin.png",
-            "collection": "farlin"
-          }
-        },
-        "brand_dry_go": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-dry-go.png",
-            "collection": "dry-go"
-          }
-        },
-        "brand_penduline": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-penduline.png",
-            "collection": "penduline"
-          }
-        },
-        "brand_eva_bebe": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-eva-bebe.png",
-            "collection": "eva-bebe"
-          }
-        },
-        "brand_joie": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-joie.png",
-            "collection": "joie"
-          }
-        },
-        "brand_la_frutta_mum": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-la-frutta-mum.png",
-            "collection": "la-frutta-mum"
-          }
-        },
-        "brand_bubbles": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-bubbles.png",
-            "collection": "bubbles"
-          }
-        },
-        "brand_dabur_amla": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-dabur-amla.png",
-            "collection": "dabur-amla"
-          }
-        },
-        "brand_baby_time": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-baby-time.png",
-            "collection": "baby-time"
-          }
-        },
-        "brand_chicco": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-chicco.png",
-            "collection": "chicco"
-          }
-        },
-        "brand_molfix": {
-          "type": "brand",
-          "settings": {
-            "logo": "shopify://shop_images/bb-logo-molfix.png",
-            "collection": "molfix"
+            "preset": "stockup",
+            "title": "",
+            "link": "shopify://collections/cleaning-and-sterilizing",
+            "tint": "butter",
+            "art": "stockup"
           }
         }
       },
       "block_order": [
-        "brand_fluoro",
-        "brand_super_kids",
-        "brand_sudocrem",
-        "brand_true",
-        "brand_blankie",
-        "brand_canpol_babies",
-        "brand_sofico_kids",
-        "brand_nuk",
-        "brand_johnsons",
-        "brand_pampers",
-        "brand_philips_avent",
-        "brand_bebem",
-        "brand_nitolic",
-        "brand_passion_baby",
-        "brand_sanosan",
-        "brand_farlin",
-        "brand_dry_go",
-        "brand_penduline",
-        "brand_eva_bebe",
-        "brand_joie",
-        "brand_la_frutta_mum",
-        "brand_bubbles",
-        "brand_dabur_amla",
-        "brand_baby_time",
-        "brand_chicco",
-        "brand_molfix"
+        "offer_weekly",
+        "offer_together",
+        "offer_stockup"
       ],
       "settings": {
-        "heading": "bunny_baby.home.trusted_brands",
-        "duration": 60,
-        "padding_top": 16,
-        "padding_bottom": 8
-      }
-    },
-    "banner_dry_go": {
-      "type": "bb-banner",
-      "settings": {
-        "image": "shopify://shop_images/bb-banner-dry-go-desktop.webp",
-        "image_mobile": "shopify://shop_images/bb-banner-dry-go-mobile.webp",
-        "link": "shopify://collections/dry-go",
-        "alt": "bunny_baby.home.banner_dry_go",
-        "section_width": "page-width",
-        "padding_top": 16,
-        "padding_bottom": 8
-      }
-    },
-    "products_postpartum": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "disabled": true,
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "bunny_baby.home.view_all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 12,
-            "padding-inline-start": 8,
-            "padding-inline-end": 8
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.featured_collection",
-      "settings": {
-        "collection": "dry-go",
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "max_products": 12,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
-        "columns_gap": 12,
-        "rows_gap": 16,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 0,
-        "background_color": "",
-        "padding-block-start": 8,
-        "padding-block-end": 24
-      }
-    },
-    "banner_outlet": {
-      "type": "bb-banner",
-      "settings": {
-        "image": "shopify://shop_images/bb-banner-outlet-desktop.webp",
-        "image_mobile": "shopify://shop_images/bb-banner-outlet-mobile.webp",
-        "link": "shopify://collections/outlet",
-        "alt": "bunny_baby.home.banner_outlet",
-        "section_width": "page-width",
-        "padding_top": 16,
-        "padding_bottom": 8
-      }
-    },
-    "products_outlet": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "disabled": true,
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "bunny_baby.home.view_all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 12,
-            "padding-inline-start": 8,
-            "padding-inline-end": 8
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.featured_collection",
-      "settings": {
-        "collection": "outlet",
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "max_products": 12,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
-        "columns_gap": 12,
-        "rows_gap": 16,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 0,
-        "background_color": "",
-        "padding-block-start": 8,
-        "padding-block-end": 24
-      }
-    },
-    "blog": {
-      "type": "bb-blog",
-      "settings": {
-        "blog": "the-mommy-corner",
-        "limit": 4,
-        "heading": "bunny_baby.home.blog_heading",
-        "subheading": "bunny_baby.home.blog_subheading",
-        "link_label": "bunny_baby.home.more_articles",
-        "padding_top": 24,
-        "padding_bottom": 32
+        "heading": "",
+        "show_ribbon": true,
+        "padding_top": 64,
+        "padding_bottom": 80
       }
     }
   },
   "order": [
-    "slideshow",
-    "products_offers",
+    "hero",
+    "trust",
     "stages",
-    "needs",
-    "banner_la_frutta_plus",
-    "products_bottles",
-    "banner_baby_gear",
-    "products_baby_gear",
-    "banner_la_frutta_mum",
-    "products_mum_care",
-    "banner_shower",
-    "products_shower",
-    "brands",
-    "banner_dry_go",
-    "products_postpartum",
-    "banner_outlet",
-    "products_outlet",
-    "blog"
+    "categories",
+    "loved",
+    "offers"
   ]
 }

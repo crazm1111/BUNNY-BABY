@@ -8,6 +8,79 @@
  * ------------------------------------------------------------
  */
 {
+  "bb2": {
+    "announcement": "Chosen with love",
+    "nav": {
+      "shop_by_category": "Shop by category",
+      "all_categories": "All categories",
+      "view_all": "View all {{ title }}",
+      "language": "Language"
+    },
+    "hero": {
+      "heading": "Little moments. Big love.",
+      "primary": "Shop for Baby",
+      "secondary": "Shop for Mum"
+    },
+    "trust": {
+      "original": "100% original",
+      "cash": "Cash on delivery",
+      "delivery": "Fast delivery",
+      "returns": "Easy returns"
+    },
+    "stages": {
+      "heading": "Shop by stage",
+      "s0_6": "0–6 months",
+      "s6_12": "6–12 months",
+      "s1_3": "1–3 years",
+      "mum": "For Mum"
+    },
+    "categories": {
+      "heading": "Shop by category",
+      "feeding": "Feeding",
+      "breastfeeding": "Breastfeeding",
+      "mealtime": "Mealtime",
+      "bath": "Bath & Skin",
+      "soothing": "Soothing",
+      "diapering": "Diapering",
+      "gear": "Gear & Nursery",
+      "play": "Play"
+    },
+    "products": {
+      "heading": "Loved by Mums",
+      "view_all": "View all",
+      "add_to_cart": "Add to cart",
+      "choose_color": "Choose color",
+      "choose_options": "Choose options",
+      "sold_out": "Sold out",
+      "save": "Save {{ amount }}",
+      "adding": "Adding…",
+      "added": "Added",
+      "error": "Couldn't add it. Please try again.",
+      "colors": "{{ count }} colours"
+    },
+    "offers": {
+      "heading": "This week's offers",
+      "weekly": "Weekly offers",
+      "together": "Better together",
+      "stockup": "Stock up & save"
+    },
+    "tags": {
+      "sale": "Sale",
+      "sale_pct": "−{{ pct }}%",
+      "bestseller": "Bestseller",
+      "new": "New",
+      "bundle": "Bundle"
+    },
+    "footer": {
+      "tagline": "Premium you can trust, at prices that feel kind.",
+      "signoff": "Chosen with love",
+      "shop": "Shop",
+      "help": "Help",
+      "contact": "Talk to us",
+      "whatsapp": "Chat on WhatsApp",
+      "promise": "100% original · Cash on delivery · Easy returns"
+    }
+  },
   "plp": {
     "breadcrumb_home": "Home",
     "breadcrumb_label": "Breadcrumb",

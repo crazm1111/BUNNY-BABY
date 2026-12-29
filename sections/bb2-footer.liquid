@@ -1,0 +1,103 @@
+{%- comment -%}
+  Bunny Baby footer: logo and promise, shop + help menus, contact, sign-off with Bunny and Baby.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign shop_menu = linklists[s.shop_menu]
+  assign help_menu = linklists[s.help_menu]
+  assign hidden = s.shop_hidden_handles | remove: ' ' | split: ','
+-%}
+<footer class="bb2-footer">
+  <div class="bb2-container">
+    <div class="bb2-footer__top">
+      <div class="bb2-footer__brand">
+        <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{% render 'bb2-logo', variant: 'vertical' %}</a>
+        <p class="bb2-footer__tagline">{{ 'bb2.footer.tagline' | t }}</p>
+        <ul class="bb2-footer__promise" role="list">
+          <li>{% render 'bb2-icon', icon: 'original', size: 22 %}{{ 'bb2.trust.original' | t }}</li>
+          <li>{% render 'bb2-icon', icon: 'cash', size: 22 %}{{ 'bb2.trust.cash' | t }}</li>
+          <li>{% render 'bb2-icon', icon: 'returns', size: 22 %}{{ 'bb2.trust.returns' | t }}</li>
+        </ul>
+      </div>
+
+      {%- if shop_menu.links.size > 0 -%}
+        <nav aria-labelledby="Bb2FooterShop">
+          <p class="bb2-footer__title" id="Bb2FooterShop">{{ 'bb2.footer.shop' | t }}</p>
+          <ul class="bb2-footer__list" role="list">
+            {%- for link in shop_menu.links -%}
+              {%- if hidden contains link.handle -%}{%- continue -%}{%- endif -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- if forloop.index >= s.shop_limit -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if help_menu.links.size > 0 -%}
+        <nav aria-labelledby="Bb2FooterHelp">
+          <p class="bb2-footer__title" id="Bb2FooterHelp">{{ 'bb2.footer.help' | t }}</p>
+          <ul class="bb2-footer__list" role="list">
+            {%- for link in help_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <div>
+        <p class="bb2-footer__title">{{ 'bb2.footer.contact' | t }}</p>
+        <ul class="bb2-footer__list" role="list">
+          {%- if s.whatsapp != blank -%}
+            <li><a href="{{ s.whatsapp }}" target="_blank" rel="noopener">{% render 'bb2-icon', icon: 'chat', size: 20 %}&nbsp;{{ 'bb2.footer.whatsapp' | t }}</a></li>
+          {%- endif -%}
+          {%- if s.instagram != blank -%}
+            <li><a href="{{ s.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+          {%- endif -%}
+          {%- if s.facebook != blank -%}
+            <li><a href="{{ s.facebook }}" target="_blank" rel="noopener">Facebook</a></li>
+          {%- endif -%}
+          {%- if s.tiktok != blank -%}
+            <li><a href="{{ s.tiktok }}" target="_blank" rel="noopener">TikTok</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+
+    <div class="bb2-footer__signoff">
+      <p class="bb2-footer__signoff-text">{{ 'bb2.footer.signoff' | t }}</p>
+      <img class="bb2-footer__bunnies" src="{{ 'bb2-bunnies-olive.webp' | asset_url }}" alt="" width="547" height="600" loading="lazy">
+    </div>
+
+    <div class="bb2-footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+      {%- if shop.policies.size > 0 -%}
+        <span>
+          {%- for policy in shop.policies -%}
+            <a href="{{ policy.url }}">{{ policy.title }}</a>{% unless forloop.last %} · {% endunless %}
+          {%- endfor -%}
+        </span>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "BB footer",
+  "tag": "div",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "link_list", "id": "shop_menu", "label": "Shop menu", "default": "main-menu" },
+    { "type": "text", "id": "shop_hidden_handles", "label": "Shop menu items to hide", "info": "Comma-separated menu-item handles.", "default": "shop-by-age,brands" },
+    { "type": "range", "id": "shop_limit", "label": "Shop links to show", "min": 3, "max": 14, "step": 1, "default": 8 },
+    { "type": "link_list", "id": "help_menu", "label": "Help menu", "default": "footer" },
+    { "type": "header", "content": "Contact" },
+    { "type": "url", "id": "whatsapp", "label": "WhatsApp link" },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "facebook", "label": "Facebook" },
+    { "type": "url", "id": "tiktok", "label": "TikTok" }
+  ],
+  "enabled_on": { "groups": ["footer"] },
+  "presets": [{ "name": "BB footer" }]
+}
+{% endschema %}

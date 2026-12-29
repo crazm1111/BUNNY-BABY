@@ -12,56 +12,20 @@
   "name": "t:names.footer",
   "sections": {
     "footer": {
-      "type": "bb-footer",
+      "type": "bb2-footer",
       "settings": {
-        "logo": "shopify://shop_images/bb-logo-bunny-baby.png",
-        "about_heading": "bunny_baby.footer.about_heading",
-        "about_text": "bunny_baby.footer.about_text",
-        "links_heading": "bunny_baby.footer.links_heading",
-        "menu": "footer",
-        "follow_heading": "bunny_baby.footer.follow_heading",
-        "facebook": "https://www.facebook.com/bunnybabyegypt",
-        "instagram": "https://www.instagram.com/bunnybabyegypt/",
+        "shop_menu": "category-menu",
+        "shop_hidden_handles": "shop-by-age,brands,offers-collections",
+        "shop_limit": 8,
+        "help_menu": "footer",
         "whatsapp": "https://wa.me/201065535588",
-        "padding_top": 40,
-        "padding_bottom": 32
-      }
-    },
-    "utilities": {
-      "type": "footer-utilities",
-      "blocks": {
-        "copyright": {
-          "type": "footer-copyright",
-          "settings": {
-            "show_powered_by": true,
-            "font_size": "0.75rem",
-            "case": "none"
-          }
-        },
-        "policy_list": {
-          "type": "footer-policy-list",
-          "settings": {
-            "font_size": "0.75rem",
-            "case": "none"
-          }
-        }
-      },
-      "block_order": [
-        "copyright",
-        "policy_list"
-      ],
-      "settings": {
-        "section_width": "page-width",
-        "gap": 24,
-        "background_color": "{{ settings.color_palette.color1 }}",
-        "divider_thickness": 1,
-        "padding-block-start": 12,
-        "padding-block-end": 16
+        "instagram": "https://www.instagram.com/bunnybabyegypt/",
+        "facebook": "https://www.facebook.com/bunnybabyegypt",
+        "tiktok": ""
       }
     }
   },
   "order": [
-    "footer",
-    "utilities"
+    "footer"
   ]
 }

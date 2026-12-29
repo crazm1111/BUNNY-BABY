@@ -1,0 +1,229 @@
+{%- comment -%}
+  Bunny Baby hero: full-width photo, headline, one primary button and one quiet link,
+  plus an optional product chip that points at the product in the photo.
+  Copy fields left empty use the translated defaults (bb2.hero.*).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading = s.heading
+  if heading == blank
+    assign heading = 'bb2.hero.heading' | t
+  endif
+  assign primary_label = s.primary_label
+  if primary_label == blank
+    assign primary_label = 'bb2.hero.primary' | t
+  endif
+  assign secondary_label = s.secondary_label
+  if secondary_label == blank
+    assign secondary_label = 'bb2.hero.secondary' | t
+  endif
+  assign chip = s.chip_product
+  assign chip_meta = chip.metafields.custom.capacity.value | default: chip.metafields.custom.pack_size.value
+-%}
+
+<section class="bb2-hero" aria-label="{{ heading | strip_html | escape }}">
+  <div class="bb2-hero__media">
+    {%- if s.image != blank -%}
+      <picture>
+        {%- if s.image_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 900 }} 900w, {{ s.image_mobile | image_url: width: 600 }} 600w" sizes="100vw">
+        {%- endif -%}
+        {{ s.image | image_url: width: 2400 | image_tag: widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', class: 'bb2-hero__img', alt: s.image.alt }}
+      </picture>
+    {%- else -%}
+      <picture>
+        <source media="(max-width: 749px)" srcset="{{ 'bb2-hero-mobile.webp' | asset_url }}">
+        <img
+          class="bb2-hero__img"
+          src="{{ 'bb2-hero-1400.webp' | asset_url }}"
+          srcset="{{ 'bb2-hero-800.webp' | asset_url }} 800w, {{ 'bb2-hero-1400.webp' | asset_url }} 1400w, {{ 'bb2-hero-2000.webp' | asset_url }} 2000w"
+          sizes="100vw"
+          width="2000"
+          height="667"
+          alt=""
+          fetchpriority="high"
+        >
+      </picture>
+    {%- endif -%}
+  </div>
+
+  <div class="bb2-hero__content">
+    <div class="bb2-hero__copy">
+      <h2 class="bb2-hero__heading">{{ heading }}</h2>
+      <div class="bb2-hero__actions">
+        <a class="bb2-btn bb2-hero__btn" href="{{ s.primary_link | default: routes.all_products_collection_url }}">{{ primary_label }}</a>
+        {%- if s.secondary_link != blank -%}
+          <a class="bb2-link" href="{{ s.secondary_link }}">{{ secondary_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if chip != blank -%}
+    <a class="bb2-hero__chip" href="{{ chip.url }}">
+      <span class="bb2-hero__chip-brand">{{ chip.vendor }}</span>
+      <span class="bb2-hero__chip-meta">
+        {%- if chip_meta != blank -%}{{ chip_meta }} · {% endif -%}
+        {{- chip.price | money -}}
+      </span>
+    </a>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .bb2-hero {
+    position: relative;
+    display: grid;
+    background: var(--bb2-yang-40);
+    overflow: hidden;
+  }
+
+  .bb2-hero__media,
+  .bb2-hero__content {
+    grid-area: 1 / 1;
+  }
+
+  .bb2-hero__img {
+    display: block;
+    width: 100%;
+    height: clamp(460px, 42vw, 680px);
+    object-fit: cover;
+    object-position: 70% 50%;
+  }
+
+  /* The empty wall in the photo is on the physical left, so the copy sits there in both
+     languages; in Arabic the text itself is right-aligned within that column. */
+  .bb2-hero__content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: calc(var(--bb2-page) + 2 * var(--bb2-gutter));
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--bb2-gutter);
+    direction: ltr;
+  }
+
+  .bb2-hero__copy {
+    max-width: 560px;
+    direction: var(--bb2-dir, ltr);
+  }
+
+  [dir='rtl'] .bb2-hero__copy {
+    --bb2-dir: rtl;
+    text-align: right;
+  }
+
+  .bb2-hero__heading {
+    margin: 0 0 28px;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: clamp(44px, 5.6vw, 84px);
+    line-height: 1.02;
+    color: var(--bb2-cocoa);
+  }
+
+  .bb2-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 36px;
+  }
+
+  .bb2-hero__btn {
+    min-height: 56px;
+    padding-inline: 32px;
+    font-size: 17px;
+  }
+
+  .bb2-hero__chip {
+    position: absolute;
+    top: 18%;
+    right: 5%;
+    display: grid;
+    gap: 2px;
+    padding: 14px 22px;
+    border-radius: 16px;
+    background: rgb(255 253 249 / 0.94);
+    color: var(--bb2-cocoa);
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgb(74 52 46 / 0.1);
+  }
+
+  .bb2-hero__chip-brand {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .bb2-hero__chip-meta {
+    font-size: 14px;
+    color: var(--bb2-deep-olive);
+    font-weight: 700;
+  }
+
+  .bb2-hero__chip:hover .bb2-hero__chip-brand {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-hero {
+      background: var(--bb2-yin);
+    }
+
+    .bb2-hero__media,
+    .bb2-hero__content {
+      grid-area: auto;
+    }
+
+    .bb2-hero__img {
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-position: 60% 40%;
+    }
+
+    .bb2-hero__content {
+      direction: inherit;
+      padding-block: 24px 8px;
+    }
+
+    [dir='rtl'] .bb2-hero__copy {
+      text-align: start;
+    }
+
+    .bb2-hero__heading {
+      margin-block-end: 20px;
+      font-size: 38px;
+    }
+
+    .bb2-hero__actions {
+      gap: 8px 24px;
+    }
+
+    .bb2-hero__chip {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BB hero",
+  "tag": "div",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Empty = the brand hero photo shipped with the theme." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+    { "type": "header", "content": "Copy (empty = translated default)" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "primary_label", "label": "Button label" },
+    { "type": "url", "id": "primary_link", "label": "Button link" },
+    { "type": "text", "id": "secondary_label", "label": "Link label" },
+    { "type": "url", "id": "secondary_link", "label": "Link URL", "info": "Empty = hide the link." },
+    { "type": "header", "content": "Product chip" },
+    { "type": "product", "id": "chip_product", "label": "Product shown in the photo", "info": "Shows brand, size and price in a small card. Hidden on phones." }
+  ],
+  "presets": [{ "name": "BB hero" }]
+}
+{% endschema %}

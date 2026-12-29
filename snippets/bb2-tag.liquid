@@ -1,0 +1,38 @@
+{%- doc -%}
+  One tag per card (brand playbook): Sold out, Sale (the only Coral element), Bundle, New or Bestseller.
+  Bundle / New / Bestseller come from product tags `badge:Bundle`, `badge:New`, `badge:Bestseller`.
+
+  @param {object} product - The product.
+  @param {string} [class] - Extra classes.
+{%- enddoc -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign kind = ''
+  if product.available == false
+    assign kind = 'soldout'
+  elsif v.compare_at_price > v.price
+    assign kind = 'sale'
+    assign saved = v.compare_at_price | minus: v.price | times: 100.0
+    assign pct = saved | divided_by: v.compare_at_price | round
+  elsif product.tags contains 'badge:Bundle'
+    assign kind = 'bundle'
+  elsif product.tags contains 'badge:New'
+    assign kind = 'new'
+  elsif product.tags contains 'badge:Bestseller'
+    assign kind = 'bestseller'
+  endif
+-%}
+{%- case kind -%}
+  {%- when 'soldout' -%}
+    <span class="bb2-tag bb2-tag--soldout {{ class }}">{{ 'bb2.products.sold_out' | t }}</span>
+  {%- when 'sale' -%}
+    <span class="bb2-tag bb2-tag--sale {{ class }}">
+      {%- if pct >= 5 -%}{{ 'bb2.tags.sale_pct' | t: pct: pct }}{%- else -%}{{ 'bb2.tags.sale' | t }}{%- endif -%}
+    </span>
+  {%- when 'bundle' -%}
+    <span class="bb2-tag bb2-tag--bundle {{ class }}">{{ 'bb2.tags.bundle' | t }}</span>
+  {%- when 'new' -%}
+    <span class="bb2-tag bb2-tag--new {{ class }}">{{ 'bb2.tags.new' | t }}</span>
+  {%- when 'bestseller' -%}
+    <span class="bb2-tag bb2-tag--bestseller {{ class }}">{{ 'bb2.tags.bestseller' | t }}</span>
+{%- endcase -%}

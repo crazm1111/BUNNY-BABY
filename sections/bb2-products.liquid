@@ -1,0 +1,375 @@
+{%- comment -%}
+  Product row ("Loved by Mums"): heading with a hand-drawn heart, View all, and a scrolling row of
+  bb2 product cards. Empty heading = translated default.
+{%- endcomment -%}
+{%- liquid
+  assign c = section.settings.collection
+  assign heading = section.settings.heading
+  if heading == blank
+    assign heading = 'bb2.products.heading' | t
+  endif
+  assign view_all = section.settings.view_all_label
+  if view_all == blank
+    assign view_all = 'bb2.products.view_all' | t
+  endif
+  assign row_id = 'Bb2Row-' | append: section.id
+-%}
+<section class="bb2-section bb2-products" style="--bb2-pt: {{ section.settings.padding_top }}px; --bb2-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="{{ row_id }}-h">
+  <bb2-row class="bb2-container">
+    <div class="bb2-section-head">
+      <h2 class="bb2-h2 bb2-products__heading" id="{{ row_id }}-h">
+        {{ heading }}
+        {%- if section.settings.show_heart -%}
+          <img class="bb2-products__heart" src="{{ 'bb2-doodle-heart.webp' | asset_url }}" alt="" width="160" height="160" loading="lazy">
+        {%- endif -%}
+      </h2>
+      <div class="bb2-products__tools">
+        <button type="button" class="bb2-round-btn" data-bb2-prev aria-controls="{{ row_id }}" aria-label="{{ 'bb.slideshow.previous' | t }}">{% render 'bb2-icon', icon: 'chevron', class: 'bb2-icon--flip bb2-icon--back' %}</button>
+        <button type="button" class="bb2-round-btn" data-bb2-next aria-controls="{{ row_id }}" aria-label="{{ 'bb.slideshow.next' | t }}">{% render 'bb2-icon', icon: 'chevron', class: 'bb2-icon--flip' %}</button>
+        {%- if c != blank -%}
+          <a class="bb2-link bb2-link--olive" href="{{ c.url }}">{{ view_all }} {% render 'bb2-icon', icon: 'arrow-up', size: 20 %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <ul class="bb2-products__track" id="{{ row_id }}" role="list" data-bb2-track>
+      {%- if c != blank and c.products_count > 0 -%}
+        {%- for product in c.products limit: section.settings.limit -%}
+          <li class="bb2-products__item">{% render 'bb2-product-card', product: product %}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..5) -%}
+          <li class="bb2-products__item">
+            <article class="bb2-card">
+              <span class="bb2-card__media">{{ 'product-apparel-1' | placeholder_svg_tag: 'bb2-card__img bb2-card__img--placeholder' }}</span>
+              <div class="bb2-card__body"><p class="bb2-card__vendor">Brand</p><h3 class="bb2-card__title">Product title</h3></div>
+            </article>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </bb2-row>
+</section>
+
+<script src="{{ 'bb2-home.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  .bb2-products__heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .bb2-products__heart {
+    width: clamp(40px, 4.4vw, 62px);
+    height: auto;
+    mix-blend-mode: multiply;
+    transform: translateY(-4px) rotate(-6deg);
+  }
+
+  .bb2-products__tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bb2-round-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--bb2-tap);
+    height: var(--bb2-tap);
+    padding: 0;
+    border: 1.5px solid var(--bb2-line);
+    border-radius: 50%;
+    background: var(--bb2-card);
+    color: var(--bb2-cocoa);
+    cursor: pointer;
+  }
+
+  .bb2-round-btn:hover:not(:disabled) {
+    border-color: var(--bb2-deep-olive);
+    color: var(--bb2-deep-olive);
+  }
+
+  .bb2-round-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .bb2-icon--back {
+    transform: scaleX(-1);
+  }
+
+  [dir='rtl'] .bb2-icon--back {
+    transform: none;
+  }
+
+  @media screen and (min-width: 990px) {
+    bb2-row[data-overflow] .bb2-round-btn {
+      display: inline-flex;
+    }
+  }
+
+  .bb2-products__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 4 * 28px) / 5);
+    gap: 28px;
+    margin: 0;
+    padding: 4px 2px 12px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .bb2-products__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bb2-products__item {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  @media screen and (max-width: 1199px) {
+    .bb2-products__track {
+      grid-auto-columns: calc((100% - 3 * 20px) / 3.4);
+      gap: 20px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-products__track {
+      grid-auto-columns: calc((100% - 16px) / 2);
+      gap: 16px;
+      margin-inline: calc(-1 * var(--bb2-gutter));
+      padding-inline: var(--bb2-gutter);
+      scroll-padding-inline: var(--bb2-gutter);
+    }
+
+    .bb2-products__heading {
+      font-size: 28px;
+    }
+  }
+
+  /* ---- bb2 product card ---- */
+  .bb2-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .bb2-card__media {
+    display: block;
+    aspect-ratio: 1 / 0.91;
+    border-radius: var(--bb2-radius);
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .bb2-card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 9%;
+    transition: transform 0.35s var(--bb2-ease);
+  }
+
+  .bb2-card__img--placeholder {
+    fill: var(--bb2-line);
+  }
+
+  .bb2-card:hover .bb2-card__img {
+    transform: scale(1.03);
+  }
+
+  .bb2-card__tag {
+    position: absolute;
+    top: 14px;
+    inset-inline-start: 14px;
+  }
+
+  .bb2-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-block-start: 16px;
+  }
+
+  .bb2-card__vendor {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: var(--bb2-text-soft);
+  }
+
+  .bb2-card__title {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .bb2-card__title a {
+    color: var(--bb2-cocoa);
+    text-decoration: none;
+  }
+
+  .bb2-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 64px;
+  }
+
+  .bb2-card__title a:focus-visible {
+    outline: 2px solid var(--bb2-deep-olive);
+    outline-offset: 2px;
+  }
+
+  .bb2-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 26px;
+    margin-block-start: 4px;
+    font-size: 15px;
+    color: var(--bb2-text-soft);
+  }
+
+  .bb2-card__dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .bb2-card__dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--dot, var(--bb2-line));
+    box-shadow: inset 0 0 0 1px rgb(74 52 46 / 0.12);
+  }
+
+  .bb2-card__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-block-start: 12px;
+  }
+
+  .bb2-card__now {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--bb2-cocoa);
+  }
+
+  .bb2-card__was {
+    font-size: 15px;
+    color: var(--bb2-text-soft);
+  }
+
+  .bb2-card__save {
+    min-height: 22px;
+    margin: 2px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--bb2-deep-olive);
+  }
+
+  .bb2-card__action {
+    position: relative;
+    z-index: 1;
+    margin-block-start: auto;
+    padding-block-start: 14px;
+  }
+
+  .bb2-card__action .bb2-btn {
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  .bb2-card__action .bb2-btn[aria-busy='true'] {
+    opacity: 0.8;
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-card__tag {
+      top: 10px;
+      inset-inline-start: 10px;
+      font-size: 12px;
+      padding: 3px 9px;
+    }
+
+    .bb2-card__body {
+      padding-block-start: 12px;
+    }
+
+    .bb2-card__vendor {
+      font-size: 13px;
+    }
+
+    .bb2-card__title {
+      font-size: 15px;
+    }
+
+    .bb2-card__meta {
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .bb2-card__dot {
+      width: 14px;
+      height: 14px;
+    }
+
+    .bb2-card__now {
+      font-size: 19px;
+    }
+
+    .bb2-card__was,
+    .bb2-card__save {
+      font-size: 13px;
+    }
+
+    .bb2-card__action .bb2-btn {
+      min-height: 46px;
+      gap: 8px;
+      padding-inline: 12px;
+      font-size: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bb2-card__img {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BB product row",
+  "tag": "div",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Empty = \"Loved by Mums\" (translated)." },
+    { "type": "checkbox", "id": "show_heart", "label": "Hand-drawn heart after the heading", "default": true },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 4, "max": 20, "step": 1, "default": 10 },
+    { "type": "text", "id": "view_all_label", "label": "\"View all\" label", "info": "Empty = translated default." },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [{ "name": "BB product row" }]
+}
+{% endschema %}

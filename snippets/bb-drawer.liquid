@@ -65,7 +65,9 @@
       <div class="bb-drawer__panel bb-drawer__panel--root" data-bb-panel="root">
         <div class="bb-drawer__topbar">
           <a class="bb-drawer__logo" href="{{ routes.root_url }}">
-            {%- if settings.logo != blank -%}
+            {%- if settings.bb2_svg_logo -%}
+              {% render 'bb2-logo', variant: 'horizontal' %}
+            {%- elsif settings.logo != blank -%}
               {{ settings.logo | image_url: height: 80 | image_tag: height: 40, alt: shop.name, loading: 'lazy' }}
             {%- else -%}
               {{ shop.name }}
@@ -163,6 +165,21 @@
             {%- endfor -%}
           </ul>
         </section>
+
+        {%- if bs.bb2_links_menu.links.size > 0 -%}
+          <section class="bb-drawer__group" aria-label="{{ bs.bb2_links_menu.title | escape }}">
+            <ul class="bb-drawer__rows" role="list">
+              {%- for link in bs.bb2_links_menu.links -%}
+                <li>
+                  <a class="bb-drawer__row" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+                    <span class="bb-drawer__row-title">{{ link.title }}</span>
+                    {{ chevron }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </section>
+        {%- endif -%}
 
         {%- if brands_link != blank and brands_link.links != blank -%}
           <section class="bb-drawer__group" aria-labelledby="{{ drawer_id }}-brands">
