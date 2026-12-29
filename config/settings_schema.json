@@ -2129,7 +2129,7 @@
         "type": "checkbox",
         "id": "bb_campaign_on",
         "label": "Campaign on",
-        "default": true
+        "default": false
       },
       {
         "type": "text",
@@ -2174,7 +2174,7 @@
         "id": "bb_visible_search",
         "label": "Visible search field in the desktop header",
         "info": "Shows a full search field next to the logo. Typing opens predictive search.",
-        "default": true
+        "default": false
       },
       {
         "type": "checkbox",

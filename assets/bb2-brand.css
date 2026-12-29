@@ -888,3 +888,56 @@ body {
     height: 24px;
   }
 }
+
+/* ---------- Theme colour + shape variables, pinned to the brand ----------
+   Set here (not only in theme settings) so the brand holds even if the store's
+   saved settings differ. Higher specificity than the theme's own :root block. */
+:root:root {
+  --color-background: #f9f5ee;
+  --color-background-rgb: 249 245 238;
+  --color-foreground: #4a342e;
+  --color-foreground-rgb: 74 52 46;
+  --color-border: #e6d8c6;
+  --color-border-rgb: 230 216 198;
+
+  --color-primary-button-background: #66733a;
+  --color-primary-button-text: #f9f5ee;
+  --color-primary-button-border: #66733a;
+  --color-primary-button-hover-background: #57622f;
+  --color-primary-button-hover-text: #f9f5ee;
+  --color-primary-button-hover-border: #57622f;
+  --color-primary-button-focus-outline: #4a342e;
+
+  --color-secondary-button-background: transparent;
+  --color-secondary-button-text: #4a342e;
+  --color-secondary-button-border: #4a342e;
+  --color-secondary-button-hover-background: #4a342e;
+  --color-secondary-button-hover-text: #f9f5ee;
+  --color-secondary-button-hover-border: #4a342e;
+
+  --color-variant-background: #fffdf9;
+  --color-variant-text: #4a342e;
+  --color-variant-text-rgb: 74 52 46;
+  --color-variant-border: #e6d8c6;
+  --color-variant-hover-background: #fffdf9;
+  --color-variant-hover-text: #4a342e;
+  --color-variant-hover-border: #66733a;
+
+  --color-selected-variant-background: #66733a;
+  --color-selected-variant-text: #f9f5ee;
+  --color-selected-variant-text-rgb: 249 245 238;
+  --color-selected-variant-border: #66733a;
+  --color-selected-variant-hover-background: #57622f;
+  --color-selected-variant-hover-text: #f9f5ee;
+  --color-selected-variant-hover-border: #57622f;
+
+  --color-input-background: #fffdf9;
+  --color-input-text: #4a342e;
+  --color-input-text-rgb: 74 52 46;
+  --color-input-border: #e6d8c6;
+
+  --style-border-radius-buttons-primary: 100px;
+  --style-border-radius-buttons-secondary: 100px;
+  --style-border-radius-pills: 100px;
+  --style-border-radius-inputs: 12px;
+}
