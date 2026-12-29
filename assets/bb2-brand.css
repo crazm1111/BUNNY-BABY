@@ -941,3 +941,10 @@ body {
   --style-border-radius-pills: 100px;
   --style-border-radius-inputs: 12px;
 }
+
+/* Let the offers ribbon sit over the section above it */
+.shopify-section:has(.bb2-offers) {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}

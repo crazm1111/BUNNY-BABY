@@ -111,3 +111,24 @@ class Bb2Row extends HTMLElement {
 }
 
 if (!customElements.get('bb2-row')) customElements.define('bb2-row', Bb2Row);
+
+/* Peek-in: elements with [data-bb2-peek] get .is-peeking once they are well into view */
+(() => {
+  const items = document.querySelectorAll('[data-bb2-peek]:not(.is-peeking)');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach((el) => el.classList.add('is-peeking'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-peeking');
+        io.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '0px 0px -20% 0px', threshold: 0.6 }
+  );
+  items.forEach((el) => io.observe(el));
+})();

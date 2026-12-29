@@ -20,7 +20,11 @@
           assign preset = block.settings.preset
           assign label = block.settings.label
           if label == blank and preset != 'custom'
-            assign key = 'bb2.categories.' | append: preset
+            if preset contains 'need_'
+              assign key = 'bunny_baby.home.' | append: preset
+            else
+              assign key = 'bb2.categories.' | append: preset
+            endif
             assign label = key | t
           endif
           if label == blank
@@ -31,6 +35,10 @@
         -%}
         <li class="bb2-cats__item" {{ block.shopify_attributes }}>
           <a class="bb2-cats__link" href="{{ url }}">
+            <span class="bb2-cats__figure">
+            {%- if forloop.last and section.settings.show_doodle -%}
+              <img class="bb2-cats__doodle" src="{{ 'bb2-doodle-bunnies.webp' | asset_url }}" alt="" width="220" height="300" loading="lazy" data-bb2-peek>
+            {%- endif -%}
             <span class="bb2-cats__circle">
               {%- if block.settings.image != blank -%}
                 {{ block.settings.image | image_url: width: 400 | image_tag: class: 'bb2-cats__img', widths: '160, 240, 320, 400', sizes: '(min-width: 990px) 170px, 22vw', alt: '', loading: 'lazy' }}
@@ -40,16 +48,18 @@
                 {{ c.image | image_url: width: 400 | image_tag: class: 'bb2-cats__img', widths: '160, 240, 320, 400', sizes: '(min-width: 990px) 170px, 22vw', alt: '', loading: 'lazy' }}
               {%- endif -%}
             </span>
+            </span>
             <span class="bb2-cats__label">{{ label }}</span>
           </a>
-          {%- if forloop.last and section.settings.show_doodle -%}
-            <img class="bb2-cats__doodle" src="{{ 'bb2-doodle-bunnies.webp' | asset_url }}" alt="" width="300" height="375" loading="lazy">
-          {%- endif -%}
         </li>
       {%- endfor -%}
     </ul>
   </div>
 </section>
+
+{%- if section.settings.show_doodle -%}
+  <script src="{{ 'bb2-home.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- endif -%}
 
 {% stylesheet %}
   .bb2-cats__grid {
@@ -100,8 +110,15 @@
     line-height: 1.3;
   }
 
-  .bb2-cats__link:hover .bb2-cats__circle {
+  .bb2-cats__link:hover .bb2-cats__figure {
     transform: translateY(-4px);
+  }
+
+  .bb2-cats__figure {
+    transition: transform 0.25s var(--bb2-ease);
+  }
+
+  .bb2-cats__link:hover .bb2-cats__circle {
     box-shadow: 0 10px 22px rgb(74 52 46 / 0.08);
   }
 
@@ -114,18 +131,45 @@
     outline-offset: 4px;
   }
 
+  /* Bunnies hide behind the last circle and peek out when the section scrolls into view */
+  .bb2-cats__figure {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    max-width: 190px;
+  }
+
   .bb2-cats__doodle {
+    --peek-x: -48%;
+    --flip: 1;
     position: absolute;
-    top: -22%;
-    inset-inline-end: -14%;
-    width: 44%;
+    z-index: -1;
+    top: -4%;
+    inset-inline-end: -24%;
+    width: 52%;
     height: auto;
-    mix-blend-mode: multiply;
     pointer-events: none;
+    transform: scaleX(var(--flip)) translate(var(--peek-x), 34%) rotate(-8deg);
+    opacity: 0;
+    transition:
+      transform 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) 0.25s,
+      opacity 0.35s ease 0.25s;
   }
 
   [dir='rtl'] .bb2-cats__doodle {
-    transform: scaleX(-1);
+    --flip: -1;
+  }
+
+  .bb2-cats__doodle.is-peeking {
+    transform: scaleX(var(--flip)) translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  .bb2-cats__link:hover .bb2-cats__doodle.is-peeking {
+    transform: scaleX(var(--flip)) translate(4%, -6%) rotate(3deg);
+    transition-delay: 0s;
+    transition-duration: 0.45s;
   }
 
   @media screen and (max-width: 989px) {
@@ -135,9 +179,8 @@
     }
 
     .bb2-cats__doodle {
-      top: -14%;
-      inset-inline-end: -6%;
-      width: 40%;
+      inset-inline-end: -20%;
+      width: 50%;
     }
   }
 
@@ -152,8 +195,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bb2-cats__circle {
+    .bb2-cats__circle,
+    .bb2-cats__doodle {
       transition: none;
+    }
+
+    .bb2-cats__doodle {
+      transform: scaleX(var(--flip));
+      opacity: 1;
     }
   }
 {% endstylesheet %}
@@ -185,6 +234,14 @@
           { "value": "diapering", "label": "Diapering" },
           { "value": "gear", "label": "Gear & Nursery" },
           { "value": "play", "label": "Play" },
+          { "value": "need_feeding", "label": "Feeding (bottles)" },
+          { "value": "need_pacifiers", "label": "Pacifiers" },
+          { "value": "need_shower", "label": "Shower" },
+          { "value": "need_diapers", "label": "Diapers" },
+          { "value": "need_breastfeeding", "label": "Breastfeeding (pumps)" },
+          { "value": "need_strollers", "label": "Strollers" },
+          { "value": "need_car_seats", "label": "Car seats" },
+          { "value": "need_sleeping", "label": "Sleeping" },
           { "value": "custom", "label": "Custom text / collection title" }
         ], "default": "custom", "info": "Presets are translated into Arabic automatically." },
         { "type": "text", "id": "label", "label": "Custom label" },

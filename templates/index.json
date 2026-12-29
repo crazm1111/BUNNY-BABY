@@ -113,7 +113,7 @@
       "settings": {
         "heading": "",
         "padding_top": 72,
-        "padding_bottom": 24
+        "padding_bottom": 56
       }
     },
     "categories": {
@@ -123,70 +123,70 @@
           "type": "category",
           "settings": {
             "collection": "feeding",
-            "preset": "feeding",
+            "preset": "need_feeding",
             "label": "",
-            "art": "feeding"
+            "art": "bottle-plus"
+          }
+        },
+        "cat_pacifiers": {
+          "type": "category",
+          "settings": {
+            "collection": "soothers-and-teething",
+            "preset": "need_pacifiers",
+            "label": "",
+            "art": "soothing"
+          }
+        },
+        "cat_shower": {
+          "type": "category",
+          "settings": {
+            "collection": "bath-and-skincare",
+            "preset": "need_shower",
+            "label": "",
+            "art": "bath"
+          }
+        },
+        "cat_diapers": {
+          "type": "category",
+          "settings": {
+            "collection": "diapers-and-wipes",
+            "preset": "need_diapers",
+            "label": "",
+            "art": "diapering"
           }
         },
         "cat_breastfeeding": {
           "type": "category",
           "settings": {
-            "collection": "breastfeeding-and-mum",
-            "preset": "breastfeeding",
+            "collection": "breast-pumps",
+            "preset": "need_breastfeeding",
             "label": "",
             "art": "breastfeeding"
           }
         },
-        "cat_mealtime": {
+        "cat_strollers": {
           "type": "category",
           "settings": {
-            "collection": "weaning-and-mealtime",
-            "preset": "mealtime",
-            "label": "",
-            "art": "mealtime"
-          }
-        },
-        "cat_bath": {
-          "type": "category",
-          "settings": {
-            "collection": "bath-and-skincare",
-            "preset": "bath",
-            "label": "",
-            "art": "bath"
-          }
-        },
-        "cat_soothing": {
-          "type": "category",
-          "settings": {
-            "collection": "soothers-and-teething",
-            "preset": "soothing",
-            "label": "",
-            "art": "soothing"
-          }
-        },
-        "cat_diapering": {
-          "type": "category",
-          "settings": {
-            "collection": "diapering-and-potty",
-            "preset": "diapering",
-            "label": "",
-            "art": "diapering"
-          }
-        },
-        "cat_gear": {
-          "type": "category",
-          "settings": {
-            "collection": "gear-and-nursery",
-            "preset": "gear",
+            "collection": "strollers-and-travel-systems",
+            "preset": "need_strollers",
             "label": "",
             "art": "gear"
           }
         },
-        "cat_play": {
+        "cat_car_seats": {
           "type": "category",
           "settings": {
-            "collection": "play-and-outdoor",
-            "preset": "play",
+            "collection": "car-seats",
+            "preset": "need_car_seats",
+            "label": "",
+            "art": "carseat"
+          }
+        },
+        "cat_sleeping": {
+          "type": "category",
+          "settings": {
+            "collection": "cribs-and-baby-beds",
+            "preset": "need_sleeping",
             "label": "",
             "art": "play"
           }
@@ -194,19 +194,19 @@
       },
       "block_order": [
         "cat_feeding",
+        "cat_pacifiers",
+        "cat_shower",
+        "cat_diapers",
         "cat_breastfeeding",
-        "cat_mealtime",
-        "cat_bath",
-        "cat_soothing",
-        "cat_diapering",
-        "cat_gear",
-        "cat_play"
+        "cat_strollers",
+        "cat_car_seats",
+        "cat_sleeping"
       ],
       "settings": {
         "heading": "",
         "show_doodle": true,
-        "padding_top": 40,
-        "padding_bottom": 56
+        "padding_top": 56,
+        "padding_bottom": 64
       }
     },
     "loved": {
@@ -217,8 +217,8 @@
         "collection": "la-frutta",
         "limit": 10,
         "view_all_label": "",
-        "padding_top": 64,
-        "padding_bottom": 48
+        "padding_top": 72,
+        "padding_bottom": 80
       }
     },
     "offers": {
@@ -263,7 +263,7 @@
       "settings": {
         "heading": "",
         "show_ribbon": true,
-        "padding_top": 64,
+        "padding_top": 56,
         "padding_bottom": 80
       }
     }

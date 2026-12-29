@@ -50,15 +50,16 @@
     --bb2-wave-bg: var(--bb2-card);
   }
 
+  /* The ribbon crosses the seam between the product row and this section */
   .bb2-offers__ribbon {
     position: absolute;
-    top: -18px;
+    top: -70px;
     inset-inline-end: 4%;
-    width: min(56%, 760px);
+    width: min(48%, 700px);
     height: auto;
     mix-blend-mode: multiply;
     pointer-events: none;
-    z-index: 1;
+    z-index: 3;
   }
 
   [dir='rtl'] .bb2-offers__ribbon {
@@ -212,8 +213,9 @@
 
   @media screen and (max-width: 749px) {
     .bb2-offers__ribbon {
-      top: -6px;
-      width: 80%;
+      top: -40px;
+      inset-inline-end: 2%;
+      width: 78%;
     }
   }
 
