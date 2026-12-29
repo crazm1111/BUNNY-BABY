@@ -10,7 +10,7 @@
 -%}
 <section class="bb2-section bb2-offers bb2-wave" style="--bb2-wave-bg: var(--bb2-card); --bb2-pt: {{ section.settings.padding_top }}px; --bb2-pb: {{ section.settings.padding_bottom }}px;">
   {%- if section.settings.show_ribbon -%}
-    <img class="bb2-offers__ribbon" src="{{ 'bb2-ribbon.webp' | asset_url }}" alt="" width="1200" height="214" loading="lazy">
+    <img class="bb2-offers__ribbon" src="{{ 'bb2-ribbon.webp' | asset_url }}" alt="" width="1400" height="204" loading="lazy">
   {%- endif -%}
   <div class="bb2-container">
     <div class="bb2-section-head bb2-section-head--center">
@@ -57,7 +57,6 @@
     inset-inline-end: 4%;
     width: min(48%, 700px);
     height: auto;
-    mix-blend-mode: multiply;
     pointer-events: none;
     z-index: 3;
   }

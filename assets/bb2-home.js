@@ -132,3 +132,101 @@ if (!customElements.get('bb2-row')) customElements.define('bb2-row', Bb2Row);
   );
   items.forEach((el) => io.observe(el));
 })();
+
+/* ---------------------------------------------------------------------------
+   Stage doors: the arch opens into a full-screen wash of its colour, the bunny
+   glides to the centre, then we navigate. The next page picks the same colour
+   up (see the inline script in layout/theme.liquid) and lifts it away.
+   --------------------------------------------------------------------------- */
+(() => {
+  if (window.__bb2Doors) return;
+  window.__bb2Doors = true;
+
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+  const DURATION = 700;
+
+  const prefetch = (href) => {
+    if (document.querySelector(`link[rel="prefetch"][href="${CSS.escape(href)}"]`)) return;
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = href;
+    document.head.append(link);
+  };
+
+  document.addEventListener('pointerdown', (event) => {
+    const door = event.target instanceof Element && event.target.closest('[data-bb2-door]');
+    if (door instanceof HTMLAnchorElement) prefetch(door.href);
+  });
+
+  document.addEventListener('click', (event) => {
+    const door = event.target instanceof Element && event.target.closest('[data-bb2-door]');
+    if (!(door instanceof HTMLAnchorElement)) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (door.target && door.target !== '_self') return;
+    if (reduce() || !('animate' in Element.prototype)) return;
+
+    const arch = door.querySelector('.bb2-stages__arch');
+    const art = door.querySelector('.bb2-stages__art');
+    if (!arch) return;
+    event.preventDefault();
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const r = arch.getBoundingClientRect();
+    const color = getComputedStyle(arch).backgroundColor;
+    const top = r.width / 2;
+
+    const fx = document.createElement('div');
+    fx.className = 'bb2-door-fx';
+    fx.style.background = color;
+    fx.setAttribute('aria-hidden', 'true');
+
+    let artTarget = null;
+    if (art instanceof HTMLImageElement) {
+      const a = art.getBoundingClientRect();
+      const scale = Math.min(2, (vh * 0.34) / a.height, (vw * 0.6) / a.width);
+      const clone = art.cloneNode(true);
+      clone.removeAttribute('srcset');
+      clone.removeAttribute('loading');
+      clone.className = 'bb2-door-fx__art';
+      Object.assign(clone.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
+      fx.append(clone);
+      const dx = vw / 2 - (a.left + a.width / 2);
+      const dy = vh / 2 - (a.top + a.height / 2);
+      clone.animate(
+        [{ transform: 'translate(0, 0) scale(1)' }, { transform: `translate(${dx}px, ${dy}px) scale(${scale})` }],
+        { duration: DURATION, easing: EASE, fill: 'forwards' }
+      );
+      artTarget = { src: art.currentSrc || art.src, w: a.width * scale, h: a.height * scale };
+    }
+
+    document.body.append(fx);
+    door.classList.add('is-opening');
+
+    const from = `inset(${r.top}px ${vw - r.right}px ${vh - r.bottom}px ${r.left}px round ${top}px ${top}px 18px 18px)`;
+    const to = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)';
+    const anim = fx.animate([{ clipPath: from }, { clipPath: to }], { duration: DURATION, easing: EASE, fill: 'forwards' });
+
+    try {
+      sessionStorage.setItem('bb2-door', JSON.stringify({ c: color, t: Date.now(), art: artTarget }));
+    } catch (e) {}
+
+    let gone = false;
+    const go = () => {
+      if (gone) return;
+      gone = true;
+      fx.classList.add('is-waiting');
+      window.location.assign(door.href);
+    };
+    anim.finished.then(go, go);
+    setTimeout(go, DURATION + 300);
+  });
+
+  // Coming back with the browser's back button: clear the old wash.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    document.querySelectorAll('.bb2-door-fx').forEach((el) => el.remove());
+    document.querySelectorAll('[data-bb2-door].is-opening').forEach((el) => el.classList.remove('is-opening'));
+  });
+})();

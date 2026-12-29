@@ -166,10 +166,10 @@
     opacity: 1;
   }
 
-  .bb2-cats__link:hover .bb2-cats__doodle.is-peeking {
-    transform: scaleX(var(--flip)) translate(4%, -6%) rotate(3deg);
-    transition-delay: 0s;
-    transition-duration: 0.45s;
+  /* Shy on hover: they duck back behind the circle, then peek out again when the pointer leaves */
+  .bb2-cats__link:is(:hover, :focus-visible) .bb2-cats__doodle.is-peeking {
+    transform: scaleX(var(--flip)) translate(var(--peek-x), 34%) rotate(-8deg);
+    transition: transform 0.32s cubic-bezier(0.55, 0, 0.75, 0.2) 0s;
   }
 
   @media screen and (max-width: 989px) {

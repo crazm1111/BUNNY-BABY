@@ -948,3 +948,87 @@ body {
   z-index: 2;
   overflow: visible;
 }
+
+/* ---------- Stage-door transition ---------- */
+.bb2-door-fx,
+.bb2-door-in {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+.bb2-door-fx__art {
+  position: fixed;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* While the next page loads: the bunny breathes gently */
+.bb2-door-fx.is-waiting .bb2-door-fx__art {
+  animation: bb2-door-breathe 1.6s ease-in-out 0.1s infinite alternate;
+}
+
+@keyframes bb2-door-breathe {
+  to {
+    translate: 0 -8px;
+  }
+}
+
+.bb2-door-in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bb2-door-in__art {
+  object-fit: contain;
+}
+
+.bb2-door-in.is-leaving {
+  animation: bb2-door-lift 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.bb2-door-in.is-leaving .bb2-door-in__art {
+  animation: bb2-door-art-out 0.5s cubic-bezier(0.55, 0, 0.75, 0.2) forwards;
+}
+
+@keyframes bb2-door-lift {
+  from {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+
+  to {
+    transform: translateY(-104%);
+    border-end-start-radius: 50% 18vh;
+    border-end-end-radius: 50% 18vh;
+  }
+}
+
+@keyframes bb2-door-art-out {
+  to {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.92);
+  }
+}
+
+/* The page underneath settles in as the colour lifts */
+html.bb2-door-arriving main {
+  animation: bb2-door-page-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+}
+
+@keyframes bb2-door-page-in {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb2-door-fx,
+  .bb2-door-in {
+    display: none;
+  }
+}

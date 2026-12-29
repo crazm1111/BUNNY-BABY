@@ -42,6 +42,51 @@
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+    <script>
+      /* Stage-door arrival: continue the colour wash from the homepage, then lift it away. */
+      (function () {
+        try {
+          var raw = sessionStorage.getItem('bb2-door');
+          if (!raw) return;
+          sessionStorage.removeItem('bb2-door');
+          var d = JSON.parse(raw);
+          if (!d || Date.now() - d.t > 8000) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var o = document.createElement('div');
+          o.className = 'bb2-door-in';
+          o.setAttribute('aria-hidden', 'true');
+          o.style.background = d.c;
+          if (d.art && d.art.src) {
+            var i = new Image();
+            i.src = d.art.src;
+            i.alt = '';
+            i.className = 'bb2-door-in__art';
+            i.style.width = d.art.w + 'px';
+            i.style.height = d.art.h + 'px';
+            o.appendChild(i);
+          }
+          document.body.appendChild(o);
+          document.documentElement.classList.add('bb2-door-arriving');
+          var done = false;
+          var leave = function () {
+            if (done) return;
+            done = true;
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                o.classList.add('is-leaving');
+                setTimeout(function () {
+                  o.remove();
+                  document.documentElement.classList.remove('bb2-door-arriving');
+                }, 1000);
+              });
+            });
+          };
+          if (document.readyState !== 'loading') leave();
+          else document.addEventListener('DOMContentLoaded', function () { setTimeout(leave, 120); }, { once: true });
+          setTimeout(leave, 2500);
+        } catch (e) {}
+      })();
+    </script>
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
     {% render 'chat-drawer' %}

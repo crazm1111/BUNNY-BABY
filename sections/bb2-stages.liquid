@@ -34,7 +34,7 @@
           endcase
         -%}
         <li class="bb2-stages__item bb2-stages__item--{{ block.settings.tint }}" {{ block.shopify_attributes }}>
-          <a class="bb2-stages__link" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+          <a class="bb2-stages__link" href="{{ block.settings.link | default: routes.all_products_collection_url }}" data-bb2-door>
             <span class="bb2-stages__arch">
               {%- if block.settings.image != blank -%}
                 {{ block.settings.image | image_url: width: 520 | image_tag: class: 'bb2-stages__art', widths: '260, 400, 520', sizes: '200px', alt: '', loading: 'lazy' }}
@@ -49,6 +49,8 @@
     </ul>
   </div>
 </section>
+
+<script src="{{ 'bb2-home.js' | asset_url }}" type="module" fetchpriority="low"></script>
 
 {% stylesheet %}
   .bb2-stages__grid {
@@ -128,6 +130,15 @@
 
   .bb2-stages__link:hover .bb2-stages__art {
     transform: translateY(-6px);
+  }
+
+  .bb2-stages__link:active .bb2-stages__arch,
+  .bb2-stages__link.is-opening .bb2-stages__arch {
+    transform: scale(0.97);
+  }
+
+  .bb2-stages__arch {
+    transition: transform 0.18s var(--bb2-ease);
   }
 
   .bb2-stages__link:focus-visible {
