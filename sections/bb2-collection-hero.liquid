@@ -31,7 +31,23 @@
     assign d2000 = 'bb2-plp-' | append: art | append: '-2000.webp'
     assign mob = 'bb2-plp-' | append: art | append: '-mobile.webp'
   -%}
-  <section class="bb2-cohero" {{ hero.shopify_attributes }}>
+  {%- liquid
+    if hero.settings.image != blank
+      assign fill_d = hero.settings.image | image_url: width: 400
+    else
+      assign fill_d = d1200 | asset_url
+    endif
+    if hero.settings.image_mobile != blank
+      assign fill_m = hero.settings.image_mobile | image_url: width: 300
+    elsif art != 'none'
+      assign fill_m = mob | asset_url
+    else
+      assign fill_m = fill_d
+    endif
+  -%}
+  <section class="bb2-cohero" style="--fill-d: url('{{ fill_d }}'); --fill-m: url('{{ fill_m }}');" {{ hero.shopify_attributes }}>
+    <span class="bb2-cohero__fill bb2-cohero__fill--start" aria-hidden="true"></span>
+    <span class="bb2-cohero__fill bb2-cohero__fill--end" aria-hidden="true"></span>
     <picture class="bb2-cohero__media">
       {%- if hero.settings.image_mobile != blank -%}
         <source media="(max-width: 749px)" srcset="{{ hero.settings.image_mobile | image_url: width: 1170 }}">
@@ -39,13 +55,13 @@
         <source media="(max-width: 749px)" srcset="{{ mob | asset_url }}">
       {%- endif -%}
       {%- if hero.settings.image != blank -%}
-        {{ hero.settings.image | image_url: width: 2000 | image_tag: class: 'bb2-cohero__img', widths: '1000, 1400, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
+        {{ hero.settings.image | image_url: width: 2000 | image_tag: class: 'bb2-cohero__img', widths: '800, 1200, 1600, 2000', sizes: '(max-width: 749px) 100vw, 66vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
       {%- elsif art != 'none' -%}
         <img
           class="bb2-cohero__img"
           src="{{ d1200 | asset_url }}"
           srcset="{{ d1200 | asset_url }} 1200w, {{ d2000 | asset_url }} 2000w"
-          sizes="100vw"
+          sizes="(max-width: 749px) 100vw, 66vw"
           width="2000"
           height="667"
           alt=""
@@ -76,24 +92,59 @@
 </div>
 
 {% stylesheet %}
+  /* Measured from the reference designs:
+     desktop: hero 18.3% of the width at its lowest point, curve 3.4% deep;
+     phone:   hero 39% of the width, curve 6.2% deep;
+     the photo's edge dips lowest at ~62% of the width and rises at both ends. */
   .bb2-cohero {
+    --h: clamp(220px, 18.3vw, 380px);
+    --wave: clamp(26px, 3.4vw, 60px);
+    --img-scale: 1.18;
+    --img-top: -9%;
+    --img-end: 6vw;
     position: relative;
-    display: grid;
+    height: var(--h);
     overflow: hidden;
+    isolation: isolate;
     background: var(--bb2-olive-20);
   }
 
-  .bb2-cohero__media,
-  .bb2-cohero__copy {
-    grid-area: 1 / 1;
+  /* The banner's own edges, stretched and softened, continue the wall and table
+     past the photo so the copy sits on the same scene with no seam. */
+  .bb2-cohero__fill {
+    position: absolute;
+    inset-block: -30px;
+    z-index: -1;
+    background-image: var(--fill-d);
+    background-repeat: no-repeat;
+    background-size: 4000% 100%;
+    filter: blur(18px) saturate(1.05);
+  }
+
+  .bb2-cohero__fill--start {
+    left: -40px;
+    right: 30%;
+    background-position: 0 0;
+  }
+
+  .bb2-cohero__fill--end {
+    right: -40px;
+    width: calc(var(--img-end) + 80px);
+    background-position: 100% 0;
+  }
+
+  .bb2-cohero__media {
+    position: absolute;
+    top: var(--img-top);
+    right: var(--img-end);
+    height: calc(100% * var(--img-scale));
   }
 
   .bb2-cohero__img {
     display: block;
-    width: 100%;
-    height: clamp(260px, 26vw, 420px);
-    object-fit: cover;
-    object-position: 85% 50%;
+    width: auto;
+    height: 100%;
+    max-width: none;
   }
 
   /* Soft wave along the bottom edge, in the page colour */
@@ -102,10 +153,10 @@
     position: absolute;
     inset-inline: 0;
     bottom: -1px;
-    height: clamp(26px, 4vw, 56px);
+    height: var(--wave);
     background: var(--bb2-yin);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 40C300 8 560 0 820 18s420 38 620 10V56H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 40C300 8 560 0 820 18s420 38 620 10V56H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 37C40 14 100 2 180 0s140 20 220 45c160 35 360 57 500 55c180-3 360-30 540-90V100H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 37C40 14 100 2 180 0s140 20 220 45c160 35 360 57 500 55c180-3 360-30 540-90V100H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     pointer-events: none;
   }
 
@@ -116,13 +167,14 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block-end: clamp(24px, 3vw, 48px);
+    height: 100%;
+    padding-block-end: var(--wave);
     direction: ltr;
   }
 
   .bb2-cohero__title,
   .bb2-cohero__sub {
-    max-width: 52%;
+    max-width: 50%;
   }
 
   [dir='rtl'] .bb2-cohero__title,
@@ -135,16 +187,54 @@
     margin: 0;
     font-family: var(--font-heading--family);
     font-weight: 600;
-    font-size: clamp(38px, 5vw, 76px);
+    font-size: clamp(36px, 4.6vw, 80px);
     line-height: 1;
     color: var(--bb2-cocoa);
   }
 
   .bb2-cohero__sub {
-    margin: 14px 0 0;
-    font-size: clamp(17px, 1.9vw, 28px);
+    margin: 0.5em 0 0;
+    font-size: clamp(16px, 1.85vw, 30px);
     line-height: 1.3;
     color: var(--bb2-cocoa);
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-cohero {
+      --h: max(150px, 39vw);
+      --wave: 6.2vw;
+      --img-scale: 1.1;
+      --img-top: -5%;
+      --img-end: 0px;
+    }
+
+    .bb2-cohero__fill {
+      background-image: var(--fill-m);
+    }
+
+    .bb2-cohero__fill--end {
+      display: none;
+    }
+
+    .bb2-cohero__copy {
+      justify-content: flex-start;
+      padding-block: 4.5vw var(--wave);
+    }
+
+    .bb2-cohero__title,
+    .bb2-cohero__sub {
+      max-width: 46%;
+    }
+
+    .bb2-cohero__title {
+      font-size: clamp(24px, 7.2vw, 34px);
+      line-height: 1.02;
+    }
+
+    .bb2-cohero__sub {
+      margin-block-start: 0.45em;
+      font-size: clamp(13px, 3.7vw, 17px);
+    }
   }
 
   .bb2-cohead {
@@ -170,32 +260,6 @@
   }
 
   @media screen and (max-width: 749px) {
-    .bb2-cohero__img {
-      height: auto;
-      aspect-ratio: 1170 / 525;
-      min-height: 190px;
-      object-position: 80% 50%;
-    }
-
-    .bb2-cohero__copy {
-      justify-content: flex-start;
-      padding-block: 22px 0;
-    }
-
-    .bb2-cohero__title,
-    .bb2-cohero__sub {
-      max-width: 44%;
-    }
-
-    .bb2-cohero__title {
-      font-size: clamp(28px, 8.4vw, 40px);
-    }
-
-    .bb2-cohero__sub {
-      margin-block-start: 8px;
-      font-size: clamp(14px, 4vw, 18px);
-    }
-
     .bb2-cohead .bb-breadcrumb__list {
       font-size: 15px;
     }
