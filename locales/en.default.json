@@ -9,6 +9,27 @@
  */
 {
   "bb2": {
+    "mommy": {
+      "heading": "Mommy Corner",
+      "subline": "From one mum to another.",
+      "explore": "Explore all",
+      "read": "Read guide",
+      "min_read": "{{ count }} min read"
+    },
+    "foot": {
+      "newsletter": "Join the Bunny Family",
+      "email": "Email address",
+      "subscribe": "Subscribe",
+      "thanks": "Thank you. You're part of the family now.",
+      "shop": "Shop",
+      "explore": "Explore",
+      "care": "Customer Care",
+      "about": "About",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "top": "Back to top",
+      "social": "Follow us"
+    },
     "announcement": "Chosen with love",
     "nav": {
       "shop_by_category": "Shop by category",

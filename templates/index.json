@@ -266,6 +266,17 @@
         "padding_top": 56,
         "padding_bottom": 80
       }
+    },
+    "mommy": {
+      "type": "bb2-mommy-corner",
+      "settings": {
+        "blog": "the-mommy-corner",
+        "eyebrow": "",
+        "heading": "",
+        "subline": "",
+        "padding_top": 72,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
@@ -274,6 +285,7 @@
     "stages",
     "categories",
     "loved",
-    "offers"
+    "offers",
+    "mommy"
   ]
 }

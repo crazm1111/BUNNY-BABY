@@ -1,0 +1,338 @@
+{%- comment -%}
+  Mommy Corner: the latest guides from the blog. One featured story with the photo, then a
+  short list with reading time. Copy left empty uses the translated defaults (bb2.mommy.*).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign blog = s.blog
+  assign heading = s.heading
+  if heading == blank
+    assign heading = 'bb2.mommy.heading' | t
+  endif
+  assign subline = s.subline
+  if subline == blank
+    assign subline = 'bb2.mommy.subline' | t
+  endif
+  assign explore_url = blog.url | default: routes.blogs_url
+-%}
+<section class="bb2-section bb2-mc" id="mommy-corner" style="--bb2-pt: {{ s.padding_top }}px; --bb2-pb: {{ s.padding_bottom }}px;" aria-labelledby="Bb2Mc-{{ section.id }}">
+  <div class="bb2-container">
+    <div class="bb2-mc__head">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="bb2-eyebrow bb2-mc__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="bb2-h2 bb2-mc__title" id="Bb2Mc-{{ section.id }}">{{ heading }}</h2>
+        <p class="bb2-mc__subline">{{ subline }}</p>
+        <a class="bb2-link bb2-link--olive bb2-mc__explore bb2-mc__explore--top" href="{{ explore_url }}">{{ 'bb2.mommy.explore' | t }} {% render 'bb2-icon', icon: 'arrow-up', size: 20, class: 'bb2-icon--flip' %}</a>
+      </div>
+      <img class="bb2-mc__art" src="{{ 'bb2-bunnies-reading.webp' | asset_url }}" alt="" width="325" height="520" loading="lazy">
+    </div>
+
+    {%- if blog != blank and blog.articles_count > 0 -%}
+      <div class="bb2-mc__grid">
+        {%- for article in blog.articles limit: 4 -%}
+          {%- liquid
+            assign words = article.content | strip_html | split: ' ' | size
+            assign minutes = words | divided_by: 200 | at_least: 1
+          -%}
+          {%- if forloop.first -%}
+            <a class="bb2-mc__feature" href="{{ article.url }}">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 1400 | image_tag: class: 'bb2-mc__feature-img', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 58vw, 100vw', alt: '', loading: 'lazy' }}
+              {%- endif -%}
+              <span class="bb2-mc__feature-copy">
+                <span class="bb2-mc__feature-title">{{ article.title }}</span>
+                <span class="bb2-mc__feature-cta">{{ 'bb2.mommy.read' | t }} {% render 'bb2-icon', icon: 'arrow', size: 20, class: 'bb2-icon--flip' %}</span>
+              </span>
+            </a>
+            <ul class="bb2-mc__list" role="list">
+          {%- else -%}
+            <li>
+              <a class="bb2-mc__item" href="{{ article.url }}">
+                <span class="bb2-mc__thumb">
+                  {%- if article.image -%}
+                    {{ article.image | image_url: width: 400 | image_tag: widths: '200, 300, 400', sizes: '160px', alt: '', loading: 'lazy' }}
+                  {%- endif -%}
+                </span>
+                <span class="bb2-mc__item-copy">
+                  <span class="bb2-mc__item-title">{{ article.title }}</span>
+                  <span class="bb2-mc__meta">{{ 'bb2.mommy.min_read' | t: count: minutes }}</span>
+                </span>
+                {% render 'bb2-icon', icon: 'chevron', size: 22, class: 'bb2-mc__chev bb2-icon--flip' %}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if forloop.last -%}</ul>{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <a class="bb2-link bb2-link--olive bb2-mc__explore bb2-mc__explore--bottom" href="{{ explore_url }}">{{ 'bb2.mommy.explore' | t }} {% render 'bb2-icon', icon: 'arrow-up', size: 20, class: 'bb2-icon--flip' %}</a>
+  </div>
+</section>
+
+{% stylesheet %}
+  .bb2-mc__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-block-end: clamp(20px, 3vw, 32px);
+  }
+
+  .bb2-mc__eyebrow {
+    margin: 0 0 6px;
+    text-transform: uppercase;
+  }
+
+  .bb2-mc__subline {
+    margin: 8px 0 0;
+    font-size: clamp(17px, 1.6vw, 22px);
+    color: var(--bb2-cocoa);
+  }
+
+  .bb2-mc__explore--top {
+    margin-block-start: 10px;
+    font-size: 18px;
+  }
+
+  .bb2-mc__explore--bottom {
+    display: none;
+  }
+
+  .bb2-mc__art {
+    width: clamp(110px, 13vw, 170px);
+    height: auto;
+    margin-inline-end: 4%;
+  }
+
+  [dir='rtl'] .bb2-mc__art {
+    transform: scaleX(-1);
+  }
+
+  .bb2-mc__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(20px, 2.4vw, 32px);
+    align-items: stretch;
+  }
+
+  .bb2-mc__feature {
+    position: relative;
+    display: block;
+    min-height: 420px;
+    border-radius: var(--bb2-radius-lg);
+    overflow: hidden;
+    background: var(--bb2-yang);
+    color: var(--bb2-yin);
+    text-decoration: none;
+  }
+
+  .bb2-mc__feature-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--bb2-ease);
+  }
+
+  .bb2-mc__feature::after {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to top, rgb(46 32 26 / 0.7), rgb(46 32 26 / 0));
+  }
+
+  .bb2-mc__feature-copy {
+    position: absolute;
+    inset-inline: 28px;
+    bottom: 26px;
+    z-index: 1;
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+
+  .bb2-mc__feature-title {
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: clamp(26px, 2.6vw, 38px);
+    line-height: 1.1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .bb2-mc__feature-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-block-end: 4px;
+    border-block-end: 1.5px solid currentColor;
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  .bb2-mc__feature:hover .bb2-mc__feature-img {
+    transform: scale(1.03);
+  }
+
+  .bb2-mc__feature:focus-visible,
+  .bb2-mc__item:focus-visible {
+    outline: 2px solid var(--bb2-deep-olive);
+    outline-offset: 3px;
+  }
+
+  .bb2-mc__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bb2-mc__list li + li {
+    border-block-start: 1px solid var(--bb2-line);
+  }
+
+  .bb2-mc__item {
+    display: grid;
+    grid-template-columns: clamp(120px, 11vw, 160px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding-block: 14px;
+    color: var(--bb2-cocoa);
+    text-decoration: none;
+  }
+
+  .bb2-mc__list li:first-child .bb2-mc__item {
+    padding-block-start: 0;
+  }
+
+  .bb2-mc__thumb {
+    display: block;
+    aspect-ratio: 5 / 4;
+    border-radius: var(--bb2-radius-sm);
+    overflow: hidden;
+    background: var(--bb2-yang);
+  }
+
+  .bb2-mc__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s var(--bb2-ease);
+  }
+
+  .bb2-mc__item-copy {
+    display: grid;
+    gap: 8px;
+  }
+
+  .bb2-mc__item-title {
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.15;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .bb2-mc__meta {
+    font-size: 15px;
+    color: var(--bb2-text-soft);
+  }
+
+  .bb2-mc__chev {
+    color: var(--bb2-deep-olive);
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .bb2-mc__item:hover .bb2-mc__chev {
+    opacity: 1;
+  }
+
+  .bb2-mc__item:hover .bb2-mc__thumb img {
+    transform: scale(1.05);
+  }
+
+  .bb2-mc__item:hover .bb2-mc__item-title {
+    color: var(--bb2-deep-olive);
+  }
+
+  @media screen and (max-width: 989px) {
+    .bb2-mc__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bb2-mc__feature {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+
+    .bb2-mc__chev {
+      opacity: 1;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-mc__head {
+      align-items: flex-start;
+    }
+
+    .bb2-mc__explore--top {
+      display: none;
+    }
+
+    .bb2-mc__explore--bottom {
+      display: flex;
+      justify-content: center;
+      margin-block-start: 20px;
+      font-size: 20px;
+    }
+
+    .bb2-mc__art {
+      width: 110px;
+      margin-inline-end: 0;
+    }
+
+    .bb2-mc__feature-copy {
+      inset-inline: 18px;
+      bottom: 18px;
+    }
+
+    .bb2-mc__item {
+      grid-template-columns: 120px minmax(0, 1fr) auto;
+      gap: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bb2-mc__feature-img,
+    .bb2-mc__thumb img {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BB Mommy Corner",
+  "tag": "div",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "text", "id": "eyebrow", "label": "Small label above the heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Empty = translated default." },
+    { "type": "text", "id": "subline", "label": "Line under the heading", "info": "Empty = translated default." },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "presets": [{ "name": "BB Mommy Corner" }]
+}
+{% endschema %}

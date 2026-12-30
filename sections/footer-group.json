@@ -14,14 +14,20 @@
     "footer": {
       "type": "bb2-footer",
       "settings": {
-        "shop_menu": "category-menu",
-        "shop_hidden_handles": "shop-by-age,brands,offers-collections",
-        "shop_limit": 8,
-        "help_menu": "footer",
-        "whatsapp": "https://wa.me/201065535588",
+        "show_newsletter": true,
+        "title_shop": "",
+        "menu_shop": "footer-shop",
+        "title_explore": "",
+        "menu_explore": "footer-explore",
+        "title_care": "",
+        "menu_care": "footer-care",
+        "title_about": "",
+        "menu_about": "footer-about",
         "instagram": "https://www.instagram.com/bunnybabyegypt/",
         "facebook": "https://www.facebook.com/bunnybabyegypt",
-        "tiktok": ""
+        "youtube": "",
+        "tiktok": "",
+        "whatsapp": "https://wa.me/201065535588"
       }
     }
   },

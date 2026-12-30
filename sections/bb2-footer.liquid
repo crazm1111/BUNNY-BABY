@@ -1,85 +1,677 @@
 {%- comment -%}
-  Bunny Baby footer: logo and promise, shop + help menus, contact, sign-off with Bunny and Baby.
+  Bunny Baby footer: soft hills with Bunny and Baby, the "Join the Bunny Family" letter,
+  brand + social, four link columns (accordions on phones), and the bottom bar.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign shop_menu = linklists[s.shop_menu]
-  assign help_menu = linklists[s.help_menu]
-  assign hidden = s.shop_hidden_handles | remove: ' ' | split: ','
+  assign cols = 'shop,explore,care,about' | split: ','
 -%}
-<footer class="bb2-footer">
-  <div class="bb2-container">
-    <div class="bb2-footer__top">
-      <div class="bb2-footer__brand">
-        <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{% render 'bb2-logo', variant: 'vertical' %}</a>
-        <p class="bb2-footer__tagline">{{ 'bb2.footer.tagline' | t }}</p>
-        <ul class="bb2-footer__promise" role="list">
-          <li>{% render 'bb2-icon', icon: 'original', size: 22 %}{{ 'bb2.trust.original' | t }}</li>
-          <li>{% render 'bb2-icon', icon: 'cash', size: 22 %}{{ 'bb2.trust.cash' | t }}</li>
-          <li>{% render 'bb2-icon', icon: 'returns', size: 22 %}{{ 'bb2.trust.returns' | t }}</li>
-        </ul>
-      </div>
+<footer class="bb2-foot">
+  <div class="bb2-foot__hills" aria-hidden="true">
+    <svg class="bb2-foot__hill-svg" viewBox="0 0 1440 170" preserveAspectRatio="none">
+      <path fill="#B8C384" d="M0 70C220 30 470 34 760 74s520 52 680 10v86H0z"/>
+      <path fill="#DEE4BC" d="M0 112c190-30 380-64 660-56s470 64 780 44v70H0z"/>
+    </svg>
+    <img class="bb2-foot__deco bb2-foot__deco--flowers" src="{{ 'bb2-flowers.webp' | asset_url }}" alt="" width="240" height="216" loading="lazy">
+    <img class="bb2-foot__deco bb2-foot__deco--sprig" src="{{ 'bb2-sprig-small.webp' | asset_url }}" alt="" width="80" height="100" loading="lazy">
+    <img class="bb2-foot__deco bb2-foot__deco--bunnies" src="{{ 'bb2-bunnies-flower.webp' | asset_url }}" alt="" width="483" height="297" loading="lazy">
+    <img class="bb2-foot__deco bb2-foot__deco--butterfly" src="{{ 'bb2-butterfly.webp' | asset_url }}" alt="" width="240" height="151" loading="lazy">
+    <img class="bb2-foot__deco bb2-foot__deco--sprig2" src="{{ 'bb2-sprig.webp' | asset_url }}" alt="" width="133" height="160" loading="lazy">
+  </div>
 
-      {%- if shop_menu.links.size > 0 -%}
-        <nav aria-labelledby="Bb2FooterShop">
-          <p class="bb2-footer__title" id="Bb2FooterShop">{{ 'bb2.footer.shop' | t }}</p>
-          <ul class="bb2-footer__list" role="list">
-            {%- for link in shop_menu.links -%}
-              {%- if hidden contains link.handle -%}{%- continue -%}{%- endif -%}
-              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-              {%- if forloop.index >= s.shop_limit -%}{%- break -%}{%- endif -%}
-            {%- endfor -%}
-          </ul>
-        </nav>
+  <div class="bb2-foot__body">
+    <div class="bb2-container">
+      {%- if s.show_newsletter -%}
+        <div class="bb2-foot__letter">
+          <div class="bb2-foot__stamp" aria-hidden="true">
+            <img src="{{ 'bb2-stamp-envelope.webp' | asset_url }}" alt="" width="434" height="334" loading="lazy">
+            <img class="bb2-foot__loop" src="{{ 'bb2-dots-loop.webp' | asset_url }}" alt="" width="360" height="188" loading="lazy">
+          </div>
+          <div class="bb2-foot__letter-body">
+            <h2 class="bb2-foot__letter-title" id="Bb2FootNews">{{ 'bb2.foot.newsletter' | t }}</h2>
+            {%- form 'customer', class: 'bb2-foot__form', id: 'Bb2FooterNewsletter' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}
+                <p class="bb2-foot__thanks" role="status">{{ 'bb2.foot.thanks' | t }}</p>
+              {%- else -%}
+                <label class="visually-hidden" for="Bb2FootEmail">{{ 'bb2.foot.email' | t }}</label>
+                <input
+                  id="Bb2FootEmail"
+                  class="bb2-foot__input"
+                  type="email"
+                  name="contact[email]"
+                  autocomplete="email"
+                  required
+                  placeholder="{{ 'bb2.foot.email' | t }}"
+                  aria-describedby="Bb2FootNews{% if form.errors %} Bb2FootErr{% endif %}"
+                >
+                <button type="submit" class="bb2-btn bb2-foot__submit">{{ 'bb2.foot.subscribe' | t }}</button>
+                {%- if form.errors -%}
+                  <p class="bb2-foot__error" id="Bb2FootErr" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        </div>
       {%- endif -%}
 
-      {%- if help_menu.links.size > 0 -%}
-        <nav aria-labelledby="Bb2FooterHelp">
-          <p class="bb2-footer__title" id="Bb2FooterHelp">{{ 'bb2.footer.help' | t }}</p>
-          <ul class="bb2-footer__list" role="list">
-            {%- for link in help_menu.links -%}
-              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-            {%- endfor -%}
+      <div class="bb2-foot__main">
+        <div class="bb2-foot__brand">
+          <a href="{{ routes.root_url }}" class="bb2-foot__logo">{% render 'bb2-logo', variant: 'horizontal' %}</a>
+          <ul class="bb2-foot__social" role="list" aria-label="{{ 'bb2.foot.social' | t }}">
+            {%- if s.instagram != blank -%}
+              <li><a href="{{ s.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></li>
+            {%- endif -%}
+            {%- if s.facebook != blank -%}
+              <li><a href="{{ s.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M14.2 7.8h2.9V4.3h-3c-2.7 0-4.3 1.7-4.3 4.4V11H7.4v3.5h2.4V21h3.7v-6.5h2.9l.5-3.5h-3.4V8.9c0-.7.3-1.1.7-1.1z"/></svg></a></li>
+            {%- endif -%}
+            {%- if s.youtube != blank -%}
+              <li><a href="{{ s.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path fill="currentColor" stroke="none" d="M10 9l5 3-5 3z"/></svg></a></li>
+            {%- endif -%}
+            {%- if s.tiktok != blank -%}
+              <li><a href="{{ s.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4 4.1v3.3a7.1 7.1 0 0 1-4-1.2v6.3a5.6 5.6 0 1 1-5.6-5.6l.9.1v3.4a2.3 2.3 0 1 0 1.5 2.1V3h3.2z"/></svg></a></li>
+            {%- endif -%}
+            {%- if s.whatsapp != blank -%}
+              <li><a href="{{ s.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'bb2-icon', icon: 'chat', size: 30 %}</a></li>
+            {%- endif -%}
           </ul>
-        </nav>
-      {%- endif -%}
+        </div>
 
-      <div>
-        <p class="bb2-footer__title">{{ 'bb2.footer.contact' | t }}</p>
-        <ul class="bb2-footer__list" role="list">
-          {%- if s.whatsapp != blank -%}
-            <li><a href="{{ s.whatsapp }}" target="_blank" rel="noopener">{% render 'bb2-icon', icon: 'chat', size: 20 %}&nbsp;{{ 'bb2.footer.whatsapp' | t }}</a></li>
-          {%- endif -%}
-          {%- if s.instagram != blank -%}
-            <li><a href="{{ s.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
-          {%- endif -%}
-          {%- if s.facebook != blank -%}
-            <li><a href="{{ s.facebook }}" target="_blank" rel="noopener">Facebook</a></li>
-          {%- endif -%}
-          {%- if s.tiktok != blank -%}
-            <li><a href="{{ s.tiktok }}" target="_blank" rel="noopener">TikTok</a></li>
-          {%- endif -%}
-        </ul>
-      </div>
-    </div>
-
-    <div class="bb2-footer__signoff">
-      <p class="bb2-footer__signoff-text">{{ 'bb2.footer.signoff' | t }}</p>
-      <img class="bb2-footer__bunnies" src="{{ 'bb2-bunnies-olive.webp' | asset_url }}" alt="" width="547" height="600" loading="lazy">
-    </div>
-
-    <div class="bb2-footer__bottom">
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
-      {%- if shop.policies.size > 0 -%}
-        <span>
-          {%- for policy in shop.policies -%}
-            <a href="{{ policy.url }}">{{ policy.title }}</a>{% unless forloop.last %} · {% endunless %}
+        <div class="bb2-foot__cols">
+          {%- for c in cols -%}
+            {%- liquid
+              assign menu_key = 'menu_' | append: c
+              assign title_key = 'title_' | append: c
+              assign menu = linklists[s[menu_key]]
+              assign title = s[title_key]
+              if title == blank
+                assign tkey = 'bb2.foot.' | append: c
+                assign title = tkey | t
+              endif
+            -%}
+            {%- if menu.links.size > 0 -%}
+              <details class="bb2-foot__col" open>
+                <summary class="bb2-foot__col-title">
+                  <span>{{ title }}</span>
+                  <svg class="bb2-foot__plus" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </summary>
+                <ul class="bb2-foot__links" role="list">
+                  {%- for link in menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- endif -%}
           {%- endfor -%}
-        </span>
-      {%- endif -%}
+        </div>
+      </div>
+
+      <div class="bb2-foot__bottom">
+        <p class="bb2-foot__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+        <ul class="bb2-foot__legal" role="list">
+          {%- if shop.privacy_policy -%}<li><a href="{{ shop.privacy_policy.url }}">{{ 'bb2.foot.privacy' | t }}</a></li>{%- endif -%}
+          {%- if shop.terms_of_service -%}<li><a href="{{ shop.terms_of_service.url }}">{{ 'bb2.foot.terms' | t }}</a></li>{%- endif -%}
+          {%- if localization.available_languages.size > 1 -%}
+            <li>
+              {%- form 'localization', class: 'bb2-foot__lang' -%}
+                {%- for language in localization.available_languages -%}
+                  {%- unless language.iso_code == localization.language.iso_code -%}
+                    <button type="submit" name="language_code" value="{{ language.iso_code }}" lang="{{ language.iso_code }}">{{ language.endonym_name | capitalize }}</button>
+                    {%- break -%}
+                  {%- endunless -%}
+                {%- endfor -%}
+              {%- endform -%}
+            </li>
+          {%- endif -%}
+        </ul>
+        <button type="button" class="bb2-foot__top" onclick="window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })">
+          {{ 'bb2.foot.top' | t }}
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var mq = window.matchMedia('(max-width: 749px)');
+    var sync = function () {
+      document.querySelectorAll('.bb2-foot__col').forEach(function (d) {
+        if (mq.matches) d.removeAttribute('open');
+        else d.setAttribute('open', '');
+      });
+    };
+    sync();
+    mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  })();
+</script>
+
+{% stylesheet %}
+  .bb2-foot {
+    --foot-bg: #dee4bc;
+    --foot-ink: var(--bb2-cocoa);
+    --foot-olive: #5b6a1f;
+    color: var(--foot-ink);
+    margin-block-start: 24px;
+  }
+
+  /* Hills and their little world */
+  .bb2-foot__hills {
+    position: relative;
+    height: clamp(120px, 13vw, 190px);
+  }
+
+  .bb2-foot__hill-svg {
+    position: absolute;
+    inset: auto 0 -1px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .bb2-foot__deco {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .bb2-foot__deco--flowers {
+    width: clamp(60px, 7vw, 110px);
+    inset-inline-start: 44%;
+    bottom: 48%;
+  }
+
+  .bb2-foot__deco--sprig {
+    width: clamp(22px, 2.4vw, 36px);
+    inset-inline-start: 51%;
+    bottom: 46%;
+  }
+
+  .bb2-foot__deco--bunnies {
+    width: clamp(150px, 19vw, 300px);
+    inset-inline-start: 62%;
+    bottom: 28%;
+  }
+
+  .bb2-foot__deco--butterfly {
+    width: clamp(56px, 6vw, 96px);
+    inset-inline-start: 80%;
+    top: 4%;
+    animation: bb2-flutter 3.2s ease-in-out infinite alternate;
+  }
+
+  .bb2-foot__deco--sprig2 {
+    width: clamp(30px, 3.4vw, 52px);
+    inset-inline-start: 92%;
+    bottom: 34%;
+  }
+
+  [dir='rtl'] .bb2-foot__deco {
+    transform: scaleX(-1);
+  }
+
+  @keyframes bb2-flutter {
+    to {
+      translate: -6px -6px;
+      rotate: -4deg;
+    }
+  }
+
+  .bb2-foot__body {
+    background: var(--foot-bg);
+    padding-block: 8px 0;
+  }
+
+  /* The letter */
+  .bb2-foot__letter {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(180px, 0.9fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+    padding: clamp(20px, 2.4vw, 32px) clamp(20px, 3vw, 48px);
+    border-radius: 24px;
+    background: #eff1dc;
+    box-shadow:
+      inset 0 0 0 1px rgb(102 115 58 / 0.18),
+      0 2px 0 rgb(102 115 58 / 0.12);
+    -webkit-mask: linear-gradient(225deg, transparent 26px, #000 26.5px);
+    mask: linear-gradient(225deg, transparent 26px, #000 26.5px);
+  }
+
+  [dir='rtl'] .bb2-foot__letter {
+    -webkit-mask: linear-gradient(135deg, transparent 26px, #000 26.5px);
+    mask: linear-gradient(135deg, transparent 26px, #000 26.5px);
+  }
+
+  .bb2-foot__stamp {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .bb2-foot__stamp > img:first-child {
+    width: min(100%, 250px);
+    height: auto;
+    rotate: -2deg;
+  }
+
+  .bb2-foot__loop {
+    position: absolute;
+    inset-inline-start: min(86%, 230px);
+    top: 30%;
+    width: clamp(90px, 10vw, 150px);
+    height: auto;
+  }
+
+  [dir='rtl'] .bb2-foot__loop {
+    transform: scaleX(-1);
+  }
+
+  .bb2-foot__letter-body {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+    padding-inline-start: clamp(0px, 6vw, 100px);
+  }
+
+  .bb2-foot__letter-title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: clamp(30px, 3.6vw, 52px);
+    line-height: 1.05;
+    color: var(--foot-ink);
+  }
+
+  .bb2-foot__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .bb2-foot__input {
+    flex: 1 1 240px;
+    min-height: 54px;
+    padding-inline: 24px;
+    border: 1.5px solid var(--bb2-line);
+    border-radius: 100px;
+    background: #fff;
+    color: var(--foot-ink);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .bb2-foot__input::placeholder {
+    color: #8a6b5e;
+  }
+
+  .bb2-foot__input:focus-visible {
+    outline: 2px solid var(--bb2-deep-olive);
+    outline-offset: 2px;
+  }
+
+  .bb2-foot__submit {
+    min-height: 54px;
+    padding-inline: 36px;
+    background: var(--foot-olive);
+    border-color: var(--foot-olive);
+    font-size: 17px;
+  }
+
+  .bb2-foot__thanks,
+  .bb2-foot__error {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .bb2-foot__error {
+    flex-basis: 100%;
+    color: #8f2d16;
+    font-weight: 400;
+  }
+
+  /* Brand + columns */
+  .bb2-foot__main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 60px);
+    padding-block: clamp(32px, 4vw, 48px);
+  }
+
+  .bb2-foot__brand {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 22px;
+    padding-inline-end: clamp(24px, 4vw, 60px);
+    border-inline-end: 1.5px solid var(--foot-olive);
+  }
+
+  .bb2-foot__logo .bb2-logo {
+    display: block;
+    width: clamp(200px, 20vw, 290px);
+    height: auto;
+    color: var(--bb2-logo-brown);
+    --bb-logo-detail: var(--foot-bg);
+  }
+
+  .bb2-foot__social {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bb2-foot__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--bb2-tap);
+    height: var(--bb2-tap);
+    border-radius: 50%;
+    color: var(--foot-olive);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .bb2-foot__social a:hover {
+    background: rgb(91 106 31 / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .bb2-foot__cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, auto));
+    justify-content: space-between;
+    gap: 24px 32px;
+  }
+
+  .bb2-foot__col-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 10px;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: clamp(22px, 2vw, 30px);
+    line-height: 1.1;
+    list-style: none;
+    cursor: default;
+  }
+
+  .bb2-foot__col-title::-webkit-details-marker {
+    display: none;
+  }
+
+  .bb2-foot__plus {
+    display: none;
+    color: var(--foot-olive);
+    transition: rotate 0.25s ease;
+  }
+
+  .bb2-foot__links {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bb2-foot__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--foot-ink);
+    font-size: 17px;
+    text-decoration: none;
+  }
+
+  .bb2-foot__links a:hover {
+    color: var(--foot-olive);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .bb2-foot__col-title {
+      pointer-events: none;
+    }
+  }
+
+  /* Bottom bar */
+  .bb2-foot__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px 24px;
+    padding-block: 18px 26px;
+    border-block-start: 1.5px solid var(--foot-olive);
+    font-size: 16px;
+  }
+
+  .bb2-foot__copy {
+    margin: 0;
+  }
+
+  .bb2-foot__copy + .bb2-foot__legal::before {
+    content: '';
+    width: 1.5px;
+    height: 18px;
+    margin-inline: 18px;
+    background: var(--foot-olive);
+  }
+
+  .bb2-foot__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bb2-foot__legal li {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .bb2-foot__legal li + li::before {
+    content: '';
+    width: 1.5px;
+    height: 18px;
+    margin-inline: 18px;
+    background: var(--foot-olive);
+  }
+
+  .bb2-foot__legal a,
+  .bb2-foot__lang button,
+  .bb2-foot__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--bb2-tap);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--foot-ink);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .bb2-foot__legal a:hover,
+  .bb2-foot__lang button:hover,
+  .bb2-foot__top:hover {
+    color: var(--foot-olive);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .bb2-foot__top {
+    margin-inline-start: auto;
+  }
+
+  .bb2-foot__top svg {
+    transition: translate 0.2s ease;
+  }
+
+  .bb2-foot__top:hover svg {
+    translate: 0 -3px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .bb2-foot__main {
+      grid-template-columns: 1fr;
+    }
+
+    .bb2-foot__brand {
+      padding-inline-end: 0;
+      padding-block-end: 24px;
+      border-inline-end: 0;
+    }
+
+    .bb2-foot__cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-foot__hills {
+      height: 120px;
+    }
+
+    .bb2-foot__deco--flowers {
+      inset-inline-start: 16%;
+      bottom: 40%;
+      width: 64px;
+    }
+
+    .bb2-foot__deco--sprig {
+      display: none;
+    }
+
+    .bb2-foot__deco--bunnies {
+      inset-inline-start: 38%;
+      bottom: 22%;
+      width: 170px;
+    }
+
+    .bb2-foot__deco--butterfly {
+      inset-inline-start: 76%;
+      top: 2%;
+      width: 58px;
+    }
+
+    .bb2-foot__deco--sprig2 {
+      inset-inline-start: 88%;
+      bottom: 26%;
+    }
+
+    .bb2-foot__letter {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 22px 20px 24px;
+    }
+
+    .bb2-foot__stamp {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      align-items: center;
+    }
+
+    .bb2-foot__stamp > img:first-child {
+      width: 108px;
+    }
+
+    .bb2-foot__loop {
+      position: static;
+      width: 80px;
+    }
+
+    .bb2-foot__letter-body {
+      padding-inline-start: 0;
+    }
+
+    .bb2-foot__letter-title {
+      font-size: 34px;
+    }
+
+    .bb2-foot__form {
+      flex-direction: column;
+    }
+
+    .bb2-foot__input,
+    .bb2-foot__submit {
+      flex-basis: auto;
+      width: 100%;
+    }
+
+    .bb2-foot__main {
+      padding-block: 28px 8px;
+    }
+
+    .bb2-foot__cols {
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-block-start: 1.5px solid var(--foot-olive);
+    }
+
+    .bb2-foot__col {
+      border-block-end: 1.5px solid var(--foot-olive);
+    }
+
+    .bb2-foot__col-title {
+      min-height: 64px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .bb2-foot__plus {
+      display: block;
+    }
+
+    .bb2-foot__col[open] .bb2-foot__plus {
+      rotate: 45deg;
+    }
+
+    .bb2-foot__links {
+      padding-block-end: 14px;
+    }
+
+    .bb2-foot__bottom {
+      border-block-start: 0;
+      padding-block-start: 8px;
+    }
+
+    .bb2-foot__legal {
+      order: -1;
+      flex-basis: 100%;
+      justify-content: center;
+      padding-block-end: 8px;
+      border-block-end: 1.5px solid var(--foot-olive);
+    }
+
+    .bb2-foot__copy + .bb2-foot__legal::before {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bb2-foot__deco--butterfly {
+      animation: none;
+    }
+
+    .bb2-foot__social a,
+    .bb2-foot__top svg {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -87,15 +679,22 @@
   "tag": "div",
   "class": "section-wrapper",
   "settings": [
-    { "type": "link_list", "id": "shop_menu", "label": "Shop menu", "default": "main-menu" },
-    { "type": "text", "id": "shop_hidden_handles", "label": "Shop menu items to hide", "info": "Comma-separated menu-item handles.", "default": "shop-by-age,brands" },
-    { "type": "range", "id": "shop_limit", "label": "Shop links to show", "min": 3, "max": 14, "step": 1, "default": 8 },
-    { "type": "link_list", "id": "help_menu", "label": "Help menu", "default": "footer" },
-    { "type": "header", "content": "Contact" },
-    { "type": "url", "id": "whatsapp", "label": "WhatsApp link" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "\"Join the Bunny Family\" sign-up", "default": true },
+    { "type": "header", "content": "Columns (empty title = translated default)" },
+    { "type": "text", "id": "title_shop", "label": "Column 1 title" },
+    { "type": "link_list", "id": "menu_shop", "label": "Column 1 menu" },
+    { "type": "text", "id": "title_explore", "label": "Column 2 title" },
+    { "type": "link_list", "id": "menu_explore", "label": "Column 2 menu" },
+    { "type": "text", "id": "title_care", "label": "Column 3 title" },
+    { "type": "link_list", "id": "menu_care", "label": "Column 3 menu" },
+    { "type": "text", "id": "title_about", "label": "Column 4 title" },
+    { "type": "link_list", "id": "menu_about", "label": "Column 4 menu" },
+    { "type": "header", "content": "Social" },
     { "type": "url", "id": "instagram", "label": "Instagram" },
     { "type": "url", "id": "facebook", "label": "Facebook" },
-    { "type": "url", "id": "tiktok", "label": "TikTok" }
+    { "type": "url", "id": "youtube", "label": "YouTube" },
+    { "type": "url", "id": "tiktok", "label": "TikTok" },
+    { "type": "url", "id": "whatsapp", "label": "WhatsApp link" }
   ],
   "enabled_on": { "groups": ["footer"] },
   "presets": [{ "name": "BB footer" }]
