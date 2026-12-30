@@ -12,6 +12,7 @@
     "hero": {
       "type": "bb2-hero",
       "settings": {
+        "image": "shopify://shop_images/banner_obt3.png",
         "heading": "",
         "primary_label": "",
         "primary_link": "/collections/all",
