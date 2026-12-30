@@ -110,8 +110,9 @@
         "stage_1_3",
         "stage_mum"
       ],
+      "name": "BB shop by age",
       "settings": {
-        "heading": "",
+        "heading": "Shop by age",
         "padding_top": 72,
         "padding_bottom": 56
       }
