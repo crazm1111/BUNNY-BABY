@@ -221,7 +221,7 @@
               {% capture rendered_filters %}
                 {%- for i in bb_idx -%}
                   {%- assign n = i | plus: 0 -%}
-                  {%- assign filter = filters[n] -%}
+                  {%- for filter in filters offset: n limit: 1 -%}
                   {%- if block_settings.bb_stock_checkbox and filter.param_name == 'filter.v.availability' -%}
                     {%- assign bb_stock_filter = filter -%}
                     {%- continue -%}
@@ -258,6 +258,7 @@
                         render 'list-filter', filter: filter, filter_style: block_settings.filter_style, active_value_count: active_value_count, should_render_clear: should_render_clear, show_swatch_label: block_settings.show_swatch_label, sectionId: section.id
                       %}
                   {% endcase %}
+                  {%- endfor -%}
                 {%- endfor -%}
               {% endcapture %}
 
