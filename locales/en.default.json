@@ -10,6 +10,17 @@
 {
   "bb2": {
     "plp": {
+      "f_brand": "Brand",
+      "f_price": "Price",
+      "f_availability": "Availability",
+      "f_type": "Type",
+      "f_offer": "Offer",
+      "f_age": "Age",
+      "f_capacity": "Capacity",
+      "f_color": "Colour",
+      "f_material": "Material",
+      "f_pack": "Pack size",
+      "f_flow": "Teat flow",
       "all_filters": "All filters",
       "filters": "Filters",
       "sub_feeding": "From first feeds to independent sips.",

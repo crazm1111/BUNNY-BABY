@@ -1,0 +1,40 @@
+{%- doc -%}
+  Filter name for the filter bar. Uses the label set in Search & Discovery; when that is empty,
+  names the filter from what it filters (vendor, price, metafield, …) in the shopper's language.
+
+  @param {object} filter - The storefront filter.
+{%- enddoc -%}
+{%- liquid
+  assign label = filter.label | strip
+  if label == blank
+    assign p = filter.param_name
+    if p contains 'vendor'
+      assign label = 'bb2.plp.f_brand' | t
+    elsif p contains 'price'
+      assign label = 'bb2.plp.f_price' | t
+    elsif p contains 'availability'
+      assign label = 'bb2.plp.f_availability' | t
+    elsif p contains 'product_type'
+      assign label = 'bb2.plp.f_type' | t
+    elsif p contains 'p.tag'
+      assign label = 'bb2.plp.f_offer' | t
+    elsif p contains 'custom.age'
+      assign label = 'bb2.plp.f_age' | t
+    elsif p contains 'custom.offer'
+      assign label = 'bb2.plp.f_offer' | t
+    elsif p contains 'custom.capacity'
+      assign label = 'bb2.plp.f_capacity' | t
+    elsif p contains 'custom.color' or p contains 'option.color' or p contains 'option.colour'
+      assign label = 'bb2.plp.f_color' | t
+    elsif p contains 'custom.material'
+      assign label = 'bb2.plp.f_material' | t
+    elsif p contains 'custom.pack_size'
+      assign label = 'bb2.plp.f_pack' | t
+    elsif p contains 'custom.teat_flow'
+      assign label = 'bb2.plp.f_flow' | t
+    else
+      assign label = p | split: '.' | last | replace: '_', ' ' | capitalize
+    endif
+  endif
+-%}
+{{- label -}}

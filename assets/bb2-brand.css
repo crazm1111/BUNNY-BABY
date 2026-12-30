@@ -1373,3 +1373,24 @@ html.bb2-door-arriving main {
 .main-collection-grid .bb2-card__title {
   font-size: 16px;
 }
+
+/* Filter pill labels always visible */
+.facets--horizontal .facets__summary .facets__label {
+  display: inline;
+  color: var(--bb2-cocoa);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* PLP side gutters on mobile: grid + filter bar share one 20px edge */
+@media screen and (max-width: 749px) {
+  .collection-wrapper .main-collection-grid {
+    padding-inline: 20px;
+  }
+  .collection-wrapper .facets-block-wrapper:not(#filters-drawer, .facets-block-wrapper--vertical) {
+    padding-inline: 20px;
+  }
+  .collection-wrapper .bb-plp-bar {
+    padding-inline: 20px;
+  }
+}
