@@ -1409,6 +1409,13 @@
     height: var(--font-paragraph--size);
     position: absolute;
   }
+
+  /* Keep the All filters and In stock pills on one line when many filters show */
+  .bb2-allfilters,
+  .bb-stock-toggle {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
 {% endstylesheet %}
 
 {% schema %}
