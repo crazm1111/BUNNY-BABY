@@ -33,7 +33,7 @@
               assign art = 'bb2-stage-mum.webp'
           endcase
         -%}
-        <li class="bb2-stages__item bb2-stages__item--{{ block.settings.tint }}" {{ block.shopify_attributes }}>
+        <li class="bb2-stages__item bb2-stages__item--{{ block.settings.tint }} bb2-stages__item--stage-{{ stage }}" {{ block.shopify_attributes }}>
           <a class="bb2-stages__link" href="{{ block.settings.link | default: routes.all_products_collection_url }}" data-bb2-door>
             <span class="bb2-stages__arch">
               {%- if block.settings.image != blank -%}
@@ -120,6 +120,13 @@
     object-fit: contain;
     object-position: center bottom;
     transition: transform 0.35s var(--bb2-ease);
+  }
+
+  /* The two baby stages are drawn larger in the artwork; shown 30% smaller so all four read at one scale */
+  .bb2-stages__item--stage-s0_6 .bb2-stages__art,
+  .bb2-stages__item--stage-s6_12 .bb2-stages__art {
+    width: 70%;
+    height: 70%;
   }
 
   .bb2-stages__label {
