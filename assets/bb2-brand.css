@@ -1032,3 +1032,344 @@ html.bb2-door-arriving main {
     display: none;
   }
 }
+
+/* ---------- Bunny Baby product card (homepage rows + collection grids) ---------- */
+.bb2-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bb2-card__media {
+  display: block;
+  aspect-ratio: 1 / 0.91;
+  border-radius: var(--bb2-radius);
+  background: #fff;
+  overflow: hidden;
+}
+
+.bb2-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 9%;
+  transition: transform 0.35s var(--bb2-ease);
+}
+
+.bb2-card__img--placeholder {
+  fill: var(--bb2-line);
+}
+
+.bb2-card:hover .bb2-card__img {
+  transform: scale(1.03);
+}
+
+.bb2-card__tag {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+}
+
+.bb2-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-block-start: 16px;
+}
+
+.bb2-card__vendor {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--bb2-text-soft);
+}
+
+.bb2-card__title {
+  margin: 0;
+  font-family: var(--font-body--family);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.bb2-card__title a {
+  color: var(--bb2-cocoa);
+  text-decoration: none;
+}
+
+.bb2-card__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 64px;
+}
+
+.bb2-card__title a:focus-visible {
+  outline: 2px solid var(--bb2-deep-olive);
+  outline-offset: 2px;
+}
+
+.bb2-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 26px;
+  margin-block-start: 4px;
+  font-size: 15px;
+  color: var(--bb2-text-soft);
+}
+
+.bb2-card__dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.bb2-card__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--dot, var(--bb2-line));
+  box-shadow: inset 0 0 0 1px rgb(74 52 46 / 0.12);
+}
+
+.bb2-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-block-start: 12px;
+}
+
+.bb2-card__now {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--bb2-cocoa);
+}
+
+.bb2-card__was {
+  font-size: 15px;
+  color: var(--bb2-text-soft);
+}
+
+.bb2-card__save {
+  min-height: 22px;
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--bb2-deep-olive);
+}
+
+.bb2-card__action {
+  position: relative;
+  z-index: 1;
+  margin-block-start: auto;
+  padding-block-start: 14px;
+}
+
+.bb2-card__action .bb2-btn {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.bb2-card__action .bb2-btn[aria-busy='true'] {
+  opacity: 0.8;
+}
+
+@media screen and (max-width: 749px) {
+  .bb2-card__tag {
+    top: 10px;
+    inset-inline-start: 10px;
+    font-size: 12px;
+    padding: 3px 9px;
+  }
+
+  .bb2-card__body {
+    padding-block-start: 12px;
+  }
+
+  .bb2-card__vendor {
+    font-size: 13px;
+  }
+
+  .bb2-card__title {
+    font-size: 15px;
+  }
+
+  .bb2-card__meta {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .bb2-card__dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .bb2-card__now {
+    font-size: 19px;
+  }
+
+  .bb2-card__was,
+  .bb2-card__save {
+    font-size: 13px;
+  }
+
+  .bb2-card__action .bb2-btn {
+    min-height: 46px;
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb2-card__img {
+    transition: none;
+  }
+}
+
+/* ---------- Collection page (PLP) ---------- */
+/* Filter + sort pills */
+.facets--horizontal .facets__summary,
+.bb2-allfilters,
+.bb-stock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding-inline: 20px 16px;
+  border: 1.5px solid var(--bb2-cocoa);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--bb2-cocoa);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.bb2-allfilters {
+  padding-inline: 18px 22px;
+}
+
+.facets--horizontal .facets__summary:hover,
+.bb2-allfilters:hover,
+.bb-stock-toggle:hover {
+  background: var(--bb2-olive-20);
+  border-color: var(--bb2-cocoa);
+}
+
+.facets--horizontal .facets__panel--active > .facets__summary,
+.bb-stock-toggle:has(input:checked) {
+  background: var(--bb2-deep-olive);
+  border-color: var(--bb2-deep-olive);
+  color: var(--bb2-yin);
+}
+
+.bb-stock-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.bb-stock-toggle:has(input:focus-visible),
+.bb2-allfilters:focus-visible,
+.facets--horizontal .facets__summary:focus-visible {
+  outline: 2px solid var(--bb2-deep-olive);
+  outline-offset: 2px;
+}
+
+.facets--horizontal .facets__filters-wrapper {
+  gap: 12px;
+}
+
+.facets--horizontal .facets__form {
+  gap: 12px;
+}
+
+.facets--horizontal .products-count-wrapper {
+  display: none;
+}
+
+/* Mobile: Filters + Sort sit inline above the grid (not a fixed bar) */
+@media screen and (max-width: 749px) {
+  .bb-plp-bar {
+    position: static;
+    z-index: auto;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 12px;
+    padding: 4px 0 18px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  body:has(.bb-plp-bar) {
+    padding-block-end: 0;
+  }
+
+  body:has(#filters-drawer dialog[open]) .bb-plp-bar {
+    display: grid;
+  }
+}
+
+.bb-plp-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.bb-plp-bar__btn--filters,
+.bb-plp-bar__btn--sort {
+  background: transparent;
+  border: 1.5px solid var(--bb2-cocoa);
+  color: var(--bb2-cocoa);
+}
+
+.bb-plp-bar__btn--sort span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bb-plp-bar__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: 100px;
+  background: var(--bb2-deep-olive);
+  color: var(--bb2-yin);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Grid of bb2 cards */
+.main-collection-grid .product-grid__item {
+  border: 0;
+}
+
+.main-collection-grid .product-grid--grid {
+  --product-grid-gap: 28px 16px;
+}
+
+@media screen and (min-width: 750px) {
+  .main-collection-grid .product-grid--grid[product-grid-view='default'] {
+    --product-grid-gap: 40px 28px;
+  }
+}
+
+.main-collection-grid .bb2-card__title {
+  font-size: 16px;
+}

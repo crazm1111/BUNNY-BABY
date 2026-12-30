@@ -38,7 +38,7 @@
       endif
     -%}
     <nav class="subcat-cards__inner" aria-label="{{ nav_label | escape }}">
-      {%- if section.settings.heading != blank and shape != 'tile' -%}
+      {%- if section.settings.heading != blank and shape != 'tile' and shape != 'bb2' -%}
         <p class="subcat-cards__heading h5">{{ section.settings.heading }}</p>
       {%- endif -%}
       <ul class="subcat-cards__list" role="list">
@@ -74,7 +74,7 @@
                 {%- endif -%}
               </span>
               <span class="subcat-cards__title">{{ c.title }}</span>
-              {%- if section.settings.show_count and shape != 'tile' -%}
+              {%- if section.settings.show_count and shape != 'tile' and shape != 'bb2' -%}
                 <span class="subcat-cards__count">{{ c.products_count }}</span>
               {%- endif -%}
             </a>
@@ -150,6 +150,34 @@
     .subcat-cards--tile .subcat-cards__media { width: 96px; height: 96px; }
     .subcat-cards--tile .subcat-cards__title { font-size: 15px; }
   }
+  /* Bunny Baby circles (same look as the homepage categories) */
+  .subcat-cards--bb2 .subcat-cards__list {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 14px;
+    justify-content: safe center; scroll-snap-type: inline mandatory;
+    scrollbar-width: none; padding: 6px 2px 8px;
+  }
+  .subcat-cards--bb2 .subcat-cards__list::-webkit-scrollbar { display: none; }
+  .subcat-cards--bb2 .subcat-cards__item { flex: 0 0 120px; scroll-snap-align: start; }
+  .subcat-cards--bb2 .subcat-cards__link { gap: 10px; color: var(--bb2-cocoa, #4a342e); }
+  .subcat-cards--bb2 .subcat-cards__media {
+    width: 100%; aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent;
+    background: var(--bb2-card, #fffdf9); display: flex; align-items: center; justify-content: center;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .2s ease;
+  }
+  .subcat-cards--bb2 .subcat-cards__media img { width: 78%; height: 78%; object-fit: contain; }
+  .subcat-cards--bb2 .subcat-cards__media:empty { background: var(--bb2-olive-20, #edf0e0); }
+  .subcat-cards--bb2 .subcat-cards__title { font-size: 15px; font-weight: 400; line-height: 1.3; text-align: center;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .subcat-cards--bb2 .subcat-cards__link:hover .subcat-cards__media { transform: translateY(-3px); box-shadow: 0 10px 20px rgb(74 52 46 / .08); }
+  .subcat-cards--bb2 .subcat-cards__link.is-current .subcat-cards__media { border-color: var(--bb2-deep-olive, #66733a); }
+  .subcat-cards--bb2 .subcat-cards__link.is-current .subcat-cards__title { font-weight: 700; }
+  .subcat-cards--bb2 .subcat-cards__link:focus-visible { outline: none; }
+  .subcat-cards--bb2 .subcat-cards__link:focus-visible .subcat-cards__media { outline: 2px solid var(--bb2-deep-olive, #66733a); outline-offset: 3px; }
+  @media (min-width: 750px) {
+    .subcat-cards--bb2 .subcat-cards__list { gap: 40px; }
+    .subcat-cards--bb2 .subcat-cards__item { flex-basis: 150px; }
+    .subcat-cards--bb2 .subcat-cards__title { font-size: 19px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .subcat-cards__media { transition: none; }
     .subcat-cards__link:hover .subcat-cards__media { transform: none; }
@@ -169,7 +197,7 @@
     { "type": "text", "id": "all_label", "label": "Label before the parent name", "info": "Leave empty to use the translated \"All …\" / \"كل …\"." },
     { "type": "checkbox", "id": "hide_empty", "label": "Hide subcategories with no products", "default": true },
     { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": false },
-    { "type": "select", "id": "image_shape", "label": "Image shape", "options": [ { "value": "tile", "label": "Tile" }, { "value": "circle", "label": "Circle" }, { "value": "square", "label": "Rounded square" } ], "default": "tile" },
+    { "type": "select", "id": "image_shape", "label": "Image shape", "options": [ { "value": "bb2", "label": "Circle (Bunny Baby)" }, { "value": "tile", "label": "Tile" }, { "value": "circle", "label": "Circle" }, { "value": "square", "label": "Rounded square" } ], "default": "tile" },
     { "type": "range", "id": "card_size", "label": "Card image size", "min": 64, "max": 200, "step": 8, "unit": "px", "default": 104 },
     { "type": "select", "id": "section_width", "label": "Width", "options": [ { "value": "page-width", "label": "Page" }, { "value": "full-width", "label": "Full" } ], "default": "page-width" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 8 },

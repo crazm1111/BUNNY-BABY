@@ -32,6 +32,9 @@
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
+{% if section.settings.bb2_cards %}
+  <script src="{{ 'bb2-home.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{% endif %}
 <collection-component view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
   <results-list
     class="section product-grid-container{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
@@ -67,12 +70,16 @@
               data-product-id="{{ product.id }}"
               ref="cards[]"
             >
-              {% content_for 'block',
-                type: '_product-card',
-                id: 'product-card',
-                closest.product: product,
-                product_view_context: 'collection'
-              %}
+              {% if section.settings.bb2_cards %}
+                {% render 'bb2-product-card', product: product %}
+              {% else %}
+                {% content_for 'block',
+                  type: '_product-card',
+                  id: 'product-card',
+                  closest.product: product,
+                  product_view_context: 'collection'
+                %}
+              {% endif %}
             </li>
           {% endfor %}
         {% endcapture %}
@@ -96,6 +103,12 @@
     "templates": ["collection"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "bb2_cards",
+      "label": "Bunny Baby product cards (as on the homepage)",
+      "default": true
+    },
     {
       "type": "checkbox",
       "id": "bb_load_more",

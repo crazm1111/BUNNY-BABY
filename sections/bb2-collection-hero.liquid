@@ -1,0 +1,243 @@
+{%- comment -%}
+  Collection header. Main categories (one block each) get a photo hero with the title, a short
+  line and a soft wave; every other collection gets a plain title. Breadcrumb follows.
+  Empty title = the collection title; empty line = the translated default for the built-in art.
+{%- endcomment -%}
+{%- liquid
+  assign hero = null
+  for block in section.blocks
+    if block.settings.collection != blank and block.settings.collection.id == collection.id
+      assign hero = block
+      break
+    endif
+  endfor
+
+  assign parent = collection.metafields.custom.parent_collection.value
+  assign title = collection.title
+  if hero and hero.settings.title != blank
+    assign title = hero.settings.title
+  endif
+-%}
+
+{%- if hero -%}
+  {%- liquid
+    assign art = hero.settings.art
+    assign subline = hero.settings.subline
+    if subline == blank and art != 'none'
+      assign sub_key = 'bb2.plp.sub_' | append: art
+      assign subline = sub_key | t
+    endif
+    assign d1200 = 'bb2-plp-' | append: art | append: '-1200.webp'
+    assign d2000 = 'bb2-plp-' | append: art | append: '-2000.webp'
+    assign mob = 'bb2-plp-' | append: art | append: '-mobile.webp'
+  -%}
+  <section class="bb2-cohero" {{ hero.shopify_attributes }}>
+    <picture class="bb2-cohero__media">
+      {%- if hero.settings.image_mobile != blank -%}
+        <source media="(max-width: 749px)" srcset="{{ hero.settings.image_mobile | image_url: width: 1170 }}">
+      {%- elsif art != 'none' -%}
+        <source media="(max-width: 749px)" srcset="{{ mob | asset_url }}">
+      {%- endif -%}
+      {%- if hero.settings.image != blank -%}
+        {{ hero.settings.image | image_url: width: 2000 | image_tag: class: 'bb2-cohero__img', widths: '1000, 1400, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
+      {%- elsif art != 'none' -%}
+        <img
+          class="bb2-cohero__img"
+          src="{{ d1200 | asset_url }}"
+          srcset="{{ d1200 | asset_url }} 1200w, {{ d2000 | asset_url }} 2000w"
+          sizes="100vw"
+          width="2000"
+          height="667"
+          alt=""
+          fetchpriority="high"
+        >
+      {%- endif -%}
+    </picture>
+    <div class="bb2-container bb2-cohero__copy">
+      <h1 class="bb2-cohero__title">{{ title }}</h1>
+      {%- if subline != blank -%}<p class="bb2-cohero__sub">{{ subline }}</p>{%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+<div class="bb2-container bb2-cohead{% unless hero %} bb2-cohead--plain{% endunless %}">
+  <nav class="bb-breadcrumb" aria-label="{{ 'plp.breadcrumb_label' | t }}">
+    <ol class="bb-breadcrumb__list" role="list">
+      <li class="bb-breadcrumb__item"><a href="{{ routes.root_url }}">{{ 'plp.breadcrumb_home' | t }}</a></li>
+      {%- if parent != blank and parent.id != collection.id -%}
+        <li class="bb-breadcrumb__item"><a href="{{ parent.url }}">{{ parent.title }}</a></li>
+      {%- endif -%}
+      <li class="bb-breadcrumb__item"><span aria-current="page">{{ collection.title }}</span></li>
+    </ol>
+  </nav>
+  {%- unless hero -%}
+    <h1 class="bb2-cohead__title">{{ title }}</h1>
+  {%- endunless -%}
+</div>
+
+{% stylesheet %}
+  .bb2-cohero {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    background: var(--bb2-olive-20);
+  }
+
+  .bb2-cohero__media,
+  .bb2-cohero__copy {
+    grid-area: 1 / 1;
+  }
+
+  .bb2-cohero__img {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 26vw, 420px);
+    object-fit: cover;
+    object-position: 85% 50%;
+  }
+
+  /* Soft wave along the bottom edge, in the page colour */
+  .bb2-cohero::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: clamp(26px, 4vw, 56px);
+    background: var(--bb2-yin);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 40C300 8 560 0 820 18s420 38 620 10V56H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 40C300 8 560 0 820 18s420 38 620 10V56H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  /* The banners leave the wall on the physical left empty, so the copy sits there in both languages */
+  .bb2-cohero__copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block-end: clamp(24px, 3vw, 48px);
+    direction: ltr;
+  }
+
+  .bb2-cohero__title,
+  .bb2-cohero__sub {
+    max-width: 52%;
+  }
+
+  [dir='rtl'] .bb2-cohero__title,
+  [dir='rtl'] .bb2-cohero__sub {
+    direction: rtl;
+    text-align: right;
+  }
+
+  .bb2-cohero__title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: clamp(38px, 5vw, 76px);
+    line-height: 1;
+    color: var(--bb2-cocoa);
+  }
+
+  .bb2-cohero__sub {
+    margin: 14px 0 0;
+    font-size: clamp(17px, 1.9vw, 28px);
+    line-height: 1.3;
+    color: var(--bb2-cocoa);
+  }
+
+  .bb2-cohead {
+    padding-block: 18px 8px;
+  }
+
+  .bb2-cohead .bb-breadcrumb__list {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .bb2-cohead--plain {
+    padding-block: 28px 4px;
+  }
+
+  .bb2-cohead__title {
+    margin: 10px 0 0;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.05;
+    color: var(--bb2-cocoa);
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-cohero__img {
+      height: auto;
+      aspect-ratio: 1170 / 525;
+      min-height: 190px;
+      object-position: 80% 50%;
+    }
+
+    .bb2-cohero__copy {
+      justify-content: flex-start;
+      padding-block: 22px 0;
+    }
+
+    .bb2-cohero__title,
+    .bb2-cohero__sub {
+      max-width: 44%;
+    }
+
+    .bb2-cohero__title {
+      font-size: clamp(28px, 8.4vw, 40px);
+    }
+
+    .bb2-cohero__sub {
+      margin-block-start: 8px;
+      font-size: clamp(14px, 4vw, 18px);
+    }
+
+    .bb2-cohead .bb-breadcrumb__list {
+      font-size: 15px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BB collection header",
+  "tag": "div",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "paragraph", "content": "Add a Hero for each main category. Collections without a hero show a plain title." }
+  ],
+  "blocks": [
+    {
+      "type": "hero",
+      "name": "Hero",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "select", "id": "art", "label": "Built-in banner (and its translated line)", "options": [
+          { "value": "feeding", "label": "Feeding: bottles" },
+          { "value": "breastfeeding", "label": "Breastfeeding: pump" },
+          { "value": "weaning", "label": "Weaning: bowl and spoon" },
+          { "value": "soothers", "label": "Soothers: pacifier" },
+          { "value": "bath", "label": "Bath: shampoo" },
+          { "value": "diapering", "label": "Diapering: wipes" },
+          { "value": "grooming", "label": "Health & grooming: brush and comb" },
+          { "value": "health", "label": "Health: thermometer and pacifiers" },
+          { "value": "gear", "label": "Gear: car seat" },
+          { "value": "play", "label": "Play: cloth book" },
+          { "value": "gifts", "label": "Gifts: Wee Baby set" },
+          { "value": "none", "label": "None (use the images below)" }
+        ], "default": "feeding" },
+        { "type": "image_picker", "id": "image", "label": "Desktop image", "info": "Replaces the built-in banner. 2000 × 667, product on the right." },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "1170 × 525." },
+        { "type": "text", "id": "title", "label": "Title", "info": "Empty = the collection title." },
+        { "type": "text", "id": "subline", "label": "Line under the title", "info": "Empty = the translated line for the built-in banner." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "BB collection header" }],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}

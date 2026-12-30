@@ -9,13 +9,113 @@
  */
 {
   "sections": {
-    "bb_header": {
-      "type": "bb-collection-header",
-      "settings": {
-        "show_description": true,
-        "padding_top": 16,
-        "padding_bottom": 8
-      }
+    "bb2_hero": {
+      "type": "bb2-collection-hero",
+      "blocks": {
+        "hero_feeding": {
+          "type": "hero",
+          "settings": {
+            "collection": "feeding",
+            "art": "feeding",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_breastfeeding": {
+          "type": "hero",
+          "settings": {
+            "collection": "breastfeeding-and-mum",
+            "art": "breastfeeding",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_weaning": {
+          "type": "hero",
+          "settings": {
+            "collection": "weaning-and-mealtime",
+            "art": "weaning",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_soothers": {
+          "type": "hero",
+          "settings": {
+            "collection": "soothers-and-teething",
+            "art": "soothers",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_bath": {
+          "type": "hero",
+          "settings": {
+            "collection": "bath-and-skincare",
+            "art": "bath",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_diapering": {
+          "type": "hero",
+          "settings": {
+            "collection": "diapering-and-potty",
+            "art": "diapering",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_grooming": {
+          "type": "hero",
+          "settings": {
+            "collection": "health-and-grooming",
+            "art": "grooming",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_gear": {
+          "type": "hero",
+          "settings": {
+            "collection": "gear-and-nursery",
+            "art": "gear",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_play": {
+          "type": "hero",
+          "settings": {
+            "collection": "play-and-outdoor",
+            "art": "play",
+            "title": "",
+            "subline": ""
+          }
+        },
+        "hero_gifts": {
+          "type": "hero",
+          "settings": {
+            "collection": "gifts-and-bundles",
+            "art": "gifts",
+            "title": "",
+            "subline": ""
+          }
+        }
+      },
+      "block_order": [
+        "hero_feeding",
+        "hero_breastfeeding",
+        "hero_weaning",
+        "hero_soothers",
+        "hero_bath",
+        "hero_diapering",
+        "hero_grooming",
+        "hero_gear",
+        "hero_play",
+        "hero_gifts"
+      ],
+      "settings": {}
     },
     "subcats": {
       "type": "subcollection-cards",
@@ -26,7 +126,7 @@
         "all_label": "",
         "hide_empty": true,
         "show_count": false,
-        "image_shape": "tile",
+        "image_shape": "bb2",
         "card_size": 104,
         "section_width": "page-width",
         "padding_top": 8,
@@ -179,12 +279,13 @@
         "background_color": "",
         "padding-block-start": 0,
         "padding-block-end": 32,
-        "bb_load_more": true
+        "bb_load_more": true,
+        "bb2_cards": true
       }
     }
   },
   "order": [
-    "bb_header",
+    "bb2_hero",
     "subcats",
     "main"
   ]

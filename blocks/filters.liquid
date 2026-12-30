@@ -261,6 +261,12 @@
                 {%- endfor -%}
               {% endcapture %}
 
+              {%- if block_settings.filter_style == 'horizontal' -%}
+                <button type="button" class="bb2-allfilters" on:click="#filters-drawer/open" aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+                  <span>{{ 'bb2.plp.all_filters' | t }}</span>
+                </button>
+              {%- endif -%}
               <div class="facets__filters-wrapper">
                 {% if block_settings.filter_style == 'horizontal' %}
                   {% liquid
@@ -472,11 +478,14 @@
   -%}
   <div class="bb-plp-bar" data-bb-plp-bar>
     <button type="button" class="bb-plp-bar__btn bb-plp-bar__btn--filters" on:click="#filters-drawer/open" aria-haspopup="dialog">
-      {{- 'plp.filters_button' | t: count: total_active_values -}}
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      <span>{{ 'bb2.plp.filters' | t }}</span>
+      {%- if total_active_values > 0 -%}<span class="bb-plp-bar__count">{{ total_active_values }}</span>{%- endif -%}
     </button>
     {%- if block_settings.enable_sorting -%}
       <button type="button" class="bb-plp-bar__btn bb-plp-bar__btn--sort" aria-haspopup="dialog" aria-controls="BbSortDialog-{{ section.id }}" data-bb-sort-open>
-        {{- 'plp.sort_label' | t: option: bb_sort_name -}}
+        <span>{{- 'plp.sort_label' | t: option: bb_sort_name -}}</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
     {%- endif -%}
   </div>
