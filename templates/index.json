@@ -188,8 +188,8 @@
           "type": "category",
           "settings": {
             "collection": "cribs-and-baby-beds",
-            "preset": "need_sleeping",
-            "label": "",
+            "preset": "custom",
+            "label": "Cribs",
             "art": "play"
           }
         }
