@@ -126,6 +126,7 @@
             "collection": "feeding",
             "preset": "need_feeding",
             "label": "",
+            "image": "shopify://shop_images/Philips_Avent_milk_bottle_on_white.png",
             "art": "bottle-plus"
           }
         },
