@@ -163,6 +163,7 @@
             "collection": "breast-pumps",
             "preset": "need_breastfeeding",
             "label": "",
+            "image": "shopify://shop_images/Mint_wearable_breast_pump_with_clear_shield.png",
             "art": "breastfeeding"
           }
         },
