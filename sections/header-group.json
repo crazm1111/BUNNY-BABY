@@ -11,6 +11,14 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
+    "bb2_announcement": {
+      "type": "bb2-announcement",
+      "settings": {
+        "text": "Made with love, from one mom to another  ♡",
+        "link": "",
+        "show_language": true
+      }
+    },
     "header_section": {
       "type": "header",
       "blocks": {
@@ -28,6 +36,26 @@
           "type": "_header-menu",
           "static": true,
           "settings": {
+            "bb2_links_menu": "header-links",
+            "bb_nav": true,
+            "bb_deals_url": "",
+            "bb_outlet_url": "",
+            "bb_hidden_handles": "offers-collections,offers-and-collections",
+            "bb_more_handles": "health-and-grooming,play-and-outdoor,gifts-and-bundles",
+            "bb_drawer_hidden_handles": "",
+            "bb_offers_handles": "offers-collections,offers-and-collections",
+            "bb_age_handle": "shop-by-age",
+            "bb_brands_handle": "brands",
+            "bb_drawer_brands": "wee-baby,la-frutta,chicco,nuk,philips-avent",
+            "bb_wee_handles": "feeding,breastfeeding-and-mum,weaning-and-mealtime,soothers-and-teething,health-and-grooming",
+            "bb_promo_wee_badge": "",
+            "bb_promo_wee_heading": "",
+            "bb_promo_wee_text": "",
+            "bb_promo_wee_link": "shopify://collections/wee-baby",
+            "bb_promo_site_badge": "",
+            "bb_promo_site_heading": "",
+            "bb_promo_site_text": "",
+            "bb_promo_site_link": "",
             "menu": "category-menu",
             "background_color": "{{ settings.color_palette.background }}",
             "text_color": "",
@@ -45,13 +73,7 @@
             "drawer_accordion": true,
             "drawer_accordion_expand_first": false,
             "drawer_dividers": false,
-            "drawer_divider_color": "",
-            "bb_nav": true,
-            "bb_deals_url": "",
-            "bb_outlet_url": "",
-            "bb_promo_wee_link": "shopify://collections/wee-baby",
-            "bb2_links_menu": "header-links",
-            "bb_hidden_handles": "offers-collections,offers-and-collections"
+            "drawer_divider_color": ""
           },
           "blocks": {}
         }
@@ -72,13 +94,13 @@
         "localization_position": "right",
         "localization_row": "top",
         "section_width": "page-width",
-        "section_height": "standard",
+        "section_height": "compact",
         "enable_sticky_header": "always",
         "divider_width": 0,
         "divider_size": "page-width",
         "divider_color": "",
         "border_width": 1,
-        "bottom_border_color": "#E6D8C6",
+        "bottom_border_color": "#e6d8c6",
         "actions_display_style": "icon",
         "actions_font_size": "0.875rem",
         "actions_font": "body",
@@ -99,14 +121,6 @@
         "enable_transparent_header_collection": false,
         "collection_inverse_logo": false,
         "text_color_transparent_collection": ""
-      }
-    },
-    "bb2_announcement": {
-      "type": "bb2-announcement",
-      "settings": {
-        "text": "",
-        "link": "",
-        "show_language": true
       }
     }
   },
