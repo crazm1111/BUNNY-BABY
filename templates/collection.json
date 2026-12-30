@@ -157,7 +157,7 @@
             "padding-inline-end": 0,
             "facets_margin_bottom": 8,
             "facets_margin_right": 20,
-            "bb_stock_checkbox": true,
+            "bb_stock_checkbox": false,
             "bb_mobile_bar": true
           },
           "blocks": {}

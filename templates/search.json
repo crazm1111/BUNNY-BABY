@@ -58,6 +58,7 @@
           "static": true,
           "settings": {
             "bb_filter_order": "filter.p.m.custom.offer,filter.p.tag,filter.p.vendor,filter.p.m.custom.age,filter.v.price,filter.p.m.custom.capacity,filter.p.m.custom.bottle_neck,filter.p.m.custom.color,filter.p.m.custom.teat_shape,filter.p.product_type,filter.v.availability",
+            "bb_stock_checkbox": false,
             "enable_filtering": true,
             "filter_style": "horizontal",
             "filter_width": "centered",

@@ -1394,3 +1394,13 @@ html.bb2-door-arriving main {
     padding-inline: 20px;
   }
 }
+
+/* Selected filter pill: label matches the light text on olive */
+.facets--horizontal .facets__panel--active > .facets__summary .facets__label {
+  color: inherit;
+}
+
+.facets--horizontal .facets__panel--active > .facets__summary .facets__bubble {
+  background: var(--bb2-yin);
+  color: var(--bb2-deep-olive);
+}

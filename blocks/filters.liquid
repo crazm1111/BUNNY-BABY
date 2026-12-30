@@ -222,8 +222,8 @@
                 {%- for i in bb_idx -%}
                   {%- assign n = i | plus: 0 -%}
                   {%- for filter in filters offset: n limit: 1 -%}
-                  {%- if block_settings.bb_stock_checkbox and filter.param_name == 'filter.v.availability' -%}
-                    {%- assign bb_stock_filter = filter -%}
+                  {%- if filter.param_name == 'filter.v.availability' -%}
+                    {%- if block_settings.bb_stock_checkbox -%}{%- assign bb_stock_filter = filter -%}{%- endif -%}
                     {%- continue -%}
                   {%- endif -%}
                   {% case filter.type %}
@@ -1416,6 +1416,11 @@
     flex-shrink: 0;
     white-space: nowrap;
   }
+
+  /* No More button: every filter is under All filters. Hidden with visibility only: overflow-list.js measures it to decide which pills fit. */
+  .facets__overflow-list::part(more) {
+    visibility: hidden;
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -1434,6 +1439,7 @@
       "type": "checkbox",
       "id": "bb_stock_checkbox",
       "label": "Show availability as an \"In stock only\" checkbox",
+      "info": "When off, availability only appears under All filters.",
       "default": true
     },
     {
