@@ -24,7 +24,7 @@
         <p class="bb2-mc__subline">{{ subline }}</p>
         <a class="bb2-link bb2-link--olive bb2-mc__explore bb2-mc__explore--top" href="{{ explore_url }}">{{ 'bb2.mommy.explore' | t }} {% render 'bb2-icon', icon: 'arrow-up', size: 20, class: 'bb2-icon--flip' %}</a>
       </div>
-      <img class="bb2-mc__art" src="{{ 'bb2-bunnies-reading.webp' | asset_url }}" alt="" width="325" height="520" loading="lazy">
+      <img class="bb2-mc__art" src="{{ 'bb2-bunnies-reading.webp' | asset_url }}" alt="" width="560" height="446" loading="lazy">
     </div>
 
     {%- if blog != blank and blog.articles_count > 0 -%}
@@ -100,7 +100,7 @@
   }
 
   .bb2-mc__art {
-    width: clamp(110px, 13vw, 170px);
+    width: clamp(150px, 17vw, 240px);
     height: auto;
     margin-inline-end: 4%;
   }
@@ -297,7 +297,7 @@
     }
 
     .bb2-mc__art {
-      width: 110px;
+      width: 130px;
       margin-inline-end: 0;
     }
 
