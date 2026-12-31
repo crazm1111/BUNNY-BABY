@@ -160,9 +160,21 @@
   --color-background-bottom-row: var(--bbh-ivory);
 }
 
+/* The header's inline style sets the row colours from the store settings (white); re-declare them on
+   the children so the underlays paint the same ivory as the space under the announcement wave. */
+#header-component > * {
+  --color-background-top-row: var(--bbh-ivory);
+  --color-background-bottom-row: var(--bbh-ivory);
+  --color-submenu: var(--bbh-ivory);
+}
+
+#header-component .header__underlay-closed,
+#header-component .header__row {
+  background: var(--bbh-ivory);
+}
+
 #header-component .header__row--top {
   position: relative;
-  background: var(--bbh-ivory);
   border-block-end: 0;
 }
 
@@ -198,9 +210,24 @@
 }
 
 /* ---------- 3. Desktop tabs ---------- */
+/* Tabs sit on the same centre line as the logo and icons */
+#header-component .header__column--center {
+  align-self: stretch;
+  align-items: center;
+}
+
 .bb-nav.header-menu {
   display: flex;
+  align-items: center;
   justify-content: center;
+  align-self: center;
+  height: auto;
+  min-height: 0;
+}
+
+.bbh-nav {
+  display: flex;
+  align-items: center;
 }
 
 .bbh-nav__list {
@@ -279,7 +306,16 @@
   transform: scaleX(-1);
 }
 
-.bbh-nav__link:focus-visible,
+.bbh-nav .bbh-nav__link:focus-visible {
+  outline: 2px solid var(--bbh-deep-olive);
+  outline-offset: 2px;
+  border-radius: 100px;
+}
+
+.bbh-nav__link:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .bbh-mega a:focus-visible,
 .bbh-drawer :is(a, button, summary, input):focus-visible {
   outline: 2px solid var(--bbh-deep-olive);
