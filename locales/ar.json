@@ -111,9 +111,10 @@
     },
     "offers": {
       "heading": "عروض الأسبوع ده",
-      "weekly": "عروض الأسبوع",
-      "together": "أحلى مع بعض",
-      "stockup": "خزّني ووفّري"
+      "off": "خصم",
+      "everything": { "eyebrow": "على كل المنتجات", "amount": "15%" },
+      "lafrutta_mum": { "eyebrow": "لا فروتا مام", "amount": "40%" },
+      "avent": { "eyebrow": "فيليبس أفنت", "prefix": "كمان", "amount": "5%", "note": "لما تشتري 2" }
     },
     "tags": {
       "sale": "عرض",

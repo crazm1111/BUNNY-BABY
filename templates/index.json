@@ -230,31 +230,28 @@
         "offer_weekly": {
           "type": "offer",
           "settings": {
-            "preset": "weekly",
-            "title": "",
-            "link": "shopify://collections/offers-and-collections",
+            "preset": "everything",
+            "link": "shopify://collections/all",
             "tint": "blush",
-            "art": "weekly"
+            "art": "everything"
           }
         },
         "offer_together": {
           "type": "offer",
           "settings": {
-            "preset": "together",
-            "title": "",
-            "link": "shopify://collections/gift-sets-and-bundles",
+            "preset": "lafrutta_mum",
+            "link": "shopify://collections/la-frutta-mum",
             "tint": "lavender",
-            "art": "together"
+            "art": "lafrutta-mum"
           }
         },
         "offer_stockup": {
           "type": "offer",
           "settings": {
-            "preset": "stockup",
-            "title": "",
-            "link": "shopify://collections/cleaning-and-sterilizing",
+            "preset": "avent",
+            "link": "shopify://collections/philips-avent",
             "tint": "butter",
-            "art": "stockup"
+            "art": "avent"
           }
         }
       },

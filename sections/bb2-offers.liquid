@@ -1,5 +1,6 @@
 {%- comment -%}
-  This week's offers: up to three calm cards, one supporting colour each, product photo, arrow.
+  This week's offers: up to three cards (small line, big discount, optional condition), one supporting
+  colour each, product photo, arrow. Desktop: 3 across. Mobile: first card full width, two below.
   The characters never touch the offer.
 {%- endcomment -%}
 {%- liquid
@@ -19,23 +20,54 @@
     <ul class="bb2-offers__grid" role="list">
       {%- for block in section.blocks -%}
         {%- liquid
-          assign preset = block.settings.preset
-          assign title = block.settings.title
-          if title == blank and preset != 'custom'
-            assign key = 'bb2.offers.' | append: preset
-            assign title = key | t
+          assign bs = block.settings
+          assign preset = bs.preset
+          assign key = 'bb2.offers.' | append: preset | append: '.'
+
+          assign eyebrow = bs.eyebrow
+          assign prefix = bs.prefix
+          assign amount = bs.amount
+          assign suffix = bs.suffix
+          assign note = bs.note
+          if preset != 'custom'
+            if eyebrow == blank
+              assign eyebrow = key | append: 'eyebrow' | t
+            endif
+            if amount == blank
+              assign amount = key | append: 'amount' | t
+            endif
+            if preset == 'avent'
+              if prefix == blank
+                assign prefix = key | append: 'prefix' | t
+              endif
+              if note == blank
+                assign note = key | append: 'note' | t
+              endif
+            endif
           endif
-          assign art = 'bb2-offer-' | append: block.settings.art | append: '.webp'
+          if suffix == blank
+            assign suffix = 'bb2.offers.off' | t
+          endif
+
+          assign art = 'bb2-offer-' | append: bs.art | append: '.webp'
         -%}
         <li class="bb2-offers__item" {{ block.shopify_attributes }}>
-          <a class="bb2-offer bb2-offer--{{ block.settings.tint }}" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
-            <span class="bb2-offer__title">{{ title }}</span>
+          <a class="bb2-offer bb2-offer--{{ bs.tint }}{% if prefix != blank %} bb2-offer--prefixed{% endif %}" href="{{ bs.link | default: routes.all_products_collection_url }}">
+            <span class="bb2-offer__copy">
+              {%- if eyebrow != blank -%}<span class="bb2-offer__eyebrow">{{ eyebrow }}</span>{%- endif -%}
+              <span class="bb2-offer__deal">
+                {%- if prefix != blank -%}<span class="bb2-offer__prefix">{{ prefix }}</span> {% endif -%}
+                <span class="bb2-offer__amount">{{ amount }}</span>
+                {%- if suffix != blank %} <span class="bb2-offer__suffix">{{ suffix }}</span>{%- endif -%}
+              </span>
+              {%- if note != blank -%}<span class="bb2-offer__note">{{ note }}</span>{%- endif -%}
+            </span>
             <span class="bb2-offer__arrow">{% render 'bb2-icon', icon: 'arrow', size: 34 %}</span>
             <span class="bb2-offer__media">
-              {%- if block.settings.image != blank -%}
-                {{ block.settings.image | image_url: width: 640 | image_tag: class: 'bb2-offer__img', widths: '320, 480, 640', sizes: '(min-width: 990px) 280px, 45vw', alt: '', loading: 'lazy' }}
-              {%- elsif block.settings.art != 'none' -%}
-                <img class="bb2-offer__img" src="{{ art | asset_url }}" width="640" height="640" alt="" loading="lazy">
+              {%- if bs.image != blank -%}
+                {{ bs.image | image_url: width: 800 | image_tag: class: 'bb2-offer__img', widths: '360, 540, 800', sizes: '(min-width: 990px) 260px, (min-width: 750px) 40vw, 50vw', alt: '', loading: 'lazy' }}
+              {%- elsif bs.art != 'none' -%}
+                <img class="bb2-offer__img" src="{{ art | asset_url }}" width="800" height="800" alt="" loading="lazy">
               {%- endif -%}
             </span>
           </a>
@@ -74,54 +106,100 @@
     list-style: none;
   }
 
+  .bb2-offers__item {
+    display: flex;
+  }
+
+  /* Card: copy top-start, arrow bottom-start, product photo filling the end side */
   .bb2-offer {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-rows: 1fr auto;
-    min-height: 250px;
-    padding: 36px 0 30px 34px;
-    padding-inline: 34px 0;
+    width: 100%;
+    min-height: clamp(240px, 19vw, 276px);
+    padding: 32px 0 26px;
+    padding-inline: 28px 0;
     border-radius: var(--bb2-radius-lg);
     background: var(--tint, var(--bb2-blush-60));
     color: var(--bb2-cocoa);
     text-decoration: none;
     overflow: hidden;
+    isolation: isolate;
     transition: transform 0.25s var(--bb2-ease);
   }
 
-  .bb2-offer--blush {
-    --tint: var(--bb2-blush-60);
-  }
+  .bb2-offer--blush { --tint: #f9dfec; }
+  .bb2-offer--lavender { --tint: #e4e1f3; }
+  .bb2-offer--butter { --tint: #fcf3cf; }
+  .bb2-offer--olive { --tint: var(--bb2-olive-20); }
+  .bb2-offer--sand { --tint: var(--bb2-sand-40); }
+  .bb2-offer--sky { --tint: #e6f2f9; }
 
-  .bb2-offer--lavender {
-    --tint: var(--bb2-lavender-40);
-  }
-
-  .bb2-offer--butter {
-    --tint: #fcf3d4;
-  }
-
-  .bb2-offer--olive {
-    --tint: var(--bb2-olive-20);
-  }
-
-  .bb2-offer--sand {
-    --tint: var(--bb2-sand-40);
-  }
-
-  .bb2-offer--sky {
-    --tint: #e6f2f9;
-  }
-
-  .bb2-offer__title {
+  .bb2-offer__copy {
     grid-column: 1;
     grid-row: 1;
-    font-family: var(--font-heading--family);
-    font-weight: 600;
-    font-size: clamp(28px, 2.8vw, 40px);
-    line-height: 1.05;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     z-index: 1;
+  }
+
+  .bb2-offer__eyebrow {
+    font-family: var(--font-body--family);
+    font-size: clamp(17px, 1.45vw, 21px);
+    font-weight: 400;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .bb2-offer__deal {
+    margin-top: clamp(10px, 1.2vw, 18px);
+    font-family: var(--font-heading--family);
+    font-weight: 700;
+    line-height: 0.95;
+    white-space: nowrap;
+  }
+
+  .bb2-offer__amount {
+    font-size: clamp(50px, 5vw, 72px);
+    letter-spacing: -0.01em;
+  }
+
+  .bb2-offer__suffix {
+    margin-inline-start: 0.15em;
+    font-size: clamp(26px, 2.4vw, 34px);
+  }
+
+  /* Arabic words run wider: keep the deal clear of the photo */
+  .bb2-offer__suffix:lang(ar) {
+    font-size: clamp(20px, 1.9vw, 28px);
+  }
+
+  .bb2-offer__amount:lang(ar) {
+    font-size: clamp(44px, 4.4vw, 64px);
+  }
+
+  .bb2-offer--prefixed .bb2-offer__deal {
+    margin-top: clamp(8px, 1vw, 14px);
+  }
+
+  .bb2-offer--prefixed .bb2-offer__prefix {
+    display: block;
+    margin-bottom: 2px;
+    font-size: clamp(24px, 2.1vw, 30px);
+  }
+
+  .bb2-offer--prefixed .bb2-offer__amount {
+    font-size: clamp(42px, 4vw, 58px);
+  }
+
+  .bb2-offer__note {
+    margin-top: clamp(12px, 1.4vw, 20px);
+    font-family: var(--font-body--family);
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 1.3;
+    white-space: nowrap;
   }
 
   .bb2-offer__arrow {
@@ -133,22 +211,27 @@
     transition: transform 0.25s var(--bb2-ease);
   }
 
+  [dir='rtl'] .bb2-offer__arrow svg {
+    transform: scaleX(-1);
+  }
+
   .bb2-offer__media {
     grid-column: 2;
     grid-row: 1 / 3;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    margin-block: -16px -30px;
+    margin-block: -24px -22px;
+    margin-inline: -16px 0;
   }
 
   .bb2-offer__img {
     display: block;
     width: 100%;
-    max-height: 240px;
+    height: 100%;
+    max-height: 290px;
     object-fit: contain;
-    object-position: center bottom;
-    mix-blend-mode: multiply;
+    mix-blend-mode: multiply; /* the white photo background melts into the card colour */
   }
 
   .bb2-offer:hover .bb2-offer__arrow {
@@ -164,6 +247,7 @@
     outline-offset: 3px;
   }
 
+  /* Tablet + mobile: first card full width, the other two side by side */
   @media screen and (max-width: 989px) {
     .bb2-offers__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -174,39 +258,99 @@
       grid-column: 1 / -1;
     }
 
-    .bb2-offer {
-      min-height: 200px;
-      padding: 26px 0 22px;
-      padding-inline: 22px 0;
+    .bb2-offers__item:first-child .bb2-offer {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: clamp(160px, 38vw, 300px);
+      padding: clamp(22px, 4.5vw, 36px) 0 clamp(18px, 3.5vw, 30px);
+      padding-inline: clamp(18px, 4.5vw, 36px) 0;
+      border-radius: clamp(20px, 5vw, 28px);
+    }
+
+    .bb2-offers__item:first-child .bb2-offer__media {
+      margin-block: -18px -16px;
+      margin-inline: 0 2%;
+    }
+
+    .bb2-offers__item:first-child .bb2-offer__img {
+      max-height: clamp(160px, 40vw, 300px);
     }
 
     .bb2-offers__item:not(:first-child) .bb2-offer {
       grid-template-columns: 1fr;
       grid-template-rows: auto 1fr;
-      min-height: 250px;
-      padding-inline: 22px 0;
-    }
-
-    .bb2-offers__item:not(:first-child) .bb2-offer__title {
-      grid-column: 1;
-      grid-row: 1;
-      font-size: 24px;
+      min-height: clamp(170px, 44vw, 320px);
+      padding: clamp(16px, 3.5vw, 28px) 0 0;
+      padding-inline: clamp(14px, 3.5vw, 28px) 0;
+      border-radius: clamp(20px, 5vw, 28px);
     }
 
     .bb2-offers__item:not(:first-child) .bb2-offer__arrow {
-      grid-column: 1;
-      grid-row: 2;
+      grid-column: auto;
+      grid-row: auto; /* position against the card, not the grid cell */
       position: absolute;
-      bottom: 20px;
-      inset-inline-start: 22px;
+      bottom: clamp(14px, 3.5vw, 26px);
+      inset-inline-start: clamp(14px, 3.5vw, 28px);
     }
 
     .bb2-offers__item:not(:first-child) .bb2-offer__media {
       grid-column: 1;
       grid-row: 2;
       justify-content: flex-end;
-      margin: 8px 0 -22px;
-      padding-inline-start: 32%;
+      align-items: flex-end;
+      margin: 0;
+      padding-inline-start: 26%;
+      margin-bottom: -4px;
+    }
+
+    .bb2-offers__item:not(:first-child) .bb2-offer__img {
+      max-height: clamp(118px, 30vw, 230px);
+      object-position: center bottom;
+    }
+
+    /* Smaller cards: "Extra 5% off" sits on one line */
+    .bb2-offers__item:not(:first-child) .bb2-offer--prefixed .bb2-offer__prefix {
+      display: inline;
+      margin: 0;
+      font-size: inherit;
+    }
+
+    .bb2-offers__item:not(:first-child) .bb2-offer__deal {
+      margin-top: clamp(4px, 1.4vw, 12px);
+      font-size: clamp(19px, 6.2vw, 44px);
+    }
+
+    .bb2-offers__item:not(:first-child) .bb2-offer__amount,
+    .bb2-offers__item:not(:first-child) .bb2-offer--prefixed .bb2-offer__amount {
+      font-size: inherit;
+    }
+
+    .bb2-offers__item:not(:first-child) .bb2-offer:not(.bb2-offer--prefixed) .bb2-offer__deal {
+      font-size: clamp(27px, 8vw, 52px);
+    }
+
+    .bb2-offers__item:not(:first-child) .bb2-offer__suffix {
+      font-size: clamp(14px, 4.4vw, 28px);
+    }
+
+    .bb2-offers__item:not(:first-child) .bb2-offer__eyebrow {
+      font-size: clamp(14px, 3.6vw, 19px);
+    }
+
+    .bb2-offers__item:not(:first-child) .bb2-offer__note {
+      margin-top: clamp(6px, 1.6vw, 12px);
+      font-size: clamp(12px, 3.2vw, 16px);
+    }
+
+    .bb2-offers__item:first-child .bb2-offer__eyebrow {
+      font-size: clamp(16px, 4.2vw, 22px);
+    }
+
+    .bb2-offers__item:first-child .bb2-offer__amount {
+      font-size: clamp(46px, 11.5vw, 76px);
+    }
+
+    .bb2-offers__item:first-child .bb2-offer__suffix {
+      font-size: clamp(22px, 5.2vw, 34px);
     }
   }
 
@@ -215,6 +359,15 @@
       top: -40px;
       inset-inline-end: 2%;
       width: 78%;
+    }
+
+    .bb2-offers__grid {
+      gap: 12px;
+    }
+
+    .bb2-offer__arrow svg {
+      width: 28px;
+      height: 28px;
     }
   }
 
@@ -243,13 +396,17 @@
       "type": "offer",
       "name": "Offer card",
       "settings": [
-        { "type": "select", "id": "preset", "label": "Title", "options": [
-          { "value": "weekly", "label": "Weekly offers" },
-          { "value": "together", "label": "Better together" },
-          { "value": "stockup", "label": "Stock up & save" },
+        { "type": "select", "id": "preset", "label": "Text preset", "options": [
+          { "value": "everything", "label": "On everything · 15% off" },
+          { "value": "lafrutta_mum", "label": "La Frutta Mum · 40% off" },
+          { "value": "avent", "label": "Philips Avent · Extra 5% off when you buy 2" },
           { "value": "custom", "label": "Custom" }
-        ], "default": "weekly", "info": "Presets are translated into Arabic automatically." },
-        { "type": "text", "id": "title", "label": "Custom title" },
+        ], "default": "everything", "info": "Presets are translated into Arabic automatically. Any field you fill in below replaces the preset text." },
+        { "type": "text", "id": "eyebrow", "label": "Small line", "info": "e.g. On everything / a brand name" },
+        { "type": "text", "id": "prefix", "label": "Before the discount", "info": "e.g. Extra" },
+        { "type": "text", "id": "amount", "label": "Discount", "info": "e.g. 15%" },
+        { "type": "text", "id": "suffix", "label": "After the discount", "info": "Empty = \"off\" (translated)" },
+        { "type": "text", "id": "note", "label": "Condition", "info": "e.g. when you buy 2" },
         { "type": "url", "id": "link", "label": "Link" },
         { "type": "select", "id": "tint", "label": "Colour", "options": [
           { "value": "blush", "label": "Blush" },
@@ -259,22 +416,25 @@
           { "value": "sand", "label": "Warm Sand" },
           { "value": "sky", "label": "Sky" }
         ], "default": "blush" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Product on a white background, square." },
         { "type": "select", "id": "art", "label": "Built-in image (when no image is picked)", "options": [
+          { "value": "everything", "label": "Gift basket" },
+          { "value": "lafrutta-mum", "label": "La Frutta Mum breast pump" },
+          { "value": "avent", "label": "Philips Avent bottles" },
           { "value": "weekly", "label": "Bottle with handles" },
           { "value": "together", "label": "Cup and bowl" },
           { "value": "stockup", "label": "Sterilizer bags" },
           { "value": "none", "label": "None" }
-        ], "default": "weekly" }
+        ], "default": "everything" }
       ]
     }
   ],
   "presets": [{
     "name": "BB offers",
     "blocks": [
-      { "type": "offer", "settings": { "preset": "weekly", "tint": "blush", "art": "weekly" } },
-      { "type": "offer", "settings": { "preset": "together", "tint": "lavender", "art": "together" } },
-      { "type": "offer", "settings": { "preset": "stockup", "tint": "butter", "art": "stockup" } }
+      { "type": "offer", "settings": { "preset": "everything", "tint": "blush", "art": "everything" } },
+      { "type": "offer", "settings": { "preset": "lafrutta_mum", "tint": "lavender", "art": "lafrutta-mum" } },
+      { "type": "offer", "settings": { "preset": "avent", "tint": "butter", "art": "avent" } }
     ]
   }]
 }
