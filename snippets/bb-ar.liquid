@@ -1,0 +1,36 @@
+{%- doc -%}
+  Shows a short store value (colour, age, material, badge, product type, brand) in Arabic
+  on the Arabic site. Words come from "bb_values" in locales/ar.json; the key is the
+  handle of the English text ("Wide neck" = wide-neck). On other languages, or when a
+  word is not in the list, the value is printed as it is. Not escaped: escape the output.
+
+  @param {string} value - The text. Several values can be separated by a comma or semicolon.
+{%- enddoc -%}
+{%- liquid
+  assign bb_text = value | append: '' | strip
+  if request.locale.iso_code == 'ar' and bb_text != blank
+    assign bb_handle = bb_text | handleize
+    assign bb_key = 'bb_values.' | append: bb_handle
+    assign bb_hit = bb_key | t
+    if bb_hit contains 'ranslation missing' or bb_hit == blank
+      assign bb_parts = bb_text | replace: '، ', ';' | replace: ', ', ';' | replace: '; ', ';' | split: ';'
+      assign bb_hit = ''
+      for bb_part in bb_parts
+        assign bb_item = bb_part | strip
+        assign bb_handle = bb_item | handleize
+        assign bb_key = 'bb_values.' | append: bb_handle
+        assign bb_word = bb_key | t
+        if bb_word contains 'ranslation missing' or bb_word == blank
+          assign bb_word = bb_item | replace: 'Up to ', 'لحد ' | replace: 'Over ', 'أكتر من ' | replace: ' ml', ' مل' | replace: 'ml', ' مل' | replace: ' months', ' شهور' | replace: ' pieces', ' قطع' | replace: ' cm', ' سم' | replace: ' kg', ' كجم'
+        endif
+        unless forloop.first
+          assign bb_hit = bb_hit | append: '، '
+        endunless
+        assign bb_hit = bb_hit | append: bb_word
+      endfor
+    endif
+    echo bb_hit
+  else
+    echo bb_text
+  endif
+-%}

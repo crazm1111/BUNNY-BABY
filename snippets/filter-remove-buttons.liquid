@@ -66,9 +66,9 @@
           {% endif %}
 
           {% if filter.type == 'boolean' or show_filter_label %}
-            {{ filter.label | escape }}: {{ value.label | escape }}
+            {{ filter.label | escape }}: {% capture bb_v %}{% render 'bb-ar', value: value.label %}{% endcapture %}{{ bb_v | strip | escape }}
           {% else %}
-            {{ value.label | escape }}
+            {% capture bb_v %}{% render 'bb-ar', value: value.label %}{% endcapture %}{{ bb_v | strip | escape }}
           {% endif %}
 
           <span class="svg-wrapper svg-wrapper--smaller">

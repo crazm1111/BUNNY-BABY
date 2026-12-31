@@ -7,8 +7,14 @@
   @param {boolean} [raw_label] - Print the label as given instead of translating it.
   @param {string} [url] - When set, the value links to this address.
 {%- enddoc -%}
+{%- capture bb_v -%}{%- render 'bb-ar', value: value -%}{%- endcapture -%}
+{%- assign bb_v = bb_v | strip -%}
+{%- if raw_label -%}
+  {%- capture bb_l -%}{%- render 'bb-ar', value: label -%}{%- endcapture -%}
+  {%- assign label = bb_l | strip -%}
+{%- endif -%}
 <div class="bb-specs__row">
   {%- render 'bb-lucide', name: icon -%}
   <dt>{% if raw_label %}{{ label | escape }}{% else %}{{ label | t }}{% endif %}</dt>
-  <dd>{% if url != blank %}<a class="bb-specs__link" href="{{ url }}">{{ value | escape }}</a>{% else %}{{ value | escape }}{% endif %}</dd>
+  <dd>{% if url != blank %}<a class="bb-specs__link" href="{{ url }}">{{ bb_v | escape }}</a>{% else %}{{ bb_v | escape }}{% endif %}</dd>
 </div>

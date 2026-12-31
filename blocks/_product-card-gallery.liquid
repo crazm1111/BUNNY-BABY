@@ -13,7 +13,7 @@
 {% render 'card-gallery', children: children %}
 
 {%- if settings.bb_card_vendor and product != blank and product.vendor != blank -%}
-  <p class="bb-card-vendor">{{ product.vendor }}</p>
+  <p class="bb-card-vendor">{% capture bb_v %}{% render 'bb-ar', value: product.vendor %}{% endcapture %}{{ bb_v | strip | escape }}</p>
 {%- endif -%}
 
 {% # Title for the zoomed out grid view %}

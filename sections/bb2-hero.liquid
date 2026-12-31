@@ -61,9 +61,9 @@
 
   {%- if chip != blank -%}
     <a class="bb2-hero__chip" href="{{ chip.url }}">
-      <span class="bb2-hero__chip-brand">{{ chip.vendor }}</span>
+      <span class="bb2-hero__chip-brand">{% capture bb_v %}{% render 'bb-ar', value: chip.vendor %}{% endcapture %}{{ bb_v | strip | escape }}</span>
       <span class="bb2-hero__chip-meta">
-        {%- if chip_meta != blank -%}{{ chip_meta }} · {% endif -%}
+        {%- if chip_meta != blank -%}{% capture bb_v %}{% render 'bb-ar', value: chip_meta %}{% endcapture %}{{ bb_v | strip | escape }} · {% endif -%}
         {{- chip.price | money -}}
       </span>
     </a>

@@ -215,7 +215,7 @@
                     </div>
                     {% if item.product.vendor and block_settings.vendor %}
                       <p>
-                        <bdi>{{ item.product.vendor }}</bdi>
+                        <bdi>{% capture bb_v %}{% render 'bb-ar', value: item.product.vendor %}{% endcapture %}{{ bb_v | strip | escape }}</bdi>
                       </p>
                     {% endif %}
 

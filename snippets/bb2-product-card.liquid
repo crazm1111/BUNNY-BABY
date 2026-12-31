@@ -42,11 +42,11 @@
 
   <div class="bb2-card__body">
     {%- if product.vendor != blank -%}
-      <p class="bb2-card__vendor">{{ product.vendor }}</p>
+      <p class="bb2-card__vendor">{% capture bb_v %}{% render 'bb-ar', value: product.vendor %}{% endcapture %}{{ bb_v | strip | escape }}</p>
     {%- endif -%}
     <h3 class="bb2-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
     <div class="bb2-card__meta">
-      {%- if meta_line != blank -%}<span>{{ meta_line }}</span>{%- endif -%}
+      {%- if meta_line != blank -%}<span>{% capture bb_v %}{% render 'bb-ar', value: meta_line %}{% endcapture %}{{ bb_v | strip | escape }}</span>{%- endif -%}
       {%- if color_option and color_option.values.size > 1 -%}
         <span class="bb2-card__dots" role="img" aria-label="{{ 'bb2.products.colors' | t: count: color_option.values.size }}">
           {%- for value in color_option.values limit: 4 -%}
