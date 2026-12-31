@@ -27,6 +27,7 @@
     {{ 'bb-campaign.css' | asset_url | stylesheet_tag }}
     {%- if template.name == 'collection' -%}{{ 'bb-plp.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {{ 'bb2-brand.css' | asset_url | stylesheet_tag }}
+    {{ 'bb2-header.css' | asset_url | stylesheet_tag }}
     {{ 'bb-arimo-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'bb-grandstander-600.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- render 'card-hover-effect-styles' -%}

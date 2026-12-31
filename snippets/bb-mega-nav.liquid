@@ -1,137 +1,112 @@
 {%- doc -%}
-  Bunny Baby desktop nav: "Shop by category" opens one mega menu built from the category menu
-  (category-menu), followed by the links of a second menu (For Mum, Brands, Offers, Mommy Corner).
+  Bunny Baby desktop navigation (Reference A + A2 "Quick Directory").
+  Four tabs: "Shop by Category" (opens the directory) + the links of the header links menu
+  (Bundles, Offers, Mommy Corner). The directory is built from the "Quick directory" menu:
+  max 6 groups (3 columns x 2), max 4 links per group, plus a strip of 4 shortcuts.
 
   @param {object} block - The _header-menu block (settings + menus).
 {%- enddoc -%}
 
 {%- liquid
   assign bs = block.settings
-  assign menu = bs.menu
   assign links_menu = bs.bb2_links_menu
 
-  assign hidden_keys = bs.bb_hidden_handles | remove: ' ' | split: ','
-  assign age_key = bs.bb_age_handle | strip
-  assign brands_key = bs.bb_brands_handle | strip
+  assign dir_menu = bs.bb2_directory_menu
+  if dir_menu == blank or dir_menu.links.size == 0
+    assign dir_menu = linklists['quick-directory']
+  endif
+  if dir_menu.links.size == 0
+    assign dir_menu = bs.menu
+  endif
 
-  assign age_link = null
-  assign brands_link = null
-  for link in menu.links
-    if link.handle == age_key
-      assign age_link = link
-    elsif link.handle == brands_key
-      assign brands_link = link
-    endif
-  endfor
+  assign shortcuts_menu = bs.bb2_shortcuts_menu
+  if shortcuts_menu == blank or shortcuts_menu.links.size == 0
+    assign shortcuts_menu = linklists['quick-directory-links']
+  endif
+
   assign mega_id = 'BbMega-' | append: block.id
 -%}
 
-<nav class="bb-nav__nav" aria-label="{{ 'accessibility.header_navigation_label' | t }}">
-  <ul class="bb-nav__list" role="list">
-    {%- if menu.links.size > 0 -%}
-      <li class="bb-nav__item" data-bb-nav-item>
+{%- capture underline -%}
+  <svg class="bbh-nav__underline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2.5 9.6C22 3.4 46 1.6 64 2.4c13 .6 23.5 2.6 33.5 5.4"/></svg>
+{%- endcapture -%}
+
+<nav class="bbh-nav" aria-label="{{ 'accessibility.header_navigation_label' | t }}">
+  <ul class="bbh-nav__list" role="list">
+    {%- if dir_menu.links.size > 0 -%}
+      <li class="bbh-nav__item" data-bb-nav-item>
         <button
           type="button"
-          class="bb-nav__link button-unstyled"
+          class="bbh-nav__link bbh-nav__link--directory button-unstyled"
           aria-expanded="false"
           aria-controls="{{ mega_id }}"
           data-bb-nav-trigger
         >
-          {{- 'bb2.nav.shop_by_category' | t -}}
-          {% render 'bb2-icon', icon: 'chevron-down', size: 18, class: 'bb-nav__caret' %}
+          <span>{{- 'bb2.nav.shop_by_category' | t -}}</span>
+          {% render 'bb2-icon', icon: 'chevron-down', size: 16, class: 'bbh-nav__caret' %}
         </button>
-        <div class="bb-mega" id="{{ mega_id }}" hidden data-bb-nav-panel>
-          <div class="bb-mega__inner bb-mega__inner--categories">
-            {%- for link in menu.links -%}
-              {%- liquid
-                assign url_key = link.url | split: '?' | first | split: '/' | last
-                if link.handle == age_key or link.handle == brands_key
-                  continue
-                endif
-                if hidden_keys contains link.handle or hidden_keys contains url_key
-                  continue
-                endif
-              -%}
-              <div class="bb-mega__col">
-                <p class="bb-mega__label"><a href="{{ link.url }}">{{ link.title }}</a></p>
-                {%- if link.links != blank -%}
-                  <ul class="bb-mega__list" role="list">
-                    {%- for child in link.links limit: 4 -%}
-                      <li><a class="bb-mega__link" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
-                    {%- endfor -%}
-                  </ul>
-                {%- endif -%}
-              </div>
-            {%- endfor -%}
 
-            {%- if age_link != blank or brands_link != blank -%}
-              <div class="bb-mega__aside">
-                {%- if age_link != blank and age_link.links != blank -%}
-                  <div>
-                    <p class="bb-mega__label">{{ age_link.title }}</p>
-                    <ul class="bb-mega__chips" role="list">
-                      {%- for child in age_link.links -%}
-                        <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+        <div class="bbh-mega" id="{{ mega_id }}" hidden data-bb-nav-panel>
+          <div class="bbh-mega__sheet">
+            <div class="bbh-mega__grid">
+              {%- for group in dir_menu.links limit: 6 -%}
+                <div class="bbh-mega__group">
+                  <p class="bbh-mega__heading">
+                    <a href="{{ group.url }}">{{ group.title }}</a>
+                  </p>
+                  {%- if group.links != blank -%}
+                    <ul class="bbh-mega__links" role="list">
+                      {%- for child in group.links limit: 4 -%}
+                        <li>
+                          <a class="bbh-mega__link" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>
+                            {{- child.title -}}
+                          </a>
+                        </li>
                       {%- endfor -%}
                     </ul>
-                  </div>
-                {%- endif -%}
-                {%- if brands_link != blank and brands_link.links != blank -%}
-                  <div>
-                    <p class="bb-mega__label">{{ brands_link.title }}</p>
-                    <ul class="bb-mega__chips" role="list">
-                      {%- for child in brands_link.links limit: 8 -%}
-                        <li><a href="{{ child.url }}">{{ child.title }}</a></li>
-                      {%- endfor -%}
-                    </ul>
-                  </div>
-                {%- endif -%}
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+
+            {%- if shortcuts_menu.links.size > 0 -%}
+              <div class="bbh-mega__strip">
+                <ul class="bbh-mega__shortcuts" role="list">
+                  {%- for link in shortcuts_menu.links limit: 4 -%}
+                    <li>
+                      <a class="bbh-mega__shortcut" href="{{ link.url }}">
+                        <span>{{ link.title }}</span>
+                        {% render 'bb2-icon', icon: 'arrow-up', size: 18, class: 'bbh-mega__shortcut-icon' %}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
               </div>
             {%- endif -%}
           </div>
+          <div class="bbh-mega__scrim" aria-hidden="true"></div>
         </div>
       </li>
     {%- endif -%}
 
-    {%- for link in links_menu.links -%}
+    {%- for link in links_menu.links limit: 3 -%}
       {%- liquid
         assign is_offers = false
         if link.handle contains 'offer' or link.url contains 'offer' or link.url contains 'outlet'
           assign is_offers = true
         endif
-        assign panel_id = 'BbMenu-' | append: block.id | append: '-' | append: forloop.index
       -%}
-      <li class="bb-nav__item" data-bb-nav-item>
-        {%- if link.links != blank -%}
-          <button
-            type="button"
-            class="bb-nav__link button-unstyled{% if link.active %} bb-nav__link--active{% endif %}"
-            aria-expanded="false"
-            aria-controls="{{ panel_id }}"
-            data-bb-nav-trigger
-          >
-            {{- link.title -}}
-            {% render 'bb2-icon', icon: 'chevron-down', size: 18, class: 'bb-nav__caret' %}
-          </button>
-          <div class="bb-mega" id="{{ panel_id }}" hidden data-bb-nav-panel>
-            <div class="bb-mega__inner bb-mega__inner--list{% if link.links.size > 10 %} bb-mega__inner--columns{% endif %}">
-              <p class="bb-mega__label"><a href="{{ link.url }}">{{ 'bb2.nav.view_all' | t: title: link.title }}</a></p>
-              <ul class="bb-mega__list" role="list">
-                {%- for child in link.links -%}
-                  <li><a class="bb-mega__link" href="{{ child.url }}">{{ child.title }}</a></li>
-                {%- endfor -%}
-              </ul>
-            </div>
-          </div>
-        {%- else -%}
-          <a
-            class="bb-nav__link{% if link.active %} bb-nav__link--active{% endif %}{% if is_offers %} bb-nav__link--offers{% endif %}"
-            href="{{ link.url }}"
-            {% if link.current %}aria-current="page"{% endif %}
-          >
-            {{- link.title -}}
-          </a>
-        {%- endif -%}
+      <li class="bbh-nav__item">
+        <a
+          class="bbh-nav__link{% if link.active %} bbh-nav__link--active{% endif %}{% if is_offers %} bbh-nav__link--offers{% endif %}"
+          href="{{ link.url }}"
+          {% if link.current %}
+            aria-current="page"
+          {% endif %}
+        >
+          <span>{{- link.title -}}</span>
+          {%- if is_offers -%}{{ underline }}{%- endif -%}
+        </a>
       </li>
     {%- endfor -%}
   </ul>

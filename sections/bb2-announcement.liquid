@@ -1,44 +1,114 @@
 {%- comment -%}
-  Bunny Baby announcement bar: one calm line on Olive Green, language switch at the end.
-  Empty text = "Chosen with love" (translated).
+  Bunny Baby announcement bar (Reference A): one calm line on Olive Green, language switch at the end,
+  organic wave edge traced from the brand reference (separate desktop and mobile paths).
+  Messages: add "Message" blocks (text + optional link); more than one rotates gently.
+  No blocks and empty text = "Chosen with love ♡" (translated).
 {%- endcomment -%}
 {%- liquid
-  assign text = section.settings.text
-  if text == blank
-    assign text = 'bb2.announcement' | t
+  assign fallback = section.settings.text
+  if fallback == blank
+    assign fallback = 'bb2.announcement' | t
   endif
+  assign message_count = section.blocks.size
 -%}
-<div class="bb2-announcement">
-  <div class="bb2-container bb2-announcement__inner">
-    <p class="bb2-announcement__text">
-      {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{{ text }}</a>{%- else -%}{{ text }}{%- endif -%}
-    </p>
-    {%- if section.settings.show_language and localization.available_languages.size > 1 -%}
-      <div class="bb2-announcement__end">
-        {%- form 'localization', class: 'bb2-lang-form' -%}
-          {%- for language in localization.available_languages -%}
-            {%- unless language.iso_code == localization.language.iso_code -%}
-              <button type="submit" name="language_code" value="{{ language.iso_code }}" class="bb2-lang-link" lang="{{ language.iso_code }}">
-                {{- language.endonym_name | capitalize -}}
-              </button>
-              {%- break -%}
-            {%- endunless -%}
+<div class="bb2-announcement" data-bb2-announcement>
+  <div class="bb2-announcement__band">
+    <div class="bb2-container bb2-announcement__inner">
+      <bb2-ticker class="bb2-announcement__messages" data-interval="{{ section.settings.interval | times: 1000 }}">
+        {%- if message_count > 0 -%}
+          {%- for block in section.blocks -%}
+            <p class="bb2-announcement__text{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ block.settings.text }}</a>
+              {%- else -%}
+                {{ block.settings.text }}
+              {%- endif -%}
+            </p>
           {%- endfor -%}
-        {%- endform -%}
-      </div>
-    {%- endif -%}
+        {%- else -%}
+          <p class="bb2-announcement__text is-active">
+            {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{{ fallback }}</a>{%- else -%}{{ fallback }}{%- endif -%}
+          </p>
+        {%- endif -%}
+      </bb2-ticker>
+      {%- if section.settings.show_language and localization.available_languages.size > 1 -%}
+        <div class="bb2-announcement__end">
+          {%- form 'localization', class: 'bb2-lang-form' -%}
+            {%- for language in localization.available_languages -%}
+              {%- unless language.iso_code == localization.language.iso_code -%}
+                <button type="submit" name="language_code" value="{{ language.iso_code }}" class="bb2-lang-link" lang="{{ language.iso_code }}">
+                  {{- language.endonym_name | capitalize -}}
+                </button>
+                {%- break -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
   </div>
+  <svg class="bb2-announcement__wave bb2-announcement__wave--desktop" viewBox="0 0 1440 17.2" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V7.7C1437.8 7.7 1437.8 7.7 1426.8 7.7C1415.8 7.7 1391.6 7.1 1373.9 7.8C1356.3 8.6 1338.7 11.1 1321.1 12.2C1303.5 13.3 1285.9 14.4 1268.3 14.3C1250.6 14.2 1233.0 13.2 1215.4 11.8C1197.8 10.4 1180.2 7.6 1162.6 5.9C1145.0 4.2 1127.3 2.2 1109.7 1.4C1092.1 0.6 1074.5 0.7 1056.9 1.1C1039.3 1.6 1021.7 2.6 1004.0 4.1C986.4 5.5 968.8 8.0 951.2 9.7C933.6 11.5 916.0 13.6 898.3 14.6C880.7 15.6 863.1 15.9 845.5 15.6C827.9 15.4 810.3 14.4 792.7 13.1C775.0 11.8 757.4 9.2 739.8 7.6C722.2 6.0 704.6 4.4 687.0 3.6C669.4 2.7 651.7 2.2 634.1 2.4C616.5 2.7 598.9 3.8 581.3 5.1C563.7 6.3 546.1 8.3 528.4 10.1C510.8 11.8 493.2 14.2 475.6 15.3C458.0 16.5 440.4 17.1 422.8 17.0C405.1 16.8 387.5 15.7 369.9 14.2C352.3 12.8 334.7 10.2 317.1 8.3C299.4 6.4 281.8 4.1 264.2 2.9C246.6 1.7 229.0 1.2 211.4 1.1C193.8 1.0 176.1 1.4 158.5 2.4C140.9 3.5 123.3 5.7 105.7 7.3C88.1 8.9 70.5 11.0 52.8 12.2C35.2 13.3 8.8 13.8 0.0 14.1Z"/></svg>
+  <svg class="bb2-announcement__wave bb2-announcement__wave--mobile" viewBox="0 0 390 11.6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H390V6.8C388.8 6.7 386.7 6.6 382.7 5.9C378.7 5.2 371.6 3.5 366.1 2.6C360.5 1.7 355.0 0.9 349.4 0.5C343.9 0.0 338.3 -0.1 332.8 0.0C327.3 0.1 321.7 0.7 316.2 1.4C310.6 2.0 305.1 2.9 299.5 3.8C294.0 4.8 288.4 6.0 282.9 7.0C277.3 8.0 271.8 9.2 266.2 9.7C260.7 10.3 255.1 10.4 249.6 10.4C244.1 10.3 238.5 9.9 233.0 9.3C227.4 8.7 221.9 7.7 216.3 6.7C210.8 5.7 205.2 4.5 199.7 3.6C194.1 2.7 188.6 1.9 183.0 1.4C177.5 1.0 171.9 1.0 166.4 1.0C160.9 1.1 155.3 1.4 149.8 1.9C144.2 2.4 138.7 3.3 133.1 4.2C127.6 5.1 122.0 6.4 116.5 7.4C110.9 8.4 105.4 9.5 99.8 10.1C94.3 10.8 88.7 11.2 83.2 11.4C77.7 11.6 72.1 11.7 66.6 11.4C61.0 11.2 55.5 10.6 49.9 9.9C44.4 9.2 38.8 8.1 33.3 7.2C27.7 6.3 22.2 5.0 16.6 4.3C11.1 3.6 2.8 3.3 0.0 3.1Z"/></svg>
 </div>
+
+{%- if message_count > 1 -%}
+  <script type="module">
+    if (!customElements.get('bb2-ticker')) {
+      customElements.define(
+        'bb2-ticker',
+        class extends HTMLElement {
+          connectedCallback() {
+            this.items = [...this.querySelectorAll('.bb2-announcement__text')];
+            this.index = 0;
+            this.paused = false;
+            const pause = () => (this.paused = true);
+            const resume = () => (this.paused = false);
+            this.addEventListener('pointerenter', pause);
+            this.addEventListener('pointerleave', resume);
+            this.addEventListener('focusin', pause);
+            this.addEventListener('focusout', resume);
+            this.timer = setInterval(() => !this.paused && !document.hidden && this.next(), Number(this.dataset.interval) || 5000);
+          }
+          disconnectedCallback() {
+            clearInterval(this.timer);
+          }
+          next() {
+            const current = this.items[this.index];
+            this.index = (this.index + 1) % this.items.length;
+            const upcoming = this.items[this.index];
+            for (const [el, on] of [[current, false], [upcoming, true]]) {
+              el.classList.toggle('is-active', on);
+              el.toggleAttribute('aria-hidden', !on);
+              el.querySelector('a')?.setAttribute('tabindex', on ? '0' : '-1');
+            }
+          }
+        }
+      );
+    }
+  </script>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "BB announcement",
   "tag": "div",
-  "class": "section-wrapper",
+  "class": "section-wrapper bb2-announcement-section",
+  "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "text", "label": "Text", "info": "Empty = \"Chosen with love\" (translated). One calm line: no capitals, no countdowns." },
+    { "type": "text", "id": "text", "label": "Text (when there are no messages)", "info": "Empty = \"Chosen with love ♡\" (translated)." },
     { "type": "url", "id": "link", "label": "Link" },
+    { "type": "range", "id": "interval", "label": "Seconds per message", "min": 3, "max": 12, "step": 1, "default": 5 },
     { "type": "checkbox", "id": "show_language", "label": "Language switch at the end", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Chosen with love ♡" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
   ],
   "enabled_on": { "groups": ["header"] },
   "presets": [{ "name": "BB announcement" }]

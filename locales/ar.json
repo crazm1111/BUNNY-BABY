@@ -56,8 +56,12 @@
       "top": "لفوق",
       "social": "تابعينا"
     },
-    "announcement": "اخترناهولِك بحب",
+    "announcement": "اخترناهولِك بحب ♡",
     "nav": {
+      "search_placeholder": "ابحثي عن المنتجات والبراندات",
+      "all_in": "كل {{ title }}",
+      "my_account": "حسابي",
+      "bag": "الشنطة",
       "shop_by_category": "تسوّقي حسب القسم",
       "all_categories": "كل الأقسام",
       "view_all": "عرض كل {{ title }}",

@@ -56,9 +56,13 @@
       "top": "Back to top",
       "social": "Follow us"
     },
-    "announcement": "Chosen with love",
+    "announcement": "Chosen with love ♡",
     "nav": {
-      "shop_by_category": "Shop by category",
+      "search_placeholder": "Search products and brands",
+      "all_in": "All {{ title }}",
+      "my_account": "My Account",
+      "bag": "Bag",
+      "shop_by_category": "Shop by Category",
       "all_categories": "All categories",
       "view_all": "View all {{ title }}",
       "language": "Language"
