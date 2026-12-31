@@ -1404,3 +1404,37 @@ html.bb2-door-arriving main {
   background: var(--bb2-yin);
   color: var(--bb2-deep-olive);
 }
+
+/* Long link lists (e.g. all brands): flow into columns so the panel fits the screen */
+.bb-mega__inner--list.bb-mega__inner--columns {
+  max-width: calc(var(--bb2-page) + 2 * var(--bb2-gutter));
+  margin-inline: auto;
+}
+
+.bb-mega__inner--columns .bb-mega__list {
+  columns: 4;
+  column-gap: 32px;
+}
+
+.bb-mega__inner--columns .bb-mega__list li {
+  break-inside: avoid;
+}
+
+/* Mobile drawer: brand chips wrap so every brand is visible */
+.bb-drawer__chips {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+/* Specifications table: brand name links to its collection */
+.bb-specs__link {
+  color: var(--bb2-deep-olive);
+  text-decoration: underline;
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.bb-specs__link:hover {
+  text-decoration-thickness: 2px;
+}

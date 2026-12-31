@@ -191,7 +191,7 @@
                   assign chip_list = brands_link.links | map: 'url'
                 endif
               -%}
-              {%- for key in chip_list limit: 8 -%}
+              {%- for key in chip_list -%}
                 {%- for child in brands_link.links -%}
                   {%- assign child_key = child.url | split: '?' | first | split: '/' | last -%}
                   {%- if child_key == key or child.url == key -%}

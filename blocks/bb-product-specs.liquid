@@ -96,11 +96,14 @@
   assign bb_brand = ''
   if block.settings.show_brand
     assign bb_brand = bb_product.vendor
+    # The brand links to its collection page; brands without one stay plain text.
+    assign bb_brand_handle = bb_brand | handleize
+    assign bb_brand_url = collections[bb_brand_handle].url
   endif
 
   capture bb_rows
     if bb_brand != blank
-      render 'bb-spec-row', icon: 'badge-check', label: 'bunny_baby.product.spec_brand', value: bb_brand
+      render 'bb-spec-row', icon: 'badge-check', label: 'bunny_baby.product.spec_brand', value: bb_brand, url: bb_brand_url
     endif
     if bb_kind != blank
       render 'bb-spec-row', icon: 'tag', label: 'bunny_baby.product.spec_type', value: bb_kind

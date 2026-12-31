@@ -114,7 +114,7 @@
             {% render 'bb2-icon', icon: 'chevron-down', size: 18, class: 'bb-nav__caret' %}
           </button>
           <div class="bb-mega" id="{{ panel_id }}" hidden data-bb-nav-panel>
-            <div class="bb-mega__inner bb-mega__inner--list">
+            <div class="bb-mega__inner bb-mega__inner--list{% if link.links.size > 10 %} bb-mega__inner--columns{% endif %}">
               <p class="bb-mega__label"><a href="{{ link.url }}">{{ 'bb2.nav.view_all' | t: title: link.title }}</a></p>
               <ul class="bb-mega__list" role="list">
                 {%- for child in link.links -%}
