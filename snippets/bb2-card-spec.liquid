@@ -1,0 +1,47 @@
+{%- doc -%}
+  Short spec line for a product card (e.g. "125 ml · Wide neck"), built only from store data:
+  capacity, pack size, size, bottle neck, age, material. Variant values win over product values.
+  Skips anything already in the title; at most two items. Prints nothing when there is no data.
+
+  @param {object} product - The product.
+  @param {object} [variant] - A variant whose own capacity / pack size should be used.
+  @param {string} title - The title shown on the card (used to avoid repeats).
+{%- enddoc -%}
+{%- liquid
+  assign bb_t = title | downcase
+  assign bb_out = ''
+  assign bb_n = 0
+  assign bb_keys = 'capacity,pack_size,size,bottle_neck,age,material' | split: ','
+  for bb_key in bb_keys
+    if bb_n >= 2
+      break
+    endif
+    assign bb_val = nil
+    if variant
+      if bb_key == 'capacity' or bb_key == 'pack_size'
+        assign bb_val = variant.metafields.custom[bb_key].value
+      endif
+    endif
+    if bb_val == blank
+      assign bb_val = product.metafields.custom[bb_key].value
+    endif
+    if bb_key == 'age' or bb_key == 'material'
+      assign bb_val = bb_val | first
+    endif
+    assign bb_s = bb_val | append: '' | strip
+    if bb_s != blank
+      assign bb_sd = bb_s | downcase
+      unless bb_t contains bb_sd
+        capture bb_word
+          render 'bb-ar', value: bb_s
+        endcapture
+        if bb_n > 0
+          assign bb_out = bb_out | append: ' · '
+        endif
+        assign bb_out = bb_out | append: bb_word | strip
+        assign bb_n = bb_n | plus: 1
+      endunless
+    endif
+  endfor
+  echo bb_out | strip | escape
+-%}

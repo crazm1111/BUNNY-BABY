@@ -1,98 +1,356 @@
 {%- doc -%}
-  Bunny Baby product card (homepage rows): tag, photo, brand, title, size or colours, price block, button.
-  The button adds to cart in place when there is one variant, otherwise it links to the product.
+  Bunny Baby product card ("Direction D"), used on the homepage "Loved by Mums" row, collection
+  pages, search results and product recommendations.
+
+  Photo (ivory, 1:1) with sale tag + wishlist heart, brand, title, colour swatches, spec line,
+  price / was price / saving, full-width button. Behaviour lives in assets/bb2-card.js
+  (<bb2-card>): swatches change photo, price, links and button for that card only;
+  "Choose options" opens the quick-add sheet. Without JavaScript the photo, title and
+  "Choose options" still link to the product page and "Add to cart" posts the form.
 
   @param {object} product - The product.
+  @param {string} [context] - 'row' (homepage carousel: no photo swiping) or 'grid' (default).
 {%- enddoc -%}
 {%- liquid
+  assign ctx = context | default: 'grid'
+  if ctx == 'row'
+    assign img_sizes = '(min-width: 1200px) 250px, (min-width: 750px) 30vw, 46vw'
+  else
+    assign img_sizes = '(min-width: 1500px) 290px, (min-width: 990px) 23vw, (min-width: 750px) 31vw, 46vw'
+  endif
+
   assign v = product.selected_or_first_available_variant
-  assign img = product.featured_media.preview_image
-  assign img_sizes = '(min-width: 1200px) 240px, (min-width: 750px) 30vw, 46vw'
+  assign resolved = false
+  if product.variants.size == 1
+    assign resolved = true
+  endif
 
-  assign meta_line = product.metafields.custom.capacity.value | default: product.metafields.custom.pack_size.value
+  # Title: short title metafield, else the product title without a leading brand name.
+  assign title = product.metafields.custom.short_title.value | default: product.title
+  if product.vendor != blank
+    assign vd = product.vendor | append: ' ' | downcase
+    assign tstart = title | downcase | slice: 0, vd.size
+    if tstart == vd and title.size > vd.size
+      assign title = title | slice: vd.size, 500
+    endif
+  endif
 
-  assign color_option = null
+  # Colour option: named Colour / Color / لون, or any option whose values are all colours.
+  assign color_index = -1
   for option in product.options_with_values
+    if option.values.size < 2
+      continue
+    endif
     assign oname = option.name | downcase
     if oname contains 'colo' or oname contains 'لون'
-      assign color_option = option
+      assign color_index = forloop.index0
       break
     endif
   endfor
-
-  assign single_variant = false
-  if product.has_only_default_variant or product.variants.size == 1
-    assign single_variant = true
+  if color_index == -1
+    for option in product.options_with_values
+      if option.values.size < 2
+        continue
+      endif
+      assign all_colors = true
+      for value in option.values
+        capture sw
+          render 'bb2-swatch-color', value: value
+        endcapture
+        if sw == blank
+          assign all_colors = false
+          break
+        endif
+      endfor
+      if all_colors
+        assign color_index = forloop.index0
+        break
+      endif
+    endfor
   endif
 
+  # Colour preselected by an active collection / search colour filter (applied by the script).
+  assign pre_color = ''
+  if color_index > -1
+    assign bb_filters = collection.filters | default: search.filters
+    for f in bb_filters
+      assign fl = f.label | downcase
+      assign fp = f.param_name | downcase
+      if fl contains 'colo' or fl contains 'لون' or fp contains 'color'
+        assign pre_color = f.active_values.first.label | default: ''
+        if pre_color != blank
+          break
+        endif
+      endif
+    endfor
+  endif
+
+  # Price shown before a variant is chosen: one variant, or the same price everywhere, else "From".
+  assign now = product.price
+  assign was = 0
+  assign from = false
+  if resolved
+    assign now = v.price
+    assign was = v.compare_at_price | default: 0
+  elsif product.price_varies
+    assign from = true
+  elsif product.compare_at_price_varies == false
+    assign was = product.compare_at_price | default: 0
+  endif
   assign saved = 0
-  if v.compare_at_price > v.price
-    assign saved = v.compare_at_price | minus: v.price
+  assign pct = 0
+  if was > now
+    assign saved = was | minus: now
+    assign pct = saved | times: 100.0 | divided_by: was | round
   endif
+
+  assign media_imgs = product.media | where: 'media_type', 'image'
+  assign tied_ids = ','
+  for vr in product.variants
+    if vr.featured_media
+      assign tied_ids = tied_ids | append: vr.featured_media.id | append: ','
+    endif
+  endfor
+  assign first_img = product.featured_media.preview_image
+  assign spec_variant = nil
+  if resolved
+    assign spec_variant = v
+  endif
+  capture spec
+    render 'bb2-card-spec', product: product, variant: spec_variant, title: title
+  endcapture
+  assign spec = spec | strip
+
+  assign url = product.url
+  if resolved
+    assign url = v.url
+  endif
+  assign card_id = 'Bb2Card-' | append: section.id | append: '-' | append: product.id
 -%}
-<article class="bb2-card">
-  <a class="bb2-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-    {%- if img != blank -%}
-      {{ img | image_url: width: 600 | image_tag: widths: '240, 360, 480, 600', sizes: img_sizes, loading: 'lazy', alt: '', class: 'bb2-card__img' }}
-    {%- else -%}
-      {{ 'product-1' | placeholder_svg_tag: 'bb2-card__img bb2-card__img--placeholder' }}
+<bb2-card
+  class="bb2-card bb2-card--{{ ctx }}"
+  data-product-id="{{ product.id }}"
+  data-handle="{{ product.handle }}"
+  {% if color_index > -1 %}data-color-index="{{ color_index }}"{% endif %}
+  {% if pre_color != blank %}data-pre-color="{{ pre_color | escape }}"{% endif %}
+>
+  <div class="bb2-card__media-wrap">
+    <a class="bb2-card__media" href="{{ url }}" data-bb2-link data-bb2-media tabindex="-1" aria-hidden="true">
+      <span class="bb2-card__track" data-bb2-track-imgs>
+        {%- if first_img != blank -%}
+          <span class="bb2-card__slide">
+            {{ first_img | image_url: width: 600 | image_tag: widths: '300, 450, 600, 800', sizes: img_sizes, loading: 'lazy', alt: '', class: 'bb2-card__img', data-bb2-primary: '' }}
+          </span>
+          {%- comment -%} Extra photos load on hover (desktop) or swipe (touch). Colour products only use photos not tied to a colour. {%- endcomment -%}
+          {%- assign extra = 0 -%}
+          {%- for m in media_imgs -%}
+            {%- if extra >= 3 -%}{%- break -%}{%- endif -%}
+            {%- if m.id == product.featured_media.id -%}{%- continue -%}{%- endif -%}
+            {%- if color_index > -1 -%}
+              {%- assign mkey = ',' | append: m.id | append: ',' -%}
+              {%- if tied_ids contains mkey -%}{%- continue -%}{%- endif -%}
+            {%- endif -%}
+            {%- if ctx == 'row' and extra >= 1 -%}{%- break -%}{%- endif -%}
+            <span class="bb2-card__slide">
+              <img
+                class="bb2-card__img"
+                alt=""
+                width="{{ m.preview_image.width }}"
+                height="{{ m.preview_image.height }}"
+                sizes="{{ img_sizes }}"
+                data-src="{{ m.preview_image | image_url: width: 600 }}"
+                data-srcset="{{ m.preview_image | image_url: width: 300 }} 300w, {{ m.preview_image | image_url: width: 450 }} 450w, {{ m.preview_image | image_url: width: 600 }} 600w, {{ m.preview_image | image_url: width: 800 }} 800w"
+              >
+            </span>
+            {%- assign extra = extra | plus: 1 -%}
+          {%- endfor -%}
+        {%- else -%}
+          <span class="bb2-card__slide">{{ 'product-1' | placeholder_svg_tag: 'bb2-card__img bb2-card__img--placeholder' }}</span>
+        {%- endif -%}
+      </span>
+    </a>
+    {%- if ctx != 'row' and extra > 0 -%}
+      <span class="bb2-card__dots" aria-hidden="true" data-bb2-dots>
+        {%- for i in (0..extra) -%}<span{% if forloop.first %} class="is-active"{% endif %}></span>{%- endfor -%}
+      </span>
     {%- endif -%}
-  </a>
-  {% render 'bb2-tag', product: product, class: 'bb2-card__tag' %}
+
+    <span
+      class="bb2-card__badge"
+      data-bb2-badge
+      data-tpl="{{ 'bb2.tags.sale_pct' | t: pct: '%N' | escape }}"
+      data-tpl-sr="{{ 'bb2.products.pct_off' | t: pct: '%N' | escape }}"
+      {% if pct < 1 %}hidden{% endif %}
+    >
+      <span aria-hidden="true" data-bb2-pct>{{ 'bb2.tags.sale_pct' | t: pct: pct }}</span>
+      <span class="visually-hidden" data-bb2-pct-sr>{{ 'bb2.products.pct_off' | t: pct: pct }}</span>
+    </span>
+
+    <button
+      type="button"
+      class="bb2-card__wish"
+      data-bb2-wish="{{ product.id }}"
+      aria-pressed="false"
+      aria-label="{{ 'bb2.products.wishlist_add' | t: title: title | escape }}"
+      data-label-add="{{ 'bb2.products.wishlist_add' | t: title: title | escape }}"
+      data-label-remove="{{ 'bb2.products.wishlist_remove' | t: title: title | escape }}"
+    >
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.6 7.3 3.9 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4c3.4 0 5.7 3.3 4.5 6.9-1.6 4.8-9.2 9.4-9.2 9.4z"/></svg>
+    </button>
+  </div>
 
   <div class="bb2-card__body">
-    {%- if product.vendor != blank -%}
-      <p class="bb2-card__vendor">{% capture bb_v %}{% render 'bb-ar', value: product.vendor %}{% endcapture %}{{ bb_v | strip | escape }}</p>
-    {%- endif -%}
-    <h3 class="bb2-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
-    <div class="bb2-card__meta">
-      {%- if meta_line != blank -%}<span>{% capture bb_v %}{% render 'bb-ar', value: meta_line %}{% endcapture %}{{ bb_v | strip | escape }}</span>{%- endif -%}
-      {%- if color_option and color_option.values.size > 1 -%}
-        <span class="bb2-card__dots" role="img" aria-label="{{ 'bb2.products.colors' | t: count: color_option.values.size }}">
+    <div class="bb2-card__info">
+      {%- if product.vendor != blank -%}
+        <p class="bb2-card__vendor">{% capture bb_v %}{% render 'bb-ar', value: product.vendor %}{% endcapture %}{{ bb_v | strip | escape }}</p>
+      {%- endif -%}
+      <h3 class="bb2-card__title" id="{{ card_id }}-t"><a href="{{ url }}" data-bb2-link>{{ title | escape }}</a></h3>
+
+      {%- if color_index > -1 -%}
+        {%- assign color_option = product.options_with_values[color_index] -%}
+        {%- assign n_colors = color_option.values.size -%}
+        <div class="bb2-card__swatches" role="group" aria-label="{{ color_option.name | escape }}">
           {%- for value in color_option.values limit: 4 -%}
-            {%- if value.swatch.color -%}
-              <span class="bb2-card__dot" style="--dot: {{ value.swatch.color }}"></span>
-            {%- elsif value.swatch.image -%}
-              <span class="bb2-card__dot" style="--dot: url({{ value.swatch.image | image_url: width: 40 }}) center / cover"></span>
-            {%- else -%}
-              <span class="bb2-card__dot bb2-card__dot--empty"></span>
-            {%- endif -%}
+            {%- liquid
+              capture sw
+                render 'bb2-swatch-color', value: value
+              endcapture
+              assign sw = sw | strip
+              assign v_avail = false
+              for vr in product.variants
+                if vr.options[color_index] == value.name and vr.available
+                  assign v_avail = true
+                  break
+                endif
+              endfor
+            -%}
+            <button
+              type="button"
+              class="bb2-swatch{% if sw == blank %} bb2-swatch--none{% endif %}{% if v_avail == false %} is-unavailable{% endif %}{% if forloop.index == 4 %} bb2-swatch--4th{% endif %}"
+              data-bb2-swatch="{{ value.name | escape }}"
+              data-tip="{{ value.name | escape }}"
+              aria-pressed="false"
+              aria-label="{% if v_avail %}{{ value.name | escape }}{% else %}{{ 'bb2.products.color_unavailable' | t: color: value.name | escape }}{% endif %}"
+            ><span class="bb2-swatch__dot"{% if sw != blank %} style="--sw: {{ sw }}"{% endif %}></span></button>
           {%- endfor -%}
+          {%- if n_colors > 3 -%}
+            {%- assign more_m = n_colors | minus: 3 -%}
+            {%- assign more_d = n_colors | minus: 4 -%}
+            <a class="bb2-swatch-more" href="{{ product.url }}" data-bb2-choose data-more-m="{{ more_m }}" data-more-d="{{ more_d }}"{% if more_d < 1 %} data-only-mobile{% endif %} aria-label="{{ 'bb2.products.more_colors' | t: count: more_m }}">
+              <span class="bb2-swatch-more__m">+{{ more_m }}</span>{%- if more_d > 0 -%}<span class="bb2-swatch-more__d">+{{ more_d }}</span>{%- endif -%}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <p class="bb2-card__spec" data-bb2-spec data-default="{{ spec | escape }}"{% if spec == blank %} hidden{% endif %}>{{ spec }}</p>
+    </div>
+
+    <div class="bb2-card__buy">
+      <div class="bb2-card__price" data-bb2-price data-from-tpl="{{ 'bb2.products.from' | t: price: '%P' | escape }}">
+        <span class="bb2-card__now" data-bb2-now>
+          {%- if from -%}
+            {%- assign min_money = product.price_min | money -%}
+            {{ 'bb2.products.from' | t: price: min_money }}
+          {%- else -%}
+            {{ now | money }}
+          {%- endif -%}
         </span>
-      {%- endif -%}
-    </div>
+        <s class="bb2-card__was" data-bb2-was{% if saved == 0 %} hidden{% endif %}>
+          <span class="visually-hidden">{{ 'content.price_regular' | t }} </span><span data-bb2-was-v>{% if saved > 0 %}{{ was | money }}{% endif %}</span>
+        </s>
+      </div>
+      <p class="bb2-card__save" data-bb2-save>
+        {%- if saved > 0 -%}
+          {%- assign saved_money = saved | money -%}
+          {{ 'bb2.products.save' | t: amount: saved_money }}
+        {%- endif -%}
+      </p>
 
-    <div class="bb2-card__price">
-      <span class="bb2-card__now">{{ v.price | money }}</span>
-      {%- if saved > 0 -%}
-        <s class="bb2-card__was"><span class="visually-hidden">{{ 'content.price_regular' | t }} </span>{{ v.compare_at_price | money }}</s>
-      {%- endif -%}
-    </div>
-    <p class="bb2-card__save">
-      {%- if saved > 0 -%}
-        {%- assign saved_money = saved | money -%}
-        {{ 'bb2.products.save' | t: amount: saved_money }}
-      {%- endif -%}
-    </p>
-
-    <div class="bb2-card__action">
-      {%- if product.available == false -%}
-        <span class="bb2-btn bb2-btn--block" aria-disabled="true">{{ 'bb2.products.sold_out' | t }}</span>
-      {%- elsif single_variant -%}
-        <form method="post" action="{{ routes.cart_add_url }}" class="bb2-card__form" data-bb2-atc data-product-id="{{ product.id }}">
-          <input type="hidden" name="id" value="{{ v.id }}">
+      <div class="bb2-card__action">
+        <form
+          method="post"
+          action="{{ routes.cart_add_url }}"
+          class="bb2-card__form"
+          data-bb2-atc
+          data-product-id="{{ product.id }}"
+          {% unless resolved or product.available == false %}hidden{% endunless %}
+        >
+          <input type="hidden" name="id" value="{% if resolved %}{{ v.id }}{% endif %}" data-bb2-id>
           <input type="hidden" name="quantity" value="1">
-          <button type="submit" class="bb2-btn bb2-btn--block" data-label="{{ 'bb2.products.add_to_cart' | t | escape }}" data-adding="{{ 'bb2.products.adding' | t | escape }}" data-added="{{ 'bb2.products.added' | t | escape }}" data-error="{{ 'bb2.products.error' | t | escape }}">
+          <button
+            type="submit"
+            class="bb2-card__btn"
+            {% if product.available == false %}disabled{% endif %}
+            aria-describedby="{{ card_id }}-t"
+          >
             {% render 'bb2-icon', icon: 'bag', size: 20 %}
-            <span data-bb2-atc-label>{{ 'bb2.products.add_to_cart' | t }}</span>
+            <span data-bb2-atc-label>{% if product.available %}{{ 'bb2.products.add_to_cart' | t }}{% else %}{{ 'bb2.products.sold_out' | t }}{% endif %}</span>
           </button>
         </form>
-      {%- else -%}
-        <a class="bb2-btn bb2-btn--block" href="{{ product.url }}">
+        <a
+          class="bb2-card__btn"
+          href="{{ product.url }}"
+          data-bb2-choose
+          aria-describedby="{{ card_id }}-t"
+          {% if resolved or product.available == false %}hidden{% endif %}
+        >
           {% render 'bb2-icon', icon: 'bag', size: 20 %}
-          <span>{% if color_option %}{{ 'bb2.products.choose_color' | t }}{% else %}{{ 'bb2.products.choose_options' | t }}{% endif %}</span>
+          <span>{{ 'bb2.products.choose_options' | t }}</span>
         </a>
-      {%- endif -%}
+        <p class="bb2-card__error" role="alert" data-bb2-error hidden></p>
+      </div>
     </div>
   </div>
-</article>
+
+  {%- unless resolved -%}
+    <script type="application/json" data-bb2-card-data>
+      {
+        "title": {{ title | json }},
+        "vendor": {% capture bb_v %}{% render 'bb-ar', value: product.vendor %}{% endcapture %}{{ bb_v | strip | json }},
+        "url": {{ product.url | json }},
+        "ci": {{ color_index }},
+        "spec": {{ spec | json }},
+        "opts": [
+          {%- for option in product.options_with_values -%}
+            {"n": {{ option.name | json }}, "v": {{ option.values | map: 'name' | json }}
+            {%- if forloop.index0 == color_index -%}
+              , "sw": [
+                {%- for value in option.values -%}
+                  {%- capture sw %}{% render 'bb2-swatch-color', value: value %}{% endcapture -%}
+                  {{ sw | strip | json }}{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]
+            {%- endif -%}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ],
+        "imgs": [
+          {%- for m in media_imgs limit: 24 -%}
+            {"id": {{ m.id }}, "u": {{ m.preview_image | image_url: width: 600 | json }}, "s": "{{ m.preview_image | image_url: width: 300 }} 300w, {{ m.preview_image | image_url: width: 450 }} 450w, {{ m.preview_image | image_url: width: 600 }} 600w, {{ m.preview_image | image_url: width: 800 }} 800w", "k": {{ m.alt | default: '' | handleize | json }}, "t": {% assign mkey = ',' | append: m.id | append: ',' %}{% if tied_ids contains mkey %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ],
+        "v": [
+          {%- for vr in product.variants -%}
+            {%- liquid
+              assign vs = 0
+              assign vpct = 0
+              if vr.compare_at_price > vr.price
+                assign vs = vr.compare_at_price | minus: vr.price
+                assign vpct = vs | times: 100.0 | divided_by: vr.compare_at_price | round
+              endif
+              assign vs_money = vs | money
+              assign vsp = ''
+              if vr.metafields.custom.capacity.value != blank or vr.metafields.custom.pack_size.value != blank
+                capture vsp
+                  render 'bb2-card-spec', product: product, variant: vr, title: title
+                endcapture
+              endif
+            -%}
+            {"id": {{ vr.id }}, "o": {{ vr.options | json }}, "a": {{ vr.available | json }}, "pn": {{ vr.price }}, "p": {{ vr.price | money | json }}, "c": {% if vs > 0 %}{{ vr.compare_at_price | money | json }}{% else %}null{% endif %}, "s": {% if vs > 0 %}{{ 'bb2.products.save' | t: amount: vs_money | json }}{% else %}null{% endif %}, "pct": {{ vpct }}, "m": {{ vr.featured_media.id | default: 'null' }}, "u": {{ vr.url | json }}, "sp": {{ vsp | strip | json }}}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endunless -%}
+</bb2-card>

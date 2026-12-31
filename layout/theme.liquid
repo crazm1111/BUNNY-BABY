@@ -28,6 +28,7 @@
     {%- if template.name == 'collection' -%}{{ 'bb-plp.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {{ 'bb2-brand.css' | asset_url | stylesheet_tag }}
     {{ 'bb2-header.css' | asset_url | stylesheet_tag }}
+    {{ 'bb2-card.css' | asset_url | stylesheet_tag }}
     {{ 'bb-arimo-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'bb-grandstander-600.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- render 'card-hover-effect-styles' -%}
@@ -214,5 +215,8 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+
+    {% render 'bb2-quick-add' %}
+    <script src="{{ 'bb2-card.js' | asset_url }}" type="module" fetchpriority="low"></script>
   </body>
 </html>

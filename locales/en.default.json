@@ -107,7 +107,20 @@
       "adding": "Adding…",
       "added": "Added",
       "error": "Couldn't add it. Please try again.",
-      "colors": "{{ count }} colours"
+      "colors": "{{ count }} colours",
+      "from": "From {{ price }}",
+      "pct_off": "{{ pct }}% off",
+      "wishlist_add": "Save {{ title }} to your wishlist",
+      "wishlist_remove": "Remove {{ title }} from your wishlist",
+      "color_unavailable": "{{ color }}, sold out",
+      "more_colors": "{{ count }} more colours",
+      "select": "Select {{ option }}",
+      "unavailable": "This combination isn’t available",
+      "quantity": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "view_details": "View full details",
+      "close": "Close"
     },
     "offers": {
       "heading": "This week’s offers",

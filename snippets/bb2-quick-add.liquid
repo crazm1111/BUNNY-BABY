@@ -1,0 +1,53 @@
+{%- doc -%}
+  Quick-add sheet for bb2 product cards ("Choose options"). Rendered once per page from
+  layout/theme.liquid; filled in by assets/bb2-card.js from the card's own variant data.
+  The data-* attributes carry the translated labels the script needs.
+{%- enddoc -%}
+<dialog
+  id="bb2-quick-add"
+  class="bb2-qa"
+  aria-labelledby="bb2-qa-title"
+  data-add-to-cart="{{ 'bb2.products.add_to_cart' | t | escape }}"
+  data-sold-out="{{ 'bb2.products.sold_out' | t | escape }}"
+  data-adding="{{ 'bb2.products.adding' | t | escape }}"
+  data-added="{{ 'bb2.products.added' | t | escape }}"
+  data-error="{{ 'bb2.products.error' | t | escape }}"
+  data-select="{{ 'bb2.products.select' | t: option: '%O' | escape }}"
+  data-unavailable="{{ 'bb2.products.unavailable' | t | escape }}"
+>
+  <div class="bb2-qa__inner">
+    <button type="button" class="bb2-qa__close" data-bb2-qa-close aria-label="{{ 'bb2.products.close' | t | escape }}">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="bb2-qa__media">
+      <img class="bb2-qa__img" data-qa-img alt="" width="600" height="600" sizes="(min-width: 750px) 340px, 46vw">
+    </div>
+    <form class="bb2-qa__body" data-qa-form novalidate>
+      <div class="bb2-qa__head">
+        <p class="bb2-qa__vendor" data-qa-vendor></p>
+        <h2 class="bb2-qa__title" id="bb2-qa-title" data-qa-title></h2>
+        <p class="bb2-qa__price" aria-live="polite">
+          <span class="bb2-qa__now" data-qa-now></span>
+          <s class="bb2-qa__was" data-qa-was hidden></s>
+          <span class="bb2-qa__pct" data-qa-pct hidden></span>
+          <span class="bb2-qa__save" data-qa-save hidden></span>
+        </p>
+      </div>
+      <div class="bb2-qa__options" data-qa-options></div>
+      <div class="bb2-qa__buy">
+        <div class="bb2-qa__qty" role="group" aria-label="{{ 'bb2.products.quantity' | t | escape }}">
+          <button type="button" data-qa-step="-1" aria-label="{{ 'bb2.products.decrease' | t | escape }}">−</button>
+          <input type="number" inputmode="numeric" min="1" max="99" value="1" data-qa-qty aria-label="{{ 'bb2.products.quantity' | t | escape }}">
+          <button type="button" data-qa-step="1" aria-label="{{ 'bb2.products.increase' | t | escape }}">+</button>
+        </div>
+        <button type="submit" class="bb2-qa__add">
+          {% render 'bb2-icon', icon: 'bag', size: 20 %}
+          <span data-qa-add-label>{{ 'bb2.products.add_to_cart' | t }}</span>
+        </button>
+      </div>
+      <p class="bb2-qa__hint" data-qa-hint aria-live="polite"></p>
+      <p class="bb2-qa__error" role="alert" data-qa-error hidden></p>
+      <a class="bb2-qa__details" href="#" data-qa-details>{{ 'bb2.products.view_details' | t }}</a>
+    </form>
+  </div>
+</dialog>

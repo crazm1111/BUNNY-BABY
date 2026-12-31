@@ -1,0 +1,37 @@
+{%- doc -%}
+  Prints a CSS background for a colour option value, or nothing when the name is not a colour.
+  Order: the value's own Shopify swatch (colour or image), then a colour word found in the name
+  (English or Arabic, e.g. "Pink", "Blue Pattern", "Navy & Yellow" = two halves).
+
+  @param {object} value - A product option value (or a plain string).
+{%- enddoc -%}
+{%- liquid
+  if value.swatch.color
+    echo value.swatch.color
+  elsif value.swatch.image
+    assign bb_sw_url = value.swatch.image | image_url: width: 48
+    echo 'url(' | append: bb_sw_url | append: ') center / cover'
+  else
+
+  assign bb_words = 'pink,rose,fuchsia,blue,sky,navy,turquoise,teal,mint,green,olive,yellow,mustard,gold,orange,peach,coral,red,purple,lilac,lavender,grey,gray,silver,white,cream,ivory,beige,brown,black,transparent,clear,وردي,بمبي,روز,أزرق,ازرق,لبني,كحلي,تركواز,أخضر,اخضر,منت,أصفر,اصفر,ذهبي,برتقالي,أحمر,احمر,بنفسجي,موف,ليلكي,رمادي,فضي,أبيض,ابيض,كريمي,بيج,بني,أسود,اسود,شفاف' | split: ','
+  assign bb_hex = '#f4a6c8,#f2b5c8,#e45d9a,#8ec5ec,#a8d8f0,#2f4a7a,#5fc9c0,#4f9c97,#a8e0c8,#9fd3b1,#a4b263,#f6d55c,#d9b545,#d9b65b,#f7a65a,#f8c2a0,#f2897a,#e2605b,#b79ad9,#cdb8e6,#c9bde8,#b9b6b1,#b9b6b1,#c9ccd1,#ffffff,#f6eedc,#f9f5ee,#e8d9c0,#9a6b4f,#2b2b2b,#eef3f5,#eef3f5,#f4a6c8,#f4a6c8,#f2b5c8,#8ec5ec,#8ec5ec,#a8d8f0,#2f4a7a,#5fc9c0,#9fd3b1,#9fd3b1,#a8e0c8,#f6d55c,#f6d55c,#d9b65b,#f7a65a,#e2605b,#e2605b,#b79ad9,#c9a6d9,#cdb8e6,#b9b6b1,#c9ccd1,#ffffff,#ffffff,#f6eedc,#e8d9c0,#9a6b4f,#2b2b2b,#2b2b2b,#eef3f5' | split: ','
+
+  assign bb_name = value.name | default: value | append: '' | downcase
+  assign bb_parts = bb_name | replace: ' & ', '|' | replace: ' and ', '|' | replace: '/', '|' | replace: ' و ', '|' | replace: ' + ', '|' | split: '|'
+  assign bb_found = ''
+  for bb_part in bb_parts limit: 2
+    for bb_word in bb_words
+      if bb_part contains bb_word
+        assign bb_found = bb_found | append: bb_hex[forloop.index0] | append: ','
+        break
+      endif
+    endfor
+  endfor
+  assign bb_found = bb_found | split: ','
+  if bb_found.size == 1
+    echo bb_found[0]
+  elsif bb_found.size > 1
+    echo 'linear-gradient(135deg, ' | append: bb_found[0] | append: ' 50%, ' | append: bb_found[1] | append: ' 50%)'
+  endif
+  endif
+-%}
