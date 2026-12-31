@@ -141,12 +141,13 @@
           <span class="bb2-card__slide">
             {{ first_img | image_url: width: 600 | image_tag: widths: '300, 450, 600, 800', sizes: img_sizes, loading: 'lazy', alt: '', class: 'bb2-card__img', data-bb2-primary: '' }}
           </span>
-          {%- comment -%} Extra photos load on hover (desktop) or swipe (touch). Colour products only use photos not tied to a colour. {%- endcomment -%}
+          {%- comment -%} Extra photos load on hover (desktop) or swipe (touch). Never a photo tied to another variant; none when a colour product has no photos tied to its colours. {%- endcomment -%}
           {%- assign extra = 0 -%}
           {%- for m in media_imgs -%}
             {%- if extra >= 3 -%}{%- break -%}{%- endif -%}
             {%- if m.id == product.featured_media.id -%}{%- continue -%}{%- endif -%}
-            {%- if color_index > -1 -%}
+            {%- if color_index > -1 and tied_ids == ',' -%}{%- break -%}{%- endif -%}
+            {%- if product.variants.size > 1 -%}
               {%- assign mkey = ',' | append: m.id | append: ',' -%}
               {%- if tied_ids contains mkey -%}{%- continue -%}{%- endif -%}
             {%- endif -%}

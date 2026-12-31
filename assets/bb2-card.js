@@ -63,8 +63,6 @@ function markIfOnWhite(img) {
           [15, 0],
           [0, 15],
           [15, 15],
-          [8, 0],
-          [0, 8],
         ].map(([x, y]) => ctx.getImageData(x, y, 1, 1).data);
         resolve(px.every((d) => d[3] > 250 && d[0] > 242 && d[1] > 242 && d[2] > 242));
       } catch (e) {
@@ -75,7 +73,7 @@ function markIfOnWhite(img) {
     tiny.src = /[?&]width=\d+/.test(src) ? src.replace(/([?&])width=\d+/, '$1width=32') : `${src}${src.includes('?') ? '&' : '?'}width=32`;
   });
   whiteCache.set(key, probe);
-  probe.then(apply);
+  return probe.then(apply);
 }
 
 function watchWhite(img) {
@@ -480,8 +478,8 @@ class Bb2Card extends HTMLElement {
       img.src = img.dataset.src;
       img.removeAttribute('data-srcset');
       const ready = () => {
-        slide.classList.add('is-ready');
-        markIfOnWhite(img);
+        // Shown only once its white background is dealt with, so no white box flashes.
+        Promise.resolve(markIfOnWhite(img)).then(() => slide.classList.add('is-ready'));
       };
       if (img.complete && img.naturalWidth) ready();
       else img.addEventListener('load', ready, { once: true });

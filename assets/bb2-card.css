@@ -86,18 +86,23 @@ bb2-card {
   opacity: 1;
 }
 
-.bb2-card__slide + .bb2-card__slide {
-  opacity: 0;
-  transition: opacity 0.23s var(--bbc-ease);
-}
-
+/* Desktop hover: swap the 1st photo for the 2nd. Opacity sits on the photo, not the slide, so the
+   white background keeps melting into the tile while it fades. */
 @media (hover: hover) and (pointer: fine) {
   .bb2-card__slide:nth-child(n + 3) {
     display: none;
   }
 
-  .bb2-card__media:hover .bb2-card__slide:nth-child(2).is-ready {
+  .bb2-card__slide:nth-child(2) .bb2-card__img {
+    opacity: 0;
+  }
+
+  .bb2-card__media:hover .bb2-card__slide:nth-child(2).is-ready .bb2-card__img {
     opacity: 1;
+  }
+
+  .bb2-card__media:hover .bb2-card__slide:first-child:has(+ .is-ready) .bb2-card__img {
+    opacity: 0;
   }
 }
 
@@ -119,10 +124,6 @@ bb2-card {
     position: relative;
     flex: 0 0 100%;
     scroll-snap-align: center;
-  }
-
-  .bb2-card--grid .bb2-card__slide + .bb2-card__slide {
-    opacity: 1;
   }
 
   .bb2-card--row .bb2-card__slide + .bb2-card__slide {
@@ -1125,7 +1126,6 @@ html.bb2-qa-lock {
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .bb2-card__img,
-  .bb2-card__slide + .bb2-card__slide,
   .bb2-card__wish svg,
   .bb2-card__btn,
   .bb2-qa,
