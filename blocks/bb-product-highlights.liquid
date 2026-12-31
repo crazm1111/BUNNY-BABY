@@ -43,9 +43,9 @@
               {%- endif -%}
             </span>
             <span class="bb-highlights__copy">
-              <strong class="bb-highlights__label">{{ bb_label | escape }}</strong>
+              <strong class="bb-highlights__label">{% capture bb_v %}{% render 'bb-ar', value: bb_label %}{% endcapture %}{{ bb_v | strip | escape }}</strong>
               {%- if block.settings.show_text and bb_badge.sentence.value != blank -%}
-                <span class="bb-highlights__text">{{ bb_badge.sentence.value | escape }}</span>
+                <span class="bb-highlights__text">{% capture bb_v %}{% render 'bb-ar', value: bb_badge.sentence.value %}{% endcapture %}{{ bb_v | strip | escape }}</span>
               {%- endif -%}
             </span>
           </li>
