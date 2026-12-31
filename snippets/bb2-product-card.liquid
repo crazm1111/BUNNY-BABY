@@ -104,6 +104,22 @@
     assign pct = saved | times: 100.0 | divided_by: was | round
   endif
 
+  # Sizes at different prices still show the sale tag when every one has the same percentage off.
+  if pct == 0 and product.variants.size > 1
+    for vr in product.variants
+      assign one = 0
+      if vr.compare_at_price > vr.price
+        assign one = vr.compare_at_price | minus: vr.price | times: 100.0 | divided_by: vr.compare_at_price | round
+      endif
+      if forloop.first
+        assign pct = one
+      elsif one != pct
+        assign pct = 0
+        break
+      endif
+    endfor
+  endif
+
   assign media_imgs = product.media | where: 'media_type', 'image'
   assign tied_ids = ','
   for vr in product.variants

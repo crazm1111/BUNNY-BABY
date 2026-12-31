@@ -65,7 +65,6 @@ bb2-card {
   height: 100%;
   padding: 9%;
   object-fit: contain;
-  transition: opacity 0.22s var(--bbc-ease);
 }
 
 /* Photos shot on white: let the white melt into the ivory (set per photo by the script) */
@@ -74,20 +73,18 @@ bb2-card {
   mix-blend-mode: multiply;
 }
 
+/* Extra photos with a scene or close-up behind the product fill the tile, no box inside it */
+.bb2-card__slide + .bb2-card__slide .bb2-card__img.is-full {
+  padding: 0;
+  object-fit: cover;
+}
+
 .bb2-card__img--placeholder {
   fill: #e6d8c6;
 }
 
-.bb2-card__img.is-entering {
-  opacity: 0;
-}
-
-.bb2-card__img.is-entering.is-in {
-  opacity: 1;
-}
-
 /* Desktop hover: swap the 1st photo for the 2nd. Opacity sits on the photo, not the slide, so the
-   white background keeps melting into the tile while it fades. */
+   white background keeps melting into the tile. No fade: it would show both photos at once. */
 @media (hover: hover) and (pointer: fine) {
   .bb2-card__slide:nth-child(n + 3) {
     display: none;

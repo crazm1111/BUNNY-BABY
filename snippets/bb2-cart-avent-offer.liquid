@@ -1,0 +1,87 @@
+{%- doc -%}
+  Cart nudge for the Philips Avent code (Avent5: extra 5% from 2 Avent items).
+  One Avent item in the cart: suggests a second one and adds it with the code applied.
+  Two or more without the code: applies the code. Plain links, no script.
+{%- enddoc -%}
+{%- liquid
+  assign code = 'Avent5'
+  assign avent_qty = 0
+  assign avent_item = nil
+  assign applied = false
+  for item in cart.items
+    if item.product.vendor == 'Philips Avent'
+      assign avent_qty = avent_qty | plus: item.quantity
+      assign avent_item = item
+    endif
+    for allocation in item.line_level_discount_allocations
+      assign used = allocation.discount_application.title | downcase
+      if used == 'avent5'
+        assign applied = true
+      endif
+    endfor
+  endfor
+
+  assign apply_url = '/discount/' | append: code | append: '?redirect=/cart'
+  assign one_more_url = '/collections/philips-avent'
+  if avent_qty == 1
+    assign vr = avent_item.variant
+    if vr.inventory_management == nil or vr.inventory_policy == 'continue' or vr.inventory_quantity > 1
+      assign back = apply_url | url_encode
+      assign one_more_url = routes.cart_add_url | append: '?id=' | append: vr.id | append: '&quantity=1&return_to=' | append: back
+    endif
+  endif
+-%}
+{%- if avent_qty > 0 and applied == false -%}
+  <div class="bb2-avent-offer">
+    {%- if avent_qty == 1 -%}
+      <p class="bb2-avent-offer__text">{{ 'bb2.avent_offer.one' | t: code: code }}</p>
+      <a class="bb2-avent-offer__btn" href="{{ one_more_url }}" rel="nofollow">{{ 'bb2.avent_offer.one_button' | t }}</a>
+    {%- else -%}
+      <p class="bb2-avent-offer__text">{{ 'bb2.avent_offer.two' | t: code: code }}</p>
+      <a class="bb2-avent-offer__btn" href="{{ apply_url }}" rel="nofollow">{{ 'bb2.avent_offer.two_button' | t: code: code }}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .bb2-avent-offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-block-end: 16px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #eceee0;
+    color: #4a342e;
+  }
+
+  .bb2-avent-offer__text {
+    flex: 1 1 200px;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .bb2-avent-offer__btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #66733a;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .bb2-avent-offer__btn:hover {
+    background: #56622f;
+  }
+
+  .bb2-avent-offer__btn:focus-visible {
+    outline: 2px solid #4a342e;
+    outline-offset: 2px;
+  }
+{% endstylesheet %}

@@ -9,6 +9,12 @@
  */
 {
   "bb2": {
+    "avent_offer": {
+      "one": "Add one more Philips Avent item and get an extra 5% off with code {{ code }}.",
+      "one_button": "Add one more",
+      "two": "You can get an extra 5% off your Philips Avent items with code {{ code }}.",
+      "two_button": "Apply {{ code }}"
+    },
     "plp": {
       "f_brand": "Brand",
       "f_price": "Price",

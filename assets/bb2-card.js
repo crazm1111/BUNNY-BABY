@@ -34,7 +34,7 @@ function priceFor(variants) {
   const same = variants.every((v) => v.pn === first.pn && v.c === first.c);
   if (same) return { now: first.p, was: first.c, save: first.s, pct: first.c ? first.pct : 0, from: false };
   const min = variants.reduce((a, b) => (b.pn < a.pn ? b : a));
-  return { now: min.p, was: null, save: null, pct: 0, from: true };
+  return { now: min.p, was: null, save: null, pct: variants.every((v) => v.pct === first.pct) ? first.pct || 0 : 0, from: true };
 }
 
 /* ---------------------------------------------------------------- photos on white */
@@ -47,7 +47,13 @@ function markIfOnWhite(img) {
   if (!src || src.startsWith('data:')) return;
   img.dataset.bb2White = '1';
   const key = src.replace(/([?&])width=\d+/, '');
-  const apply = (white) => img.classList.toggle('is-on-white', white);
+  // 'white': melts into the tile. 'full': a room or close-up photo, which would sit there as a box, so it
+  // fills the tile instead (only when near square, so little is cropped). '': cut-outs and the rest.
+  const apply = (kind) => {
+    const ratio = img.naturalWidth / img.naturalHeight;
+    img.classList.toggle('is-on-white', kind === 'white');
+    img.classList.toggle('is-full', kind === 'full' && ratio > 0.74 && ratio < 1.36);
+  };
   if (whiteCache.has(key)) return whiteCache.get(key).then(apply);
   const probe = new Promise((resolve) => {
     const tiny = new Image();
@@ -64,12 +70,13 @@ function markIfOnWhite(img) {
           [0, 15],
           [15, 15],
         ].map(([x, y]) => ctx.getImageData(x, y, 1, 1).data);
-        resolve(px.every((d) => d[3] > 250 && d[0] > 242 && d[1] > 242 && d[2] > 242));
+        const white = px.every((d) => d[3] > 250 && d[0] > 242 && d[1] > 242 && d[2] > 242);
+        resolve(white ? 'white' : px.every((d) => d[3] > 250) ? 'full' : '');
       } catch (e) {
-        resolve(false);
+        resolve('');
       }
     };
-    tiny.onerror = () => resolve(false);
+    tiny.onerror = () => resolve('');
     tiny.src = /[?&]width=\d+/.test(src) ? src.replace(/([?&])width=\d+/, '$1width=32') : `${src}${src.includes('?') ? '&' : '?'}width=32`;
   });
   whiteCache.set(key, probe);
@@ -274,7 +281,7 @@ class Bb2Card extends HTMLElement {
     const pre = this.dataset.preColor;
     if (pre && this.data && this.ci > -1) {
       const value = this.data.opts[this.ci].v.find((v) => norm(v) === norm(pre));
-      if (value) this.selectColor(value, { instant: true });
+      if (value) this.selectColor(value);
     }
   }
 
@@ -342,7 +349,7 @@ class Bb2Card extends HTMLElement {
   }
 
   /* --- colour selection --- */
-  selectColor(color, { instant = false } = {}) {
+  selectColor(color) {
     if (!this.data || this.ci < 0) return;
     this.selected = { ...this.selected, [this.ci]: color };
     this.querySelectorAll('[data-bb2-swatch]').forEach((s) =>
@@ -350,7 +357,7 @@ class Bb2Card extends HTMLElement {
     );
     this.render();
     const variant = this.resolve();
-    this.showGallery(this.galleryFor(color, variant), instant);
+    this.showGallery(this.galleryFor(color, variant));
   }
 
   render() {
@@ -425,7 +432,7 @@ class Bb2Card extends HTMLElement {
     return el;
   }
 
-  showGallery(images, instant) {
+  showGallery(images) {
     if (!this.track || !images.length) return;
     const token = ++this._token;
     const [first, ...rest] = images;
@@ -452,18 +459,7 @@ class Bb2Card extends HTMLElement {
       if (token !== this._token) return; // a newer colour was picked meanwhile
       firstSlide.querySelectorAll('img').forEach((el) => el !== current && el.remove());
       watchWhite(next);
-      if (instant || reduceMotion()) {
-        current.replaceWith(next);
-        return;
-      }
-      next.classList.add('is-entering');
-      firstSlide.append(next);
-      requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('is-in')));
-      setTimeout(() => {
-        if (token !== this._token || !next.isConnected) return;
-        current.remove();
-        next.classList.remove('is-entering', 'is-in');
-      }, 230);
+      current.replaceWith(next); // straight swap: a fade would show both photos at once
     };
     if (next.decode) next.decode().then(swap, swap);
     else next.addEventListener('load', swap, { once: true });
@@ -767,7 +763,7 @@ const QuickAdd = {
       label.textContent = t.added || '';
       // Keep the card on the colour that was just bought.
       if (card.ci > -1 && this.sel[card.ci] !== undefined && card.selected[card.ci] !== this.sel[card.ci]) {
-        card.selectColor(this.sel[card.ci], { instant: true });
+        card.selectColor(this.sel[card.ci]);
       }
       setTimeout(() => {
         this.close();
