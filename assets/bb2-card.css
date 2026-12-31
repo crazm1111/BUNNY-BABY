@@ -183,9 +183,14 @@ bb2-card {
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.01em;
-  /* Retail tag: every corner clipped, so both ends read as cut */
-  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  /* Retail tag: top-start and bottom-end corners clipped (mirrored in Arabic) */
+  --bbc-cut: 8px;
+  clip-path: polygon(var(--bbc-cut) 0, 100% 0, 100% calc(100% - var(--bbc-cut)), calc(100% - var(--bbc-cut)) 100%, 0 100%, 0 var(--bbc-cut));
   pointer-events: none;
+}
+
+[dir='rtl'] .bb2-card__badge {
+  clip-path: polygon(0 0, calc(100% - var(--bbc-cut)) 0, 100% var(--bbc-cut), 100% 100%, var(--bbc-cut) 100%, 0 calc(100% - var(--bbc-cut)));
 }
 
 .bb2-card__badge[hidden] {
@@ -585,7 +590,7 @@ bb2-card {
     height: 24px;
     padding-inline: 10px;
     font-size: 14px;
-    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+    --bbc-cut: 7px;
   }
 
   .bb2-card__wish {
