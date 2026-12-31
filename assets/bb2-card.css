@@ -174,8 +174,7 @@ bb2-card {
   display: inline-flex;
   align-items: center;
   height: 28px;
-  padding-inline: 10px 15px;
-  border-radius: 7px 0 0 7px;
+  padding-inline: 13px;
   background: var(--bbc-rose-badge);
   color: #fff;
   font-family: var(--font-heading--family);
@@ -183,14 +182,9 @@ bb2-card {
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.01em;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  /* Retail tag: every corner clipped, so both ends read as cut */
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
   pointer-events: none;
-}
-
-[dir='rtl'] .bb2-card__badge {
-  padding-inline: 10px 15px;
-  border-radius: 0 7px 7px 0;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%);
 }
 
 .bb2-card__badge[hidden] {
@@ -588,12 +582,9 @@ bb2-card {
     inset-block-start: 9px;
     inset-inline-start: 9px;
     height: 24px;
-    padding-inline: 8px 13px;
+    padding-inline: 10px;
     font-size: 14px;
-  }
-
-  [dir='rtl'] .bb2-card__badge {
-    padding-inline: 8px 13px;
+    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
   }
 
   .bb2-card__wish {
