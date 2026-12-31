@@ -122,6 +122,14 @@
       "view_details": "View full details",
       "close": "Close"
     },
+    "hero_carousel": {
+      "label": "Offers",
+      "slide": "Banner {{ n }} of {{ total }}",
+      "choose": "Choose a banner",
+      "alt_love": "A little new, a lot of love: 15% off, plus extra discounts on selected brands",
+      "alt_avent": "Philips Avent: buy 2 items, get 5% extra off with code Avent5",
+      "alt_mum": "La Frutta Mum: enjoy 30% off"
+    },
     "offers": {
       "heading": "This week’s offers",
       "off": "off",

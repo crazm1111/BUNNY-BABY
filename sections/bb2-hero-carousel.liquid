@@ -1,0 +1,399 @@
+{%- comment -%}
+  Homepage hero carousel: full-width image banners (the artwork carries its own text), each linking
+  somewhere. Desktop and mobile artwork, with Arabic versions on the Arabic site.
+  Slide "Banner" picks bundled artwork (assets/bb2-banner-*.webp); "Custom" uses the image pickers.
+  Dots sit inside the image at the bottom; arrows inside the image on desktop only.
+  Auto-advances every few seconds (paused on hover, focus, touch, hidden tab or reduced motion).
+{%- endcomment -%}
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+  assign uid = 'Bb2Hero-' | append: section.id
+  assign count = section.blocks.size
+-%}
+<bb2-hero-carousel
+  class="bb2-hc"
+  data-interval="{{ section.settings.interval }}"
+  {% if section.settings.autoplay %}data-autoplay{% endif %}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ 'bb2.hero_carousel.label' | t | escape }}"
+>
+  <div class="bb2-hc__track" id="{{ uid }}" data-hc-track aria-live="off">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign lang = 'en'
+        if is_ar
+          assign lang = 'ar'
+        endif
+        assign eager = false
+        if forloop.first
+          assign eager = true
+        endif
+        assign alt = b.alt
+        if alt == blank and b.banner != 'custom'
+          assign alt_key = 'bb2.hero_carousel.alt_' | append: b.banner
+          assign alt = alt_key | t
+        endif
+      -%}
+      <a
+        class="bb2-hc__slide"
+        href="{{ b.link | default: '#' }}"
+        data-hc-slide
+        role="group"
+        aria-roledescription="slide"
+        aria-label="{{ 'bb2.hero_carousel.slide' | t: n: forloop.index, total: count | escape }}{% if alt != blank %}: {{ alt | escape }}{% endif %}"
+        {{ block.shopify_attributes }}
+      >
+        <picture>
+          {%- if b.banner == 'custom' -%}
+            {%- liquid
+              assign d_img = b.image_desktop
+              assign m_img = b.image_mobile | default: b.image_desktop
+              if is_ar
+                assign d_img = b.image_desktop_ar | default: b.image_desktop
+                assign m_img = b.image_mobile_ar | default: b.image_desktop_ar | default: m_img
+              endif
+            -%}
+            {%- if m_img != blank -%}
+              <source media="(max-width: 749px)" srcset="{{ m_img | image_url: width: 750 }} 750w, {{ m_img | image_url: width: 1200 }} 1200w" sizes="100vw" width="{{ m_img.width }}" height="{{ m_img.height }}">
+            {%- endif -%}
+            {%- if d_img != blank -%}
+              <img
+                class="bb2-hc__img"
+                src="{{ d_img | image_url: width: 1920 }}"
+                srcset="{{ d_img | image_url: width: 1280 }} 1280w, {{ d_img | image_url: width: 1920 }} 1920w, {{ d_img | image_url: width: 2560 }} 2560w"
+                sizes="100vw"
+                width="{{ d_img.width }}"
+                height="{{ d_img.height }}"
+                alt="{{ alt | escape }}"
+                {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+              >
+            {%- else -%}
+              {{ 'hero-apparel-1' | placeholder_svg_tag: 'bb2-hc__img bb2-hc__img--placeholder' }}
+            {%- endif -%}
+          {%- else -%}
+            {%- assign key = 'bb2-banner-' | append: b.banner -%}
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ key | append: '-m-' | append: lang | append: '-750.webp' | asset_url }} 750w, {{ key | append: '-m-' | append: lang | append: '-1200.webp' | asset_url }} 1200w"
+              sizes="100vw"
+              width="1200"
+              height="800"
+            >
+            <img
+              class="bb2-hc__img"
+              src="{{ key | append: '-d-' | append: lang | append: '-1920.webp' | asset_url }}"
+              srcset="{{ key | append: '-d-' | append: lang | append: '-1280.webp' | asset_url }} 1280w, {{ key | append: '-d-' | append: lang | append: '-1920.webp' | asset_url }} 1920w"
+              sizes="100vw"
+              width="1920"
+              height="800"
+              alt="{{ alt | escape }}"
+              {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            >
+          {%- endif -%}
+        </picture>
+      </a>
+    {%- endfor -%}
+  </div>
+
+  {%- if count > 1 -%}
+    <button type="button" class="bb2-hc__arrow bb2-hc__arrow--prev" data-hc-prev aria-controls="{{ uid }}" aria-label="{{ 'bb.slideshow.previous' | t | escape }}">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="bb2-hc__arrow bb2-hc__arrow--next" data-hc-next aria-controls="{{ uid }}" aria-label="{{ 'bb.slideshow.next' | t | escape }}">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="bb2-hc__dots" role="group" aria-label="{{ 'bb2.hero_carousel.choose' | t | escape }}">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="bb2-hc__dot"
+          data-hc-dot="{{ forloop.index0 }}"
+          aria-controls="{{ uid }}"
+          aria-label="{{ 'bb2.hero_carousel.slide' | t: n: forloop.index, total: count | escape }}"
+          {% if forloop.first %}aria-current="true"{% endif %}
+        ></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</bb2-hero-carousel>
+
+<script type="module">
+  if (!customElements.get('bb2-hero-carousel')) {
+    customElements.define(
+      'bb2-hero-carousel',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.track = this.querySelector('[data-hc-track]');
+          this.slides = [...this.querySelectorAll('[data-hc-slide]')];
+          this.dots = [...this.querySelectorAll('[data-hc-dot]')];
+          if (!this.track || this.slides.length < 2) return;
+          this.index = -1;
+          this.setActive(0);
+          this.querySelector('[data-hc-prev]')?.addEventListener('click', () => this.go(this.index - 1, true));
+          this.querySelector('[data-hc-next]')?.addEventListener('click', () => this.go(this.index + 1, true));
+          this.dots.forEach((d, i) => d.addEventListener('click', () => this.go(i, true)));
+          this.track.addEventListener('scroll', () => this.onScroll(), { passive: true });
+          this.track.addEventListener('keydown', (e) => {
+            const rtl = getComputedStyle(this).direction === 'rtl';
+            if (e.key === 'ArrowRight') this.go(this.index + (rtl ? -1 : 1), true);
+            if (e.key === 'ArrowLeft') this.go(this.index + (rtl ? 1 : -1), true);
+          });
+
+          // Auto-advance, paused while the shopper is engaging with it.
+          this.paused = 0;
+          const pause = () => (this.paused = Date.now());
+          ['pointerenter', 'focusin', 'touchstart'].forEach((t) => this.addEventListener(t, () => (this.hold = true), { passive: true }));
+          ['pointerleave', 'focusout'].forEach((t) => this.addEventListener(t, () => ((this.hold = false), pause())));
+          this.addEventListener('touchend', () => ((this.hold = false), pause()), { passive: true });
+          const ms = Math.max(3, Number(this.dataset.interval) || 6) * 1000;
+          if (this.hasAttribute('data-autoplay') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            this.timer = setInterval(() => {
+              if (this.hold || document.hidden || Date.now() - this.paused < ms) return;
+              const r = this.getBoundingClientRect();
+              if (r.bottom < 0 || r.top > innerHeight) return;
+              this.go(this.index + 1, false);
+            }, ms);
+          }
+        }
+
+        disconnectedCallback() {
+          clearInterval(this.timer);
+        }
+
+        go(i, byUser) {
+          const n = this.slides.length;
+          const next = (i + n) % n;
+          if (byUser) this.paused = Date.now();
+          const slide = this.slides[next];
+          const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+          this.track.scrollTo({ left: slide.offsetLeft - this.track.offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+          this.setActive(next);
+        }
+
+        onScroll() {
+          const w = this.track.clientWidth || 1;
+          this.setActive(Math.round(Math.abs(this.track.scrollLeft) / w));
+        }
+
+        setActive(i) {
+          if (i === this.index && this.dots[i]?.hasAttribute('aria-current')) return;
+          this.index = Math.min(Math.max(i, 0), this.slides.length - 1);
+          this.dots.forEach((d, n) => (n === this.index ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+          this.slides.forEach((s, n) => {
+            s.toggleAttribute('inert', n !== this.index);
+            s.setAttribute('aria-hidden', String(n !== this.index));
+          });
+        }
+      }
+    );
+  }
+</script>
+
+{% stylesheet %}
+  .bb2-hc {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #f3ece1;
+  }
+
+  .bb2-hc__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .bb2-hc__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bb2-hc__slide {
+    flex: 0 0 100%;
+    display: block;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .bb2-hc__slide picture {
+    display: block;
+  }
+
+  .bb2-hc__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1920 / 800;
+    object-fit: cover;
+  }
+
+  .bb2-hc__img--placeholder {
+    fill: #e6d8c6;
+  }
+
+  .bb2-hc__slide:focus-visible {
+    outline: 3px solid #66733a;
+    outline-offset: -3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .bb2-hc__img {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
+  /* Dots: inside the image, bottom centre */
+  .bb2-hc__dots {
+    position: absolute;
+    inset-block-end: clamp(10px, 2vw, 22px);
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+  }
+
+  .bb2-hc__dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .bb2-hc__dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.75);
+    box-shadow: 0 0 0 1px rgb(74 52 46 / 0.18);
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .bb2-hc__dot[aria-current='true']::before {
+    width: 22px;
+    background: #4a342e;
+    box-shadow: none;
+  }
+
+  .bb2-hc__dot:focus-visible {
+    outline: 2px solid #4a342e;
+    outline-offset: -2px;
+    border-radius: 99px;
+  }
+
+  /* Arrows: inside the image, desktop only */
+  .bb2-hc__arrow {
+    position: absolute;
+    inset-block-start: 50%;
+    display: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-block-start: -23px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.82);
+    color: #4a342e;
+    box-shadow: 0 2px 10px rgb(74 52 46 / 0.12);
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .bb2-hc__arrow:hover {
+    background: #fff;
+    transform: scale(1.05);
+  }
+
+  .bb2-hc__arrow:focus-visible {
+    outline: 2px solid #4a342e;
+    outline-offset: 2px;
+  }
+
+  .bb2-hc__arrow--prev {
+    inset-inline-start: clamp(12px, 1.6vw, 28px);
+  }
+
+  .bb2-hc__arrow--next {
+    inset-inline-end: clamp(12px, 1.6vw, 28px);
+  }
+
+  [dir='rtl'] .bb2-hc__arrow svg {
+    transform: scaleX(-1);
+  }
+
+  @media screen and (min-width: 990px) {
+    .bb2-hc__arrow {
+      display: grid;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bb2-hc__dot::before,
+    .bb2-hc__arrow {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BB hero carousel",
+  "tag": "section",
+  "class": "section-wrapper bb2-hc-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-advance", "default": true },
+    { "type": "range", "id": "interval", "label": "Seconds per banner", "min": 3, "max": 12, "step": 1, "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "select",
+          "id": "banner",
+          "label": "Artwork",
+          "options": [
+            { "value": "love", "label": "A Little New, A Lot of Love (15%)" },
+            { "value": "avent", "label": "Philips Avent: buy 2, 5% extra" },
+            { "value": "mum", "label": "La Frutta Mum: 30% off" },
+            { "value": "custom", "label": "Custom images (below)" }
+          ],
+          "default": "love"
+        },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "alt", "label": "Description for screen readers", "info": "Empty = translated default for the bundled artwork." },
+        { "type": "header", "content": "Custom images" },
+        { "type": "image_picker", "id": "image_desktop", "label": "Desktop (1920 × 800)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile (1200 × 800)" },
+        { "type": "image_picker", "id": "image_desktop_ar", "label": "Desktop, Arabic" },
+        { "type": "image_picker", "id": "image_mobile_ar", "label": "Mobile, Arabic" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BB hero carousel",
+      "blocks": [
+        { "type": "slide", "settings": { "banner": "love" } },
+        { "type": "slide", "settings": { "banner": "avent" } },
+        { "type": "slide", "settings": { "banner": "mum" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

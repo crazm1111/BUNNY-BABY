@@ -10,15 +10,14 @@
 {
   "sections": {
     "hero": {
-      "type": "bb2-hero",
-      "settings": {
-        "heading": "",
-        "primary_label": "",
-        "primary_link": "/collections/all",
-        "secondary_label": "",
-        "secondary_link": "shopify://collections/breastfeeding-and-mum",
-        "chip_product": "la-frutta-baby-feeding-bottle-with-handles-125ml-silicone-teat-training-bottle-for-self-fe-g22037"
-      }
+      "type": "bb2-hero-carousel",
+      "blocks": {
+        "love": { "type": "slide", "settings": { "banner": "love", "link": "shopify://collections/offers-and-collections" } },
+        "avent": { "type": "slide", "settings": { "banner": "avent", "link": "shopify://collections/philips-avent" } },
+        "mum": { "type": "slide", "settings": { "banner": "mum", "link": "shopify://collections/la-frutta-mum" } }
+      },
+      "block_order": ["love", "avent", "mum"],
+      "settings": { "autoplay": true, "interval": 6 }
     },
     "trust": {
       "type": "bb2-trust",
