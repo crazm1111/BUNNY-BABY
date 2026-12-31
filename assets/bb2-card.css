@@ -183,13 +183,15 @@ bb2-card {
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.01em;
-  /* Retail tag: top-start and bottom-end corners clipped (mirrored in Arabic) */
+  /* Retail tag: top-start + bottom-end corners cut, the other two rounded (mirrored in Arabic) */
   --bbc-cut: 8px;
+  border-radius: 0 7px 0 7px;
   clip-path: polygon(var(--bbc-cut) 0, 100% 0, 100% calc(100% - var(--bbc-cut)), calc(100% - var(--bbc-cut)) 100%, 0 100%, 0 var(--bbc-cut));
   pointer-events: none;
 }
 
 [dir='rtl'] .bb2-card__badge {
+  border-radius: 7px 0 7px 0;
   clip-path: polygon(0 0, calc(100% - var(--bbc-cut)) 0, 100% var(--bbc-cut), 100% 100%, var(--bbc-cut) 100%, 0 calc(100% - var(--bbc-cut)));
 }
 
